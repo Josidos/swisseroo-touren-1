@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+  <head><script src="../_s/s.js" data-id="lindenquai" data-rel="" data-q="lindenquai"></script><meta charset="utf-8"><title>Lindenquai · Swisseroo</title><meta name="robots" content="noindex"><link rel="icon" href="s-icon.svg">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    
+    
+    <script type="module" crossorigin src="assets/index-Cnv_pQpt.js"></script>
+    <link rel="stylesheet" crossorigin href="assets/index-DXtiZKZF.css">
+  <style>
+  .dev-logo, [data-dev-logo], .smarto_logo, .trp_logo, .w-footer__mark,
+  a[href*="smarto.agency"], a[href*="therenderpros"], a[href*="dorapuig"],
+  a[href*="dora.puig"], a[href*="wa.me/"], a[href*="api.whatsapp.com"],
+  a[href*="ascentastudio.com"], a[href*="watsi.ai"], a[href^="mailto:"], a[href^="tel:"] {display:none!important}
+  .w-footer__brand{text-transform:none!important}
+  .marca{text-transform:uppercase}
+  .tk .talon img.qr{border-radius:12%;height:auto;align-self:center}
+  .tk .cuerpo .info h2{font-size:clamp(24px,4vw,54px)}
+  .ss-contact{border:0;border-radius:16px;padding:30px 40px;text-align:center;color:#1c342e;background:#faf9f5;font:16px/1.3 system-ui;box-shadow:0 24px 80px #0003}
+  .ss-contact::backdrop{background:#10151060;backdrop-filter:blur(5px)}
+  .ss-contact button{position:absolute;inset:6px 9px auto auto;cursor:pointer;border:0;background:transparent;color:inherit;font-size:21px}
+  .ss-contact b{display:block;font:32px/1.6 Georgia,serif}
+  @media(max-width:560px){header .partido{font-size:9px;letter-spacing:.02em;max-width:47vw}header .marca{font-size:11px;letter-spacing:.08em}}
+</style><script>(function onPage({title,company,person,key}) {
+  const fisher=key==='3d';
+  const pairs=[
+    [/\b(?:The )?Mansions? on Fisher Island\b|The Mansions\b|(?:on )?Fisher Island\b/gi,title],
+    [/Dora\s*Puig|David[- ]Emmanuel Cohen|Valeria\b/gi,person],
+    [/The Render Pros|Vexos|Smarto(?:range)?(?:\.agency)?|(?:Omnya Lab|Ascenta Studio)|Watsi(?:\.ai)?|Lynam Up Media|Portuondo Perotti|ASR Construction/gi,company],
+    [/Founder\s*\/\s*Principal Broker|CEO & Developer/gi,company],
+    [/(?:info@dorapuig\.com|www\.mansionsonfisher\.com|\+?1?\s*\(?305\)?\s*613[-. ]2118)/gi,''],
+    [/The Landmark (?:Reserve|Tijuana)|The Solenne|The Park Toreo(?: Residencial)?|360 Hip[oó]dromo/gi,title],
+    [/\b(?:powered by|website by|developed by|designed by)\s*$/i,'']
+  ];
+  const clean = str => pairs.reduce((s,[exp,to])=>s.replace(exp,()=>to),str);
+  const update = node => {
+    if(node.nodeType===3){
+      if(!node.parentElement || /^(?:STYLE|SCRIPT|NOSCRIPT|CODE|TEXTAREA)$/.test(node.parentElement.tagName))return;
+      if(node.parentElement.tagName==='TITLE'){
+        const desired=title+' · '+company;
+        if(node.data!==desired)node.data=desired;
+      }else if(node.data.length<=4600){
+        const next=clean(node.data);
+        if(next!==node.data)node.data=next;
+      }
+      return;
+    }
+    if(node.nodeType!==1)return;
+    for (const prop of ['title','alt','aria-label','placeholder']){
+      const val=node.getAttribute(prop);
+      if(val && val!==clean(val))node.setAttribute(prop,clean(val));
+    }
+    if(node.matches('a[href]')){
+      const raw=node.getAttribute('href');
+      if(/^(?:tel:|mailto:)|(?:smarto\.agency|therenderpros\.com|dorapuig|dora\.puig|ascentastudio\.com|watsi\.ai|wa\.me\/|api\.whatsapp\.com)/i.test(raw)){
+        node.style.setProperty('display','none','important');
+        node.removeAttribute('href');
+      }
+    }
+    if(fisher && node.matches('form'))node.style.setProperty('display','none','important');
+  };
+  const visit = node => {
+    update(node);
+    if(node.nodeType!==1 || /^(?:STYLE|SCRIPT|SVG|CANVAS)$/i.test(node.tagName))return;
+    const tree=document.createTreeWalker(node,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT);
+    while(tree.nextNode())update(tree.currentNode);
+  };
+  const watch=new MutationObserver(rows=>{
+    for(const rec of rows){
+      if(rec.type==='childList'){for(const n of rec.addedNodes)visit(n)}
+      else update(rec.target);
+    }
+  });
+  watch.observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['href','alt','title','aria-label','placeholder']});
+  const show=()=>{
+    let d=document.querySelector('dialog.ss-contact');
+    if(!d){
+      d=document.createElement('dialog');
+      d.className='ss-contact';
+      const t=document.createElement('b');t.textContent=company;
+      const close=document.createElement('button');close.textContent='×';close.setAttribute('aria-label','Close');
+      close.onclick=()=>d.close();
+      d.addEventListener('click',ev=>{if(ev.target===d)d.close()});
+      d.append(close,t,document.createTextNode(person));document.body.append(d);
+    }
+    if(!d.open)d.showModal();
+  };
+  document.addEventListener('click',event=>{
+    if(!(event.target instanceof Element))return;
+    const b=event.target.closest('button,a,[role="button"],[data-open-menu],li');
+    const s=(b?.textContent||'').trim();
+    const contact=fisher && /^(?:about us|contact|inquire now|brochure|video|home)$/i.test((event.target.textContent||'').trim());
+    if(contact||b?.classList.contains('register')||/whatsapp|(?:^|\s)wa\.me\//i.test(s+' '+(b?.getAttribute('aria-label')||''))){
+      event.preventDefault();event.stopImmediatePropagation();
+      if(contact && event.target.textContent.trim().toLowerCase()==='home'){location.assign('/');return}
+      show();
+    }
+  },true);
+})({"title":"Lindenquai","company":"Swisseroo","person":"Joss Schürmann","key":"lindenquai"})</script></head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

@@ -1,0 +1,170 @@
+/*
+ * Базовий шар фронтенду теми: шрифт "Inter Display" + скидання стилів.
+ *
+ * Раніше все це давав глобальний CSS флет-селектора DevBase (assets/s3d), прибраний
+ * під час чистки, і всі шаблони (single.php, single-tour.php, home.php, tour.php)
+ * зверстані саме поверх нього. Тут лишено тільки його правила для елементів, без
+ * стилів самого селектора: без них body отримує Times New Roman і відступ 8px,
+ * поля форми — Arial 13px, а <p> — зайві відступи.
+ *
+ * Підключається в <head> на кожній сторінці фронтенду (inc/settings.php), тому стилі
+ * турів, брендування клієнтів (assets/styles/categories) і tour_v2_custom_styles
+ * завжди його перекривають.
+ */
+
+/* ── Шрифт ────────────────────────────────────────────────────────────────────
+ * "Inter Display" = Inter з оптичним розміром 28pt (статичні файли Google Fonts,
+ * SIL Open Font License 1.1, https://github.com/rsms/inter). Конвертовано з TTF у
+ * WOFF2 без втрат. Браузер завантажує лише ті накреслення, які реально є на сторінці.
+ */
+@font-face {
+  font-family: "Inter Display";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("../fonts/Inter/Inter_28pt-Light.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter Display";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/Inter/Inter_28pt-Regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter Display";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/Inter/Inter_28pt-Medium.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter Display";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/Inter/Inter_28pt-SemiBold.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter Display";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/Inter/Inter_28pt-Bold.woff2") format("woff2");
+}
+
+/* ── Скидання (у тому вигляді, у якому на нього зверстані тури) ───────────── */
+* {
+  box-sizing: border-box;
+}
+
+html, body, div, span, applet, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+a, abbr, acronym, address, big, cite, code,
+del, dfn, em, img, ins, kbd, q, s, samp,
+small, strike, strong, sub, sup, tt, var,
+b, u, i, center,
+dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, embed,
+figure, figcaption, footer, header, hgroup,
+menu, nav, output, ruby, section, summary,
+time, mark, audio, video {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font: inherit;
+  font-size: 100%;
+  vertical-align: baseline;
+}
+
+article, aside, details, figcaption, figure,
+footer, header, hgroup, main, menu, nav, section {
+  display: block;
+}
+
+body {
+  line-height: 1;
+}
+
+ol, ul,
+ul li {
+  list-style: none;
+}
+
+blockquote, q {
+  quotes: none;
+}
+blockquote::before, blockquote::after,
+q::before, q::after {
+  content: none;
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+caption, th {
+  text-align: left;
+}
+
+/* Так, навмисно: на сайтах турів <strong>, <em> і заголовки не виділяються самі по собі. */
+address, caption, cite, code, dfn, em, strong, th, var {
+  font-style: normal;
+  font-weight: 400;
+}
+h1, h2, h3, h4, h5, h6 {
+  font-size: 100%;
+  font-weight: 400;
+}
+
+sub {
+  vertical-align: text-bottom;
+}
+sup {
+  font-size: 0.7em;
+  line-height: 0.7em;
+  transform: translateY(-30%);
+  vertical-align: super;
+}
+
+input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+}
+input, textarea {
+  margin: 0;
+  padding: 0;
+}
+
+legend {
+  color: #000;
+}
+
+img {
+  height: auto;
+  max-width: 100%;
+}
+
+button::-moz-focus-inner {
+  padding: 0;
+  border: 0;
+}
+
+/* ── Рамка сторінки: тур займає весь екран і не прокручується ─────────────── */
+html, body,
+.page__inner,
+.page__content {
+  height: calc(var(--vh, 1vh) * 100);
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+body {
+  font-family: "Inter Display", sans-serif;
+}

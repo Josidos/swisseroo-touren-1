@@ -1,0 +1,5 @@
+[id="wpadminbar"] {
+    z-index: 2 !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
