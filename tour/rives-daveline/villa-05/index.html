@@ -366,7 +366,13 @@ html body .s3d-mobile .js-s3d-filter.ra-offen {
 @media (min-width:681px) and (max-width:1024px) {
   html.desktop body .s3d-pl { grid-template-columns:min(300px,40vw) minmax(0,1fr); grid-template-areas:"filter content" "filter content"; }
 }
-html body #ra-filter { padding-inline:12px; font-size:14px; }
+/* Die beiden Schaltflächen gehören zu verschiedenen Fenstern. */
+html body:has(.s3d-villa__virtual-tour-iframe-wrap iframe[data-ra-hilfe]) .MobileFlybyController,
+html body .s3d-villa__virtual-tour-iframe-wrap:has(iframe[data-ra-hilfe]) [data-mobile-room-tour="close"] {
+  display:none !important;
+}
+html body .js-s3d-pln__filter { min-height:44px; min-width:44px; box-sizing:border-box; }
+html body #ra-filter { padding-inline:12px; font-size:14px; color:#fff; background:#29353a; }
 html body #ra-filter[aria-expanded=true] { background:#17141f; color:white; }
 html body .s3d-mobile .js-s3d-filter.ra-offen .js-s3d-filter__close {
   display:flex; align-items:center; justify-content:center; min-width:44px; min-height:44px;
@@ -414,6 +420,31 @@ html body [data-mobile-navigation-menu-close] { display:flex; align-items:center
 html body [data-s3d-touch-mode-popup-open] { display:none !important; }
 /* Broschüre wird nicht mitgeliefert, die Datenblätter stehen bei jeder Villa. */
 .menu-nav-link[data-href$="brochure.pdf"]{display:none!important}
+
+/* Verfügbarkeit auf den Karten wie auf dem Villenblatt kennzeichnen. */
+html body .s3d-card__status[data-sale="1"] { background:#005c51 !important; color:#fff !important; }
+html body .s3d-card__status[data-sale="0"] { background:#643548 !important; color:#fff !important; }
+html body .s3d-card :is(.s3d-card__info-label,.decorative-slash),
+html body .js-s3d-filter :is(.filter-subtitle,.js-s3d__amount-flat__num,.js-s3d__amount-flat__num-all,.Link__text,.Range__title) {
+  color:#52616e !important;
+}
+
+/* Nur vollständig geladene Fotos über die jeweilige Miniatur legen. */
+html body .s3d-card__image:has(img[src*="vorschau/villa-"]:not([data-ra-geladen])) {
+  background-origin:content-box;
+  background-clip:content-box;
+  background-repeat:no-repeat;
+  background-size:contain;
+}
+:is(.s3d-card__image,.s3d-flat-dashboard__gallery-item) img[src*="vorschau/villa-"]:not([data-ra-geladen]) {
+  opacity:0 !important;
+}
+
+/* Die Drehbilder des Areals laden im Hintergrund weiter. Ihr Ladezeichen
+   gehört nur in die Arealansicht, nicht über Karten oder Villentexte. */
+html body:is([data-type="flat"],[data-type="plannings"]) .fs-preloader-before {
+  display:none !important;
+}
 </style><script>(() => {
   const l = window.SWI.l;
   const t = {
@@ -506,6 +537,14 @@ html body [data-s3d-touch-mode-popup-open] { display:none !important; }
     aktivieren();
     const hilfe = document.querySelector(".faq-popup");
     if (hilfe) {
+      const rahmen = window.frameElement;
+      if (rahmen == null ? void 0 : rahmen.closest(".s3d-villa__virtual-tour-iframe-wrap")) {
+        const anpassen = () => rahmen.toggleAttribute("data-ra-hilfe", !!hilfe.offsetHeight);
+        new ResizeObserver(anpassen).observe(hilfe);
+        addEventListener("pagehide", () => rahmen.removeAttribute("data-ra-hilfe"));
+        addEventListener("pageshow", anpassen);
+        anpassen();
+      }
       hilfe.setAttribute("role", "dialog");
       hilfe.setAttribute("aria-label", t[2]);
       addEventListener("click", (e) => {
@@ -517,7 +556,7 @@ html body [data-s3d-touch-mode-popup-open] { display:none !important; }
         const tipps = {
           de: ["Umsehen", "Mit einem Finger über das Bild streichen.", "Ebene wählen", "Unten auf einen Pfeil tippen.", "Raum wählen", "Oben auf den Raumnamen tippen."],
           fr: ["Observer", "Glissez un doigt sur l’image.", "Étage", "Touchez une flèche en bas.", "Pièce", "Touchez le nom de la pièce en haut."],
-          it: ["Esplora", "Scorri con un dito sulla foto.", "Piano", "Tocca una freccia in basso.", "Stanza", "Tocca il nome della stanza in alto."],
+          it: ["Esplora", "Scorra con un dito sulla foto.", "Piano", "Tocchi una freccia in basso.", "Stanza", "Tocchi il nome della stanza in alto."],
           en: ["Look around", "Drag across the image with one finger.", "Floor", "Tap an arrow at the bottom.", "Room", "Tap the room name at the top."]
         }[l];
         hilfe.querySelectorAll(".faq-popup-content__subtitle,.faq-popup-content__text").forEach((el, i) => {
