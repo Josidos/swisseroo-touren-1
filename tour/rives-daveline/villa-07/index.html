@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-base="../visits/wp-content/themes/3d" data-post="english-mension-fisher-island-lot7">
+<html lang="en" data-base="../visits/wp-content/themes/3d" data-post="villa-07">
 <head><script src="../../_s/s.js" data-id="rives-daveline" data-rel="../"></script><meta charset="utf-8"><title>Rives d’Aveline · Swisseroo</title><meta name="robots" content="noindex"><link rel="icon" href="../s-icon.svg">
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
@@ -74,8 +74,7 @@ body{--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: 
 <meta name="msapplication-TileImage" content="../visits/wp-content/uploads/2024/07/cropped-favicon-32x32-1.png" />
 <style>
   .dev-logo, [data-dev-logo], .smarto_logo, .trp_logo, .w-footer__mark,
-  a[href*="smarto.agency"], a[href*="therenderpros"], a[href*="dorapuig"],
-  a[href*="dora.puig"], a[href*="wa.me/"], a[href*="api.whatsapp.com"],
+  a[href*="smarto.agency"], a[href*="therenderpros"], a[href*="wa.me/"], a[href*="api.whatsapp.com"],
   a[href*="ascentastudio.com"], a[href*="watsi.ai"], a[href^="mailto:"], a[href^="tel:"] {display:none!important}
   .w-footer__brand{text-transform:none!important}
   .marca{text-transform:uppercase}
@@ -86,82 +85,469 @@ body{--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: 
   .ss-contact button{position:absolute;inset:6px 9px auto auto;cursor:pointer;border:0;background:transparent;color:inherit;font-size:21px}
   .ss-contact b{display:block;font:32px/1.6 Georgia,serif}
   @media(max-width:560px){header .partido{font-size:9px;letter-spacing:.02em;max-width:47vw}header .marca{font-size:11px;letter-spacing:.08em}}
-</style><script>(function onPage({title,company,person,key}) {
-  const fisher=key==='3d';
-  const pairs=[
-    [/\b(?:The )?Mansions? on Fisher Island\b|The Mansions\b|(?:on )?Fisher Island\b/gi,title],
-    [/Dora\s*Puig|David[- ]Emmanuel Cohen|Valeria\b/gi,person],
-    [/The Render Pros|Vexos|Smarto(?:range)?(?:\.agency)?|(?:Omnya Lab|Ascenta Studio)|Watsi(?:\.ai)?|Lynam Up Media|Portuondo Perotti|ASR Construction/gi,company],
-    [/Founder\s*\/\s*Principal Broker|CEO & Developer/gi,company],
-    [/(?:info@dorapuig\.com|www\.mansionsonfisher\.com|\+?1?\s*\(?305\)?\s*613[-. ]2118)/gi,''],
-    [/The Landmark (?:Reserve|Tijuana)|The Solenne|The Park Toreo(?: Residencial)?|360 Hip[oó]dromo/gi,title],
-    [/\b(?:powered by|website by|developed by|designed by)\s*$/i,'']
+</style><script>(function onPage({ title, company, person, key }) {
+  const fisher = key === "3d";
+  const pairs = [
+    [/\b(?:The )?Mansions? on Rives d’Aveline\b|The Mansions\b|(?:on )?Rives d’Aveline\b/gi, title],
+    [/Valeria\b/gi, person],
+    [/The Render Pros|Vexos|Smarto(?:range)?(?:\.agency)?|(?:Omnya Lab|Ascenta Studio)|Watsi(?:\.ai)?|Lynam Up Media|Portuondo Perotti|ASR Construction/gi, company],
+    [/Founder\s*\/\s*Principal Broker|CEO & Developer/gi, company],
+    [/(?:www\.mansionsonfisher\.com|\+?1?\s*\(?305\)?\s*613[-. ]2118)/gi, ""],
+    [/The Landmark (?:Reserve|Tijuana)|The Solenne|The Park Toreo(?: Residencial)?|360 Hip[oó]dromo/gi, title],
+    [/\b(?:powered by|website by|developed by|designed by)\s*$/i, ""]
   ];
-  const clean = str => pairs.reduce((s,[exp,to])=>s.replace(exp,()=>to),str);
-  const update = node => {
-    if(node.nodeType===3){
-      if(!node.parentElement || /^(?:STYLE|SCRIPT|NOSCRIPT|CODE|TEXTAREA)$/.test(node.parentElement.tagName))return;
-      if(node.parentElement.tagName==='TITLE'){
-        const desired=title+' · '+company;
-        if(node.data!==desired)node.data=desired;
-      }else if(node.data.length<=4600){
-        const next=clean(node.data);
-        if(next!==node.data)node.data=next;
+  const clean = (str) => pairs.reduce((s, [exp, to]) => s.replace(exp, () => to), str);
+  const update = (node) => {
+    if (node.nodeType === 3) {
+      if (!node.parentElement || /^(?:STYLE|SCRIPT|NOSCRIPT|CODE|TEXTAREA)$/.test(node.parentElement.tagName)) return;
+      if (node.parentElement.tagName === "TITLE") {
+        const desired = title + " · " + company;
+        if (node.data !== desired) node.data = desired;
+      } else if (node.data.length <= 4600) {
+        const next = clean(node.data);
+        if (next !== node.data) node.data = next;
       }
       return;
     }
-    if(node.nodeType!==1)return;
-    for (const prop of ['title','alt','aria-label','placeholder']){
-      const val=node.getAttribute(prop);
-      if(val && val!==clean(val))node.setAttribute(prop,clean(val));
+    if (node.nodeType !== 1) return;
+    for (const prop of ["title", "alt", "aria-label", "placeholder"]) {
+      const val = node.getAttribute(prop);
+      if (val && val !== clean(val)) node.setAttribute(prop, clean(val));
     }
-    if(node.matches('a[href]')){
-      const raw=node.getAttribute('href');
-      if(/^(?:tel:|mailto:)|(?:smarto\.agency|therenderpros\.com|dorapuig|dora\.puig|ascentastudio\.com|watsi\.ai|wa\.me\/|api\.whatsapp\.com)/i.test(raw)){
-        node.style.setProperty('display','none','important');
-        node.removeAttribute('href');
+    if (node.matches("a[href]")) {
+      const raw = node.getAttribute("href");
+      if (/^(?:tel:|mailto:)|(?:smarto\.agency|therenderpros\.com|ascentastudio\.com|watsi\.ai|wa\.me\/|api\.whatsapp\.com)/i.test(raw)) {
+        node.style.setProperty("display", "none", "important");
+        node.removeAttribute("href");
       }
     }
-    if(fisher && node.matches('form'))node.style.setProperty('display','none','important');
+    if (fisher && node.matches("form")) node.style.setProperty("display", "none", "important");
   };
-  const visit = node => {
+  const visit = (node) => {
     update(node);
-    if(node.nodeType!==1 || /^(?:STYLE|SCRIPT|SVG|CANVAS)$/i.test(node.tagName))return;
-    const tree=document.createTreeWalker(node,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT);
-    while(tree.nextNode())update(tree.currentNode);
+    if (node.nodeType !== 1 || /^(?:STYLE|SCRIPT|SVG|CANVAS)$/i.test(node.tagName)) return;
+    const tree = document.createTreeWalker(node, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+    while (tree.nextNode()) update(tree.currentNode);
   };
-  const watch=new MutationObserver(rows=>{
-    for(const rec of rows){
-      if(rec.type==='childList'){for(const n of rec.addedNodes)visit(n)}
-      else update(rec.target);
+  const watch = new MutationObserver((rows) => {
+    for (const rec of rows) {
+      if (rec.type === "childList") {
+        for (const n of rec.addedNodes) visit(n);
+      } else update(rec.target);
     }
   });
-  watch.observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['href','alt','title','aria-label','placeholder']});
-  const show=()=>{
-    let d=document.querySelector('dialog.ss-contact');
-    if(!d){
-      d=document.createElement('dialog');
-      d.className='ss-contact';
-      const t=document.createElement('b');t.textContent=company;
-      const close=document.createElement('button');close.textContent='×';close.setAttribute('aria-label','Close');
-      close.onclick=()=>d.close();
-      d.addEventListener('click',ev=>{if(ev.target===d)d.close()});
-      d.append(close,t,document.createTextNode(person));document.body.append(d);
+  watch.observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["href", "alt", "title", "aria-label", "placeholder"] });
+  const show = () => {
+    let d = document.querySelector("dialog.ss-contact");
+    if (!d) {
+      d = document.createElement("dialog");
+      d.className = "ss-contact";
+      const t = document.createElement("b");
+      t.textContent = company;
+      const close = document.createElement("button");
+      close.textContent = "×";
+      close.setAttribute("aria-label", "Close");
+      close.onclick = () => d.close();
+      d.addEventListener("click", (ev) => {
+        if (ev.target === d) d.close();
+      });
+      d.append(close, t, document.createTextNode(person));
+      document.body.append(d);
     }
-    if(!d.open)d.showModal();
+    if (!d.open) d.showModal();
   };
-  document.addEventListener('click',event=>{
-    if(!(event.target instanceof Element))return;
-    const b=event.target.closest('button,a,[role="button"],[data-open-menu],li');
-    const s=(b?.textContent||'').trim();
-    const contact=fisher && /^(?:about us|contact|inquire now|brochure|video|home)$/i.test((event.target.textContent||'').trim());
-    if(contact||b?.classList.contains('register')||/whatsapp|(?:^|\s)wa\.me\//i.test(s+' '+(b?.getAttribute('aria-label')||''))){
-      event.preventDefault();event.stopImmediatePropagation();
-      if(contact && event.target.textContent.trim().toLowerCase()==='home'){location.assign('/');return}
+  document.addEventListener("click", (event) => {
+    if (!(event.target instanceof Element)) return;
+    const b = event.target.closest('button,a,[role="button"],[data-open-menu],li');
+    const s = ((b == null ? void 0 : b.textContent) || "").trim();
+    const contact = fisher && /^(?:about us|contact|inquire now|brochure|video|home)$/i.test((event.target.textContent || "").trim());
+    if (contact || (b == null ? void 0 : b.classList.contains("register")) || /whatsapp|(?:^|\s)wa\.me\//i.test(s + " " + ((b == null ? void 0 : b.getAttribute("aria-label")) || ""))) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      if (contact && event.target.textContent.trim().toLowerCase() === "home") {
+        location.assign("/");
+        return;
+      }
       show();
     }
-  },true);
-})({"title":"Rives d’Aveline","company":"Swisseroo","person":"Joss Schürmann","key":"3d"})</script></head>
+  }, true);
+})({ "title": "Rives d’Aveline", "company": "Swisseroo", "person": "", "key": "3d" });
+</script><style>/* Mindestgrössen für die Villen, unabhängig vom globalen Seitenrahmen. */
+html body .s3d-flat-dashboard__status-label.ra-frei { color:#fff !important; background:#005c51 !important; }
+html body .s3d-flat-dashboard__status-label.ra-belegt { color:#fff !important; background:#643548 !important; }
+html body .horizontal-mob-curtain { display:none !important; }
+html body :is(#resetFilter,[data-switch-filter-view-type],.aboutUs-layout-close,.form--popup__contacts,.aboutUs-manager__link,.s3d-card__right-bottom-button) { min-width:44px !important; min-height:44px !important; }
+#rives-start { position:fixed; inset:0; z-index:100000; pointer-events:none; background:#292632 url("vorschau/areal.webp") center/cover no-repeat; }
+#rives-start span { position:absolute; bottom: max(28px, env(safe-area-inset-bottom)); left:24px; font:19px/1.4 Georgia,serif; background:#17141f; padding:9px 16px; border-radius:6px; color:white; }
+#rives-start span::after { display:inline-block; content:"…"; }
+/* Gleicher Bildausschnitt bis zum ersten geladenen Drehbild. Nur am Startpunkt. */
+html body .js-s3d__wrapper__canvas:has(.flyby__1__outside__85.s3d__svg__active) {
+  background: url("vorschau/areal.webp") center/cover no-repeat;
+}
+html body .s3d2-header__logo { color: #fff !important; background:none !important; display:flex; align-items:center; justify-content:center; text-decoration:none !important; width:100px; margin:0; }
+html body .s3d2-header__logo > * { display:none !important; }
+html body .s3d2-header__logo::after { content:"Rives d’Aveline"; font:13px/1.1 Georgia,serif; white-space:nowrap; }
+html body .s3d2-header__logo:only-child { max-width:100%; }
+/* Beim Scrollen hinter der Leiste dürfen Zimmernamen und Pläne nicht durchscheinen. */
+html:not([data-ra-blick]) body :is(.s3d2-header, .ButtonIconLeft--dark, .IconButton--dark, .ButtonIconRight--dark) {
+  background-color:#29363c !important; color:#fff !important;
+}
+html body :is(.vr-popup__close,.panorama-navigation button,.flat-levels-slider__nav,.faq-button,.corner-group #fullscreen,.s3d-smarto-tours__accelerometer-toggle) { min-width:44px !important; min-height:44px !important; }
+html body .corner-group { right:62px !important; }
+html body .vr-popup.ra-gross { padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+html body .vr-popup.ra-gross .vr-popup__content { border-radius:0; }
+html body .s3d-villa__virtual-tour-iframe-wrap iframe.ra-gross {
+  position:fixed; inset:0; margin:0; padding:0; border:0; z-index:1001;
+  max-width:none; max-height:none; width:100%; height:100%;
+}
+html body .vr-popup.ra-gross .vr-popup__close { right:calc(8px + env(safe-area-inset-right)); top:calc(12px + env(safe-area-inset-top)); }
+html body :is(.corner-group #fullscreen,.s3d-smarto-tours__nav-button)[aria-pressed=true] { box-shadow:inset 0 0 0 3px #00655c; }
+html body svg[data-faq-close] { width:44px !important; height:44px !important; }
+html body .faq-popup-content { max-height:100dvh; overflow:auto; background:#fafbfe; }
+html body .faq-popup-content__text { color:#364350; font-size:14px; }
+html body .faq-popup-content__title { padding-inline:32px; }
+html body .faq-popup :focus-visible { outline:3px solid #14589c !important; outline-offset:-4px; }
+@media (pointer:coarse) {
+  html body .faq-popup-content__part > svg { display:none; }
+  html body .faq-popup-content__part { overflow-wrap:anywhere; }
+}
+@media (pointer:coarse) and (max-width:480px) {
+  html body .faq-popup-content__part { width:100%; margin-bottom:12px; }
+  html body .faq-popup-content__subtitle { font-size:15px; }
+}
+html body .panorama-navigation { max-width:calc(100% - 182px); }
+html body .panorama-navigation button { flex-shrink:0; }
+/* Am Computer jeden Raum in Namensbreite zeigen, bei Platzmangel auf eine zweite Zeile. */
+@media (min-width:1025px) {
+  html body .panorama-navigation { flex-wrap:wrap; }
+  html body .panorama-navigation button { width:auto; }
+}
+html body div.pnlm-tooltip:not(.pnlm-info) span {
+  width:max-content !important; box-sizing:border-box; white-space:normal !important;
+  translate:var(--ra-x,0) 0; min-height:44px; font-size:12px !important; max-width:calc(100vw - 20px);
+  transition:background-color .2s !important;
+}
+html body .flat-levels-slider__nav { display:flex; align-items:center; justify-content:center; }
+html body .flat-levels-slider { min-width:205px; }
+html body .s3d-villa__contact__content {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:center;
+  gap:20px; margin-inline:auto; max-width:1150px; padding-block:24px;
+  border-block:1px solid #c4cdca;
+}
+html body .s3d-villa__contact__content__column { width:100%; }
+html body .s3d-villa__contact__intro { align-items:center; text-align:center; gap:12px; }
+html body .s3d-villa__contact__intro__title { padding:0; font-size:clamp(19px,2vw,26px); }
+html body .s3d-villa__contact__intro__img { margin:0; max-width:242px; }
+html body .s3d-villa__contact__manager { margin-top:0; }
+html body .s3d-villa__contact__manager__img-wrap { width:56px; margin:0 0 10px; order:-1; }
+html body .s3d-villa__contact__manager__title { color:#394a47; font-size:14px; }
+@media (max-width:768px) {
+  html body .s3d-villa__contact__content { grid-template-columns:minmax(0,1fr); }
+  html body .s3d-villa__contact__manager__name { font-size:18px; }
+}
+html body .s3d-villa__contact__content__column:has(> .ra-anfrage) { display:flex; justify-content:center; }
+html body button.ra-anfrage {
+  display:inline-flex; align-items:center; justify-content:center; max-width:100%;
+  min-height:48px; padding:12px 22px; border:0; border-radius:12px; background:#173731;
+  color:white; font:500 16px/1.3 system-ui,sans-serif; cursor:pointer;
+}
+html body button.ra-anfrage:is(:hover,:focus-visible) { background:#005c51; }
+html body button.ra-anfrage:focus-visible { outline:3px solid #134e91; outline-offset:4px; }
+@media (max-height:460px) and (max-width:480px) {
+  html body .flat-plan { --flat-plan-scale:.28; }
+  html body .flat-levels-slider { left:auto; right:4px; bottom:58px; }
+}
+@media (max-height:340px) and (min-width:481px) {
+  html body .flat-plan { --flat-plan-scale:.32; }
+  html body .flat-levels-slider { top:74px; bottom:auto; }
+}
+@media (max-height:400px) and (min-width:769px) {
+  html body .s3d-villa__virtual-tour-wrap { padding-top:64px; gap:84px; }
+  html body .s3d-villa__floor__title { font-size:36px; letter-spacing:-.6px; }
+}
+@media(max-width:768px){
+  html body .s3d-villa__floor__title { flex:1 1 auto; min-width:0; font-size:clamp(22px,6.9vw,40px); line-height:1.15; overflow-wrap:anywhere; }
+  html body .s3d-smarto-tours__navbar { bottom:64px; max-height:min(44svh,calc(100svh - 116px)); }
+}
+@media(max-width:1024px) {
+  html body .panorama-navigation { min-height:52px; max-width:calc(100% - 174px); }
+  html body .panorama-navigation::after { top:18px; }
+  html body .panorama-navigation.active { max-height:65svh; overflow:auto; }
+}
+@media(max-width:379px) {
+  html body .s3d2-header__logo { max-width:66px; }
+  html body .s3d2-header__logo::after { white-space:normal; text-align:center; font-size:13px; }
+  html body button.ButtonIconLeft.ButtonIconLeft--dark { padding-inline:5px !important; white-space:nowrap; }
+  html body button.ButtonIconLeft.ButtonIconLeft--dark span { font-size:12px !important; white-space:nowrap; }
+  html body button.ButtonIconLeft.ButtonIconLeft--dark svg { display:none !important; }
+}
+html body :is(button.ButtonIconLeft, button.ButtonIconRight, button.ButtonWithoutIcon, button.IconButton, .s3d2-header__back-button, .s3d2-header__nav-button, .s3d2-header__logo, .s3d-filter .Link, .s3d-ctr__theme label, .menu-nav-link, .menu-dropdown-toggle, .menu-nav-link .js-s3d-nav__btn, .s3d-villa__contact-location-intro-item__social-item, .f-button, .swal2-close, .s3d-smarto-tours__nav-button, .s3d-smarto-tours button) {
+  box-sizing: border-box;
+  min-height: 44px !important;
+  min-width: 44px !important;
+}
+html body :is(.menu-nav-link .js-s3d-nav__btn,.s3d-filter .Link, .js-s3d-ctr__theme label, .menu-dropdown-toggle) {
+  display: flex;
+  align-items: center;
+}
+html body .s3d-villa__contact-location-intro-item__social-item { justify-content: center; }
+html body :focus-visible { outline: 3px solid #ffb37a !important; outline-offset: -3px !important; box-shadow: inset 0 0 0 5px #17141f !important; }
+html body .s3d-villa__floor-explication-screen-table__title { overflow-wrap: break-word; }
+html body .s3d-card__middle { cursor: pointer; min-height: 44px; }
+html body :is(.MenuMobileButton,.menu-header-close,.menu-header-close-elem-wrapper,.Range__input) { min-width:44px !important; min-height:44px !important; box-sizing:border-box; }
+html body .menu-header-close-elem-wrapper { display:flex; align-items:center; justify-content:center; }
+html body :is([role=button],button,a,input) { scroll-margin-block:82px 64px; }
+html body .swal2-popup { max-width: calc(100vw - 28px); }
+html body .swal2-container .swal2-title { overflow-wrap: anywhere; }
+#ra-teilen { margin:auto; padding:24px; width:min(440px,94vw); max-height:94svh; border:0; border-radius:14px; background:white; color:#17141f; font:16px/1.4 system-ui,sans-serif; }
+#ra-teilen::backdrop { background:#17141f99; }
+#ra-teilen h2 { font-size:21px; margin:0 0 12px; }
+#ra-teilen input { width:100%; border:1px solid #5d5868; font:inherit; padding:9px; margin:4px 0 12px; min-height:44px; }
+#ra-teilen button { margin:4px 8px 0 0; padding:10px 12px; font:inherit; color:white; background:#17141f; border-radius:8px; min-height:44px; }
+.ra-gesamt,.ra-flaeche { display:block; width:100%; text-align:left; color:#312c3a; font:15px/1.45 system-ui,sans-serif; }
+.ra-gesamt { font-weight:600; margin-bottom:8px; }
+.ra-flaeche { margin:10px 0; }
+html[data-ra-nah] body :is(.js-s3d-ctr__theme,[data-mobile-theme-switcher]) { display:none !important; }
+#ra-ansicht { pointer-events:none; position:fixed; z-index:3; top:86px; left:50%; transform:translateX(-50%); width:max-content; max-width:94vw; padding:7px 12px; border-radius:6px; background:#17141fee; color:#fff; font:14px/1.32 system-ui,sans-serif; text-align:center; }
+html body .s3d-flat-dashboard__gallery-button:has(.ra-fotos) { flex-wrap:wrap; justify-content:center; height:auto !important; padding-block:8px; max-width:calc(100vw - 32px); row-gap:2px; }
+.ra-fotos { display:block; width:100%; font:12px/1.35 system-ui,sans-serif; white-space:normal; text-align:center; }
+html body .s3d-villa__virtual-tour-iframe-wrap:has([data-ra-src]) {
+  scroll-margin-block:78px 0;
+  min-height:0 !important;
+  max-height:calc(100svh - 84px) !important;
+  background:#24212d url("vorschau/areal.webp") center/cover no-repeat;
+}
+html body .s3d-villa__virtual-tour-iframe-wrap:has([data-ra-src*="villa-07"]) { background-image:url("vorschau/villa-7-0.webp"); }
+html body iframe[data-ra-src]:not(.ra-gross):not(:fullscreen) { max-height:calc(100svh - 84px) !important; }
+html body iframe[data-ra-src]:not([data-ra-aktiv]) { visibility:hidden; }
+@media (max-width:380px) and (min-height:430px) {
+  html body .s3d-villa__virtual-tour-iframe-wrap:has([data-ra-src]) { scroll-margin-block:144px 0; }
+}
+/* Drehen und Verschieben bleiben getrennte Eingaben. */
+html[data-ra-blick] .s3d-mobile .SpinNav {
+  display:flex !important; align-items:center; justify-content:space-between;
+  position:absolute !important; bottom:max(6px,env(safe-area-inset-bottom)) !important;
+  width:198px !important; height:44px !important; left:50% !important; transform:translateX(-50%) !important;
+  pointer-events:none !important; padding:0 !important; background:transparent !important;
+}
+html[data-ra-blick] .s3d-mobile .SpinNav__arrow {
+  pointer-events:auto; width:44px; height:44px; min-width:44px; min-height:44px;
+  background:#fff; color:#17141f; border-radius:50%; box-shadow:0 1px 6px #17141f4d;
+}
+html[data-ra-blick] .s3d-mobile .SpinNav > :not(button) { display:none; }
+html[data-ra-blick] .s3d-mobile .SpinNav.inLoad .fs-preloader-amount {
+  display:block; position:absolute; bottom:49px; left:50%; transform:translateX(-50%);
+  background:#17141fe6; color:#fff; padding:4px 9px; border-radius:6px;
+}
+html body .s3d-mobile .js-s3d-filter.ra-offen {
+  display:block !important; visibility:visible !important; opacity:1 !important;
+  position:fixed !important; top:auto !important; bottom:62px !important;
+  left:50% !important; right:auto !important; transform:translateX(-50%) !important;
+  width:min(380px,calc(100vw - 24px)) !important; max-height:calc(100svh - 76px) !important;
+  overflow-y:auto; z-index:12; pointer-events:auto; background:#fff;
+  box-shadow:0 4px 24px #17141f38; border-radius:12px;
+}
+/* Schmales Fenster ohne Handy-Kennung: Der Viewer behält sonst die Filterspalte
+   des Computers und schiebt die Karten aus dem Bild. Karten einspaltig zeigen,
+   der Filter öffnet sich über die vorhandene Taste. */
+@media (max-width:680px) {
+  html.desktop body .s3d-pl {
+    grid-template-columns:minmax(0,1fr); grid-template-rows:auto 1fr; grid-template-areas:"amount" "content";
+    column-gap:0; padding:calc(var(--s3d-header) + 8px) 0 0;
+  }
+  html.desktop body .s3d-pl__container { grid-area:content; min-height:0; }
+  /* Die letzte Karte muss sich über die Filtertaste schieben lassen. */
+  html.desktop body .s3d-pl__container .s3d-pl__list { padding-bottom:140px; }
+  html.desktop body .s3d-pl__filter-container { display:contents; }
+  html.desktop body .s3d-pl .js-s3d-filter:not(.ra-offen) { display:none !important; }
+  html.desktop body .s3d-mobile .js-s3d-filter.ra-offen { bottom:130px !important; max-height:calc(100svh - 144px) !important; }
+}
+/* Gleiche Lage, breiteres Fenster (Handy quer): Die leere rechte Spalte liess die Karten überlaufen. */
+@media (min-width:681px) and (max-width:1024px) {
+  html.desktop body .s3d-pl { grid-template-columns:min(300px,40vw) minmax(0,1fr); grid-template-areas:"filter content" "filter content"; }
+}
+html body #ra-filter { padding-inline:12px; font-size:14px; }
+html body #ra-filter[aria-expanded=true] { background:#17141f; color:white; }
+html body .s3d-mobile .js-s3d-filter.ra-offen .js-s3d-filter__close {
+  display:flex; align-items:center; justify-content:center; min-width:44px; min-height:44px;
+}
+html body [data-mobile-navigation-menu-close] { display:flex; align-items:center; justify-content:center; min-width:44px; min-height:44px; }
+@media (max-width: 480px) {
+  html body .s3d-flat-dashboard__gallery-button { font-size: 13px; }
+  html body .s3d2-header { padding-left: max(8px, env(safe-area-inset-left)); padding-right: max(8px, env(safe-area-inset-right)); }
+}
+@media (max-width: 960px) {
+  html body .menu-header-close { min-width:44px; min-height:44px; }
+  html body .menu-nav .menu-nav-link { padding-top:0; padding-bottom:0; }
+  html body .menu-nav-link > div:first-child,
+  html body .menu-nav-link .js-s3d-nav__btn,
+  html body .menu-nav-link .menu-dropdown-toggle { display:flex; align-items:center; min-height:44px; min-width:44px; }
+}
+/* Auch bei Mauszeiger im schmalen Tourfenster die kompakte Navigation verwenden. */
+@media (max-width: 620px), (max-width: 760px) and (max-height: 520px) {
+  html body .header { padding-left:8px; padding-right:8px; }
+  html body .header .s3d2-header { padding:2px; }
+  html body .header .s3d2-header__logo { max-width:66px; min-height:44px; }
+  html body .header .s3d2-header__logo::after { white-space:normal; text-align:center; }
+  html body .header .s3d2-header__hide-block-opener,
+  html body .header .s3d2-header__nav-button,
+  html body .header [data-history-back-button] span,
+  html body .header .ButtonIconRight span,
+  html body .header .ButtonIconLeft svg { display:none; }
+  html body .header .ButtonIconRight,
+  html body .header .IconButton,
+  html body .header .ButtonIconLeft { min-width:44px !important; min-height:44px !important; }
+  html body .header .ButtonIconRight svg { margin:0; }
+  html body .header .ButtonIconRight,
+  html body .header .IconButton,
+  html body .header .s3d2-header__back-button { width:44px; height:44px; padding:4px; margin:0; justify-content:center; }
+  html body .header .ButtonIconLeft { padding:0 5px; min-height:44px; min-width:44px; }
+  html body .header .ButtonIconLeft span { font-size:12px; white-space:normal !important; line-height:1.15; }
+}
+@media (max-width: 359px) {
+  html body .header [data-history-back-button] { display:none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body *,html body *::before,html body *::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+}
+/* Auch die Taste, die das englische Auswahlfenster erneut öffnen würde, bleibt weg. */
+html body [data-s3d-touch-mode-popup-open] { display:none !important; }
+/* Broschüre wird nicht mitgeliefert, die Datenblätter stehen bei jeder Villa. */
+.menu-nav-link[data-href$="brochure.pdf"]{display:none!important}
+</style><script>(() => {
+  const l = window.SWI.l;
+  const t = {
+    de: ["Rundblick", "Vollbild", "Hilfe", "Vorherige Ebene", "Nächste Ebene", "Schliessen", "Familienzimmer / Arbeitszimmer"],
+    fr: ["Panorama", "Plein écran", "Aide", "Niveau précédent", "Niveau suivant", "Fermer", "Séjour familial / bureau"],
+    it: ["Panorama", "Schermo intero", "Guida", "Livello precedente", "Livello successivo", "Chiudi", "Soggiorno / studio"],
+    en: ["Panorama", "Full screen", "Help", "Previous level", "Next level", "Close", "Family room / study"]
+  }[l];
+  const wahl = ".s3d-smarto-tours__nav-button,.corner-group #fullscreen,.faq-button,.flat-levels-slider__nav,[data-mobile-fullscreen-mode-close],svg[data-faq-close]";
+  const voll = "#fullscreen,.s3d-smarto-tours__nav-button--fullscreen";
+  function fenster(taste, gross) {
+    const popup = frameElement.closest(".vr-popup");
+    if (popup) popup.classList.toggle("ra-gross", gross);
+    else {
+      if (frameElement.showPopover) {
+        if (gross) {
+          frameElement.popover = "manual";
+          frameElement.showPopover();
+        } else {
+          frameElement.hidePopover();
+          frameElement.removeAttribute("popover");
+        }
+      }
+      frameElement.classList.toggle("ra-gross", gross);
+    }
+    frameElement.dispatchEvent(new Event("rivesgroesse", { bubbles: true }));
+    taste.setAttribute("aria-pressed", String(gross));
+    taste.focus({ preventScroll: true });
+  }
+  addEventListener("click", (e) => {
+    var _a, _b;
+    const taste = (_b = (_a = e.target).closest) == null ? void 0 : _b.call(_a, voll);
+    if (!taste || !(frameElement == null ? void 0 : frameElement.closest(".vr-popup,.s3d-villa__virtual-tour-iframe-wrap"))) return;
+    if (!taste.matches("a") && document.fullscreenEnabled && document.body.requestFullscreen) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    fenster(taste, !frameElement.closest(".ra-gross"));
+  }, true);
+  let offenBis = 0, tick = 0;
+  function ausrichten() {
+    for (const el of document.querySelectorAll("div.pnlm-tooltip:not(.pnlm-info) span")) {
+      const a = el.getBoundingClientRect(), alt = parseFloat(el.style.getPropertyValue("--ra-x")) || 0;
+      if (!a.width || a.left - alt > innerWidth || a.right - alt < 0) continue;
+      const dx = Math.round(Math.max(8 - a.left + alt, Math.min(0, innerWidth - 8 - a.right + alt)));
+      if (dx !== alt) el.style.setProperty("--ra-x", dx + "px");
+    }
+    tick = performance.now() < offenBis ? requestAnimationFrame(ausrichten) : 0;
+  }
+  function bewege() {
+    offenBis = performance.now() + 1500;
+    if (!tick) tick = requestAnimationFrame(ausrichten);
+  }
+  function aktivieren() {
+    let i = 0;
+    for (const el of document.querySelectorAll(wahl)) {
+      el.setAttribute("role", "button");
+      el.tabIndex = 0;
+      const name = el.title || (el.matches(".faq-button") ? t[2] : el.matches(".flat-levels-slider__nav") ? t[3 + i++ % 2] : el.matches("[data-faq-close],[data-mobile-fullscreen-mode-close]") ? t[5] : t[1]);
+      el.setAttribute("aria-label", name);
+    }
+    for (const taste of document.querySelectorAll(".s3d-smarto-tours__navbar button")) {
+      if (taste.innerText.includes("\\")) taste.textContent = t[6];
+    }
+    for (const el of document.querySelectorAll("canvas")) {
+      el.setAttribute("role", "img");
+      const aktiv = document.querySelector(".panorama-navigation button.active,.s3d-smarto-tours__navbar button.active");
+      el.setAttribute("aria-label", t[0] + (aktiv ? " · " + aktiv.innerText.trim() : ""));
+    }
+  }
+  addEventListener("keydown", (e) => {
+    var _a, _b, _c, _d, _e;
+    const hilfe = document.querySelector(".faq-popup");
+    if ((hilfe == null ? void 0 : hilfe.offsetWidth) && e.key === "Escape") {
+      e.preventDefault();
+      (_a = hilfe.querySelector("button[data-faq-close]")) == null ? void 0 : _a.click();
+    } else if ((hilfe == null ? void 0 : hilfe.offsetWidth) && e.key === "Tab") {
+      e.preventDefault();
+      const [x, ok] = hilfe.querySelectorAll("[data-faq-close]");
+      (_b = document.activeElement === x ? ok : x) == null ? void 0 : _b.focus();
+    } else if (e.key === "Escape" && (frameElement == null ? void 0 : frameElement.closest(".ra-gross"))) {
+      fenster(document.querySelector(voll), false);
+    } else if (e.key === "Escape" && !document.fullscreenElement && parent !== window && (frameElement == null ? void 0 : frameElement.closest(".vr-popup"))) {
+      (_c = frameElement.closest(".vr-popup").querySelector(".vr-popup__close")) == null ? void 0 : _c.click();
+    } else if (!e.repeat && [" ", "Enter"].includes(e.key) && ((_e = (_d = e.target).matches) == null ? void 0 : _e.call(_d, wahl))) {
+      e.preventDefault();
+      e.target.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, view: window }));
+    }
+  });
+  addEventListener("DOMContentLoaded", () => {
+    aktivieren();
+    const hilfe = document.querySelector(".faq-popup");
+    if (hilfe) {
+      hilfe.setAttribute("role", "dialog");
+      hilfe.setAttribute("aria-label", t[2]);
+      addEventListener("click", (e) => {
+        var _a, _b, _c, _d, _e, _f;
+        if ((_b = (_a = e.target).closest) == null ? void 0 : _b.call(_a, ".faq-button")) (_c = hilfe.querySelector("svg[data-faq-close]")) == null ? void 0 : _c.focus();
+        if (e.target === hilfe || ((_e = (_d = e.target).closest) == null ? void 0 : _e.call(_d, "[data-faq-close]"))) (_f = document.querySelector(".faq-button")) == null ? void 0 : _f.focus();
+      });
+      if (matchMedia("(pointer: coarse)").matches) {
+        const tipps = {
+          de: ["Umsehen", "Mit einem Finger über das Bild streichen.", "Ebene wählen", "Unten auf einen Pfeil tippen.", "Raum wählen", "Oben auf den Raumnamen tippen."],
+          fr: ["Observer", "Glissez un doigt sur l’image.", "Étage", "Touchez une flèche en bas.", "Pièce", "Touchez le nom de la pièce en haut."],
+          it: ["Esplora", "Scorri con un dito sulla foto.", "Piano", "Tocca una freccia in basso.", "Stanza", "Tocca il nome della stanza in alto."],
+          en: ["Look around", "Drag across the image with one finger.", "Floor", "Tap an arrow at the bottom.", "Room", "Tap the room name at the top."]
+        }[l];
+        hilfe.querySelectorAll(".faq-popup-content__subtitle,.faq-popup-content__text").forEach((el, i) => {
+          if (tipps[i]) el.textContent = tipps[i];
+        });
+      }
+    }
+    if (document.querySelector("#panorama")) {
+      for (const event of ["resize", "pointerup", "pointerdown", "touchend", "wheel", "load"]) addEventListener(event, bewege, { passive: true });
+      new MutationObserver(bewege).observe(document.getElementById("panorama"), { childList: true, subtree: true });
+      bewege();
+    }
+    const raeume = document.querySelector(".panorama-navigation");
+    if (raeume) new MutationObserver(() => {
+      if (!raeume.classList.contains("active")) raeume.scrollTop = 0;
+    }).observe(raeume, { attributes: true, attributeFilter: ["class"] });
+    let offen = false;
+    new MutationObserver(() => {
+      if (!offen) {
+        offen = true;
+        requestAnimationFrame(() => {
+          offen = false;
+          aktivieren();
+        });
+      }
+    }).observe(document.body, { childList: true, subtree: true });
+    addEventListener("click", () => setTimeout(aktivieren, 260));
+  });
+})();
+</script></head>
 <body>
 
 <div class="page__inner" data-scroll-container>
@@ -528,647 +914,501 @@ body{--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: 
 </div>
 
 
-<script>
-    let pannellumData = [{"img":{"ID":6311,"id":6311,"title":"P1_FIX","filename":"P1_FIX.jpg","filesize":7633656,"url":"../visits\/wp-content\/uploads\/2025\/10\/P1_FIX.jpg","link":"../visits\/en\/english-mension-fisher-island-lot7\/p1_fix\/","alt":"","author":"1","description":"","caption":"","name":"p1_fix","status":"inherit","uploaded_to":6307,"date":"2025-10-24 12:40:25","modified":"2025-10-24 12:40:25","menu_order":0,"mime_type":"image\/jpeg","type":"image","subtype":"jpeg","icon":"../visits\/wp-includes\/images\/media\/default.png","width":6000,"height":3000,"sizes":{"thumbnail":"../visits\/wp-content\/uploads\/2025\/10\/P1_FIX.jpg","thumbnail-width":128,"thumbnail-height":64,"medium":"../visits\/wp-content\/uploads\/2025\/10\/P1_FIX.jpg","medium-width":6000,"medium-height":3000,"medium_large":"../visits\/wp-content\/uploads\/2025\/10\/P1_FIX.jpg","medium_large-width":768,"medium_large-height":384,"large":"../visits\/wp-content\/uploads\/2025\/10\/P1_FIX.jpg","large-width":6000,"large-height":3000}},"audio_url":"","title":"prem1","image_pin_data":[{"pitch":0.07415032076577432462727301754057407379150390625,"yaw":33.5316834602587050540023483335971832275390625,"type":"scene","id":"selectedOption_1_0","text":"(English) prem2","text_key":"prem2","sceneId":"1","targetPitch":0,"targetYaw":0,"cssClass":"pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_1_0"}],"image_title":"Front yard","default_yaw":"0","property_level":"1","field_path":"image_group_0_image_pin_data"},{"img":{"ID":6312,"id":6312,"title":"P2_FIX","filename":"P2_FIX.jpg","filesize":6443281,"url":"../visits\/wp-content\/uploads\/2025\/10\/P2_FIX.jpg","link":"../visits\/en\/english-mension-fisher-island-lot7\/p2_fix\/","alt":"","author":"1","description":"","caption":"","name":"p2_fix","status":"inherit","uploaded_to":6307,"date":"2025-10-24 12:40:26","modified":"2025-10-24 12:40:26","menu_order":0,"mime_type":"image\/jpeg","type":"image","subtype":"jpeg","icon":"../visits\/wp-includes\/images\/media\/default.png","width":6000,"height":3000,"sizes":{"thumbnail":"../visits\/wp-content\/uploads\/2025\/10\/P2_FIX.jpg","thumbnail-width":128,"thumbnail-height":64,"medium":"../visits\/wp-content\/uploads\/2025\/10\/P2_FIX.jpg","medium-width":6000,"medium-height":3000,"medium_large":"../visits\/wp-content\/uploads\/2025\/10\/P2_FIX.jpg","medium_large-width":768,"medium_large-height":384,"large":"../visits\/wp-content\/uploads\/2025\/10\/P2_FIX.jpg","large-width":6000,"large-height":3000}},"audio_url":"","title":"prem2","image_pin_data":[{"pitch":-1.6869094412383847103598100147792138159275054931640625,"yaw":4.1431256406957572835381142795085906982421875,"type":"scene","id":"selectedOption_2_0","text":"prem3","text_key":"prem3","sceneId":"2","targetPitch":0,"targetYaw":0,"cssClass":"pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_2_0"},{"pitch":-11.345695065669250567452763789333403110504150390625,"yaw":-151.305402833166454001911915838718414306640625,"type":"scene","id":"selectedOption_0_1","text":"prem1","text_key":"prem1","sceneId":"0","targetPitch":0,"targetYaw":0,"cssClass":"pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_0_1"}],"image_title":"Covered entry","default_yaw":"0","property_level":"1","field_path":"image_group_1_image_pin_data"},{"img":{"ID":6313,"id":6313,"title":"P3","filename":"P3.jpg","filesize":5092657,"url":"../visits\/wp-content\/uploads\/2025\/10\/P3.jpg","link":"../visits\/en\/english-mension-fisher-island-lot7\/p3\/","alt":"","author":"1","description":"","caption":"","name":"p3","status":"inherit","uploaded_to":6307,"date":"2025-10-24 12:40:27","modified":"2025-10-24 12:40:27","menu_order":0,"mime_type":"image\/jpeg","type":"image","subtype":"jpeg","icon":"../visits\/wp-includes\/images\/media\/default.png","width":6000,"height":3000,"sizes":{"thumbnail":"../visits\/wp-content\/uploads\/2025\/10\/P3.jpg","thumbnail-width":128,"thumbnail-height":64,"medium":"../visits\/wp-content\/uploads\/2025\/10\/P3.jpg","medium-width":6000,"medium-height":3000,"medium_large":"../visits\/wp-content\/uploads\/2025\/10\/P3.jpg","medium_large-width":768,"medium_large-height":384,"large":"../visits\/wp-content\/uploads\/2025\/10\/P3.jpg","large-width":6000,"large-height":3000}},"audio_url":"","title":"prem3","image_pin_data":[{"pitch":-10.781078333434532368073632824234664440155029296875,"yaw":-15.3749328898323938119574449956417083740234375,"type":"scene","id":"selectedOption_3_0","text":"prem4","text_key":"prem4","sceneId":"3","targetPitch":0,"targetYaw":0,"cssClass":"pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_3_0"},{"pitch":-7.259800238702187158423839719034731388092041015625,"yaw":-0.447357168969801932689733803272247314453125,"type":"scene","id":"selectedOption_4_1","text":"prem5","text_key":"prem5","sceneId":"4","targetPitch":0,"targetYaw":0,"cssClass":"pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_4_1"},{"pitch":0.52327349170706582981438259594142436981201171875,"yaw":62.2862352341222731411107815802097320556640625,"type":"scene","id":"selectedOption_7_2","text":"prem8","text_key":"prem8","sceneId":"7","targetPitch":0,"targetYaw":0,"cssClass":"pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_7_2"},{"pitch":-5.8323473138403034710108840954490005970001220703125,"yaw":178.5663968242519104023813270032405853271484375,"type":"scene","id":"selectedOption_1_3","text":"prem2","text_key":"prem2","sceneId":"1","targetPitch":0,"targetYaw":0,"cssClass":"pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_1_3"}],"image_title":"Entry foyer","default_yaw":"0","property_level":"1","field_path":"image_group_2_image_pin_data"},{"img":{"ID":6314,"id":6314,"title":"P4","filename":"P4.jpg","filesize":3871547,"url":"../visits\/wp-content\/uploads\/2025\/10\/P4.jpg","link":"../visits\/en\/english-mension-fisher-island-lot7\/p4\/","alt":"","author":"1","description":"","caption":"","name":"p4","status":"inherit","uploaded_to":6307,"date":"2025-10-24 12:40:28","modified":"2025-10-24 12:40:28","menu_order":0,"mime_type":"image\/jpeg","type":"image","subtype":"jpeg","icon":"../visits\/wp-includes\/images\/media\/default.png","width":6000,"height":3000,"sizes":{"thumbnail":"../visits\/wp-content\/uploads\/2025\/10\/P4.jpg","thumbnail-width":128,"thumbnail-height":64,"medium":"../visits\/wp-content\/uploads\/2025\/10\/P4.jpg","medium-width":6000,"medium-height":3000,"medium_large":"../visits\/wp-content\/uploads\/2025\/10\/P4.jpg","medium_large-width":768,"medium_large-height":384,"large":"../visits\/wp-content\/uploads\/2025\/10\/P4.jpg","large-width":6000,"large-height":3000}},"audio_url":"","title":"prem4","image_pin_data":[{"pitch":-2.090516556071265075189558046986348927021026611328125,"yaw":158.3400164381326931106741540133953094482421875,"type":"scene","id":"selectedOption_2_0","text":"prem3","text_key":"prem3","sceneId":"2","targetPitch":0,"targetYaw":0,"cssClass":"pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_2_0"},{"pitch":-5.9321364283616073720395434065721929073333740234375,"yaw":-7.0944001421981965904706157743930816650390625,"type":"scene","id":"selectedOption_4_1","text":"prem5","text_key":"prem5","sceneId":"4","targetPitch":0,"targetYaw":0,"cssClass":"pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_4_1"},{"pitch":-4.26191079768674452310506239882670342922210693359375,"yaw":39.086529891458440033602528274059295654296875,"type":"scene","id":"selectedOption_5_2","text":"prem6","text_key":"prem6","sceneId":"5","targetPitch":0,"targetYaw":0,"cssClass":"pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_5_2"},{"pitch":-1.1273737950408670993596160769811831414699554443359375,"yaw":133.0350116755211047347984276711940765380859375,"type":"scene","id":"selectedOption_7_3","text":"prem8","text_key":"prem8","sceneId":"7","targetPitch":0,"targetYaw":0,"cssClass":"pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_7_3"}],"image_title":"Living room","default_yaw":"0","property_level":"1","field_path":"image_group_3_image_pin_data"},{"img":{"ID":6315,"id":6315,"title":"P5_FIX","filename":"P5_FIX.jpg","filesize":5686673,"url":"../visits\/wp-content\/uploads\/2025\/10\/P5_FIX.jpg","link":"../visits\/en\/english-mension-fisher-island-lot7\/p5_fix\/","alt":"","author":"1","description":"","caption":"","name":"p5_fix","status":"inherit","uploaded_to":6307,"date":"2025-10-24 12:41:04","modified":"2025-10-24 12:41:04","menu_order":0,"mime_type":"image\/jpeg","type":"image","subtype":"jpeg","icon":"../visits\/wp-includes\/images\/media\/default.png","width":6000,"height":3000,"sizes":{"thumbnail":"../visits\/wp-content\/uploads\/2025\/10\/P5_FIX.jpg","thumbnail-width":128,"thumbnail-height":64,"medium":"../visits\/wp-content\/uploads\/2025\/10\/P5_FIX.jpg","medium-width":6000,"medium-height":3000,"medium_large":"../visits\/wp-content\/uploads\/2025\/10\/P5_FIX.jpg","medium_large-width":768,"medium_large-height":384,"large":"../visits\/wp-content\/uploads\/2025\/10\/P5_FIX.jpg","large-width":6000,"large-height":3000}},"audio_url":"","title":"prem5","image_pin_data":[{"pitch":-6.7684013297919722873530190554447472095489501953125,"yaw":170.9609680307636381257907487452030181884765625,"type":"scene","id":"selectedOption_3_0","text":"prem4","text_key":"prem4","sceneId":"3","targetPitch":0,"targetYaw":0,"cssClass":"pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_3_0"},{"pitch":-3.737080160583442278721122420392930507659912109375,"yaw":91.952711421882440845365636050701141357421875,"type":"scene","id":"selectedOption_5_1","text":"prem6","text_key":"prem6","sceneId":"5","targetPitch":0,"targetYaw":0,"cssClass":"pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_5_1"},{"pitch":-2.34354930515456683082220479263924062252044677734375,"yaw":-95.958723069247525927494280040264129638671875,"type":"scene","id":"selectedOption_16_2","text":"prem17","text_key":"prem17","sceneId":"16","targetPitch":0,"targetYaw":0,"cssClass":"pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_16_2"}],"image_title":"Terrace","default_yaw":"0","property_level":"1","field_path":"image_group_4_image_pin_data"},{"img":{"ID":6316,"id":6316,"title":"P6","filename":"P6.jpg","filesize":5392649,"url":"../visits\/wp-content\/uploads\/2025\/10\/P6.jpg","link":"../visits\/en\/english-mension-fisher-island-lot7\/p6\/","alt":"","author":"1","description":"","caption":"","name":"p6","status":"inherit","uploaded_to":6307,"date":"2025-10-24 12:41:06","modified":"2025-10-24 12:41:06","menu_order":0,"mime_type":"image\/jpeg","type":"image","subtype":"jpeg","icon":"../visits\/wp-includes\/images\/media\/default.png","width":6000,"height":3000,"sizes":{"thumbnail":"../visits\/wp-content\/uploads\/2025\/10\/P6.jpg","thumbnail-width":128,"thumbnail-height":64,"medium":"../visits\/wp-content\/uploads\/2025\/10\/P6.jpg","medium-width":6000,"medium-height":3000,"medium_large":"../visits\/wp-content\/uploads\/2025\/10\/P6.jpg","medium_large-width":768,"medium_large-height":384,"large":"../visits\/wp-content\/uploads\/2025\/10\/P6.jpg","large-width":6000,"large-height":3000}},"audio_url":"","title":"prem6","image_pin_data":[{"pitch":-4.012661778591972705498847062699496746063232421875,"yaw":94.492379359560118246008642017841339111328125,"type":"scene","id":"selectedOption_4_0","text":"prem5","text_key":"prem5","sceneId":"4","targetPitch":0,"targetYaw":0,"cssClass":"pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_4_0"},{"pitch":-2.284627332717374059711801237426698207855224609375,"yaw":38.3494385104437469635740853846073150634765625,"type":"scene","id":"selectedOption_3_1","text":"prem4","text_key":"prem4","sceneId":"3","targetPitch":0,"targetYaw":0,"cssClass":"pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_3_1"},{"pitch":-3.898906576280793512268019185285083949565887451171875,"yaw":16.0992334335650184584665112197399139404296875,"type":"scene","id":"selectedOption_7_2","text":"prem8","text_key":"prem8","sceneId":"7","targetPitch":0,"targetYaw":0,"cssClass":"pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_7_2"},{"pitch":-4.83410041999528505840544312377460300922393798828125,"yaw":-118.54476283736488539943820796906948089599609375,"type":"scene","id":"selectedOption_6_3","text":"prem7","text_key":"prem7","sceneId":"6","targetPitch":0,"targetYaw":0,"cssClass":"pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_6_3"}],"image_title":"Family room","default_yaw":"0","property_level":"1","field_path":"image_group_5_image_pin_data"},{"img":{"ID":6317,"id":6317,"title":"P7","filename":"P7.jpg","filesize":5573319,"url":"../visits\/wp-content\/uploads\/2025\/10\/P7.jpg","link":"../visits\/en\/english-mension-fisher-island-lot7\/p7\/","alt":"","author":"1","description":"","caption":"","name":"p7","status":"inherit","uploaded_to":6307,"date":"2025-10-24 12:41:07","modified":"2025-10-24 12:41:07","menu_order":0,"mime_type":"image\/jpeg","type":"image","subtype":"jpeg","icon":"../visits\/wp-includes\/images\/media\/default.png","width":6000,"height":3000,"sizes":{"thumbnail":"../visits\/wp-content\/uploads\/2025\/10\/P7.jpg","thumbnail-width":128,"thumbnail-height":64,"medium":"../visits\/wp-content\/uploads\/2025\/10\/P7.jpg","medium-width":6000,"medium-height":3000,"medium_large":"../visits\/wp-content\/uploads\/2025\/10\/P7.jpg","medium_large-width":768,"medium_large-height":384,"large":"../visits\/wp-content\/uploads\/2025\/10\/P7.jpg","large-width":6000,"large-height":3000}},"audio_url":"","title":"prem7","image_pin_data":[{"pitch":-2.980597433048682631806514109484851360321044921875,"yaw":-41.65407450611792228301055729389190673828125,"type":"scene","id":"selectedOption_5_0","text":"prem6","text_key":"prem6","sceneId":"5","targetPitch":0,"targetYaw":0,"cssClass":"pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_5_0"}],"image_title":"BBQ terrace","default_yaw":"0","property_level":"1","field_path":"image_group_6_image_pin_data"},{"img":{"ID":6318,"id":6318,"title":"P8","filename":"P8.jpg","filesize":6429874,"url":"../visits\/wp-content\/uploads\/2025\/10\/P8.jpg","link":"../visits\/en\/english-mension-fisher-island-lot7\/p8\/","alt":"","author":"1","description":"","caption":"","name":"p8","status":"inherit","uploaded_to":6307,"date":"2025-10-24 12:41:09","modified":"2025-10-24 12:41:09","menu_order":0,"mime_type":"image\/jpeg","type":"image","subtype":"jpeg","icon":"../visits\/wp-includes\/images\/media\/default.png","width":6000,"height":3000,"sizes":{"thumbnail":"../visits\/wp-content\/uploads\/2025\/10\/P8.jpg","thumbnail-width":128,"thumbnail-height":64,"medium":"../visits\/wp-content\/uploads\/2025\/10\/P8.jpg","medium-width":6000,"medium-height":3000,"medium_large":"../visits\/wp-content\/uploads\/2025\/10\/P8.jpg","medium_large-width":768,"medium_large-height":384,"large":"../visits\/wp-content\/uploads\/2025\/10\/P8.jpg","large-width":6000,"large-height":3000}},"audio_url":"","title":"prem8","image_pin_data":[{"pitch":-8.868260790415700256517084199003875255584716796875,"yaw":-77.954657290922114043496549129486083984375,"type":"scene","id":"selectedOption_3_0","text":"prem4","text_key":"prem4","sceneId":"3","targetPitch":0,"targetYaw":0,"cssClass":"pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_3_0"},{"pitch":-9.0620295399512986733725483645685017108917236328125,"yaw":-102.6699055233181070434511639177799224853515625,"type":"scene","id":"selectedOption_2_1","text":"prem3","text_key":"prem3","sceneId":"2","targetPitch":0,"targetYaw":0,"cssClass":"pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_2_1"},{"pitch":17.339206187074751142063178122043609619140625,"yaw":57.944261173277254783897660672664642333984375,"type":"scene","id":"selectedOption_8_2","text":"prem9","text_key":"prem9","sceneId":"8","targetPitch":0,"targetYaw":0,"cssClass":"pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_8_2"}],"image_title":"Staircase","default_yaw":"0","property_level":"1","field_path":"image_group_7_image_pin_data"},{"img":{"ID":6319,"id":6319,"title":"P9","filename":"P9.jpg","filesize":3293994,"url":"../visits\/wp-content\/uploads\/2025\/10\/P9.jpg","link":"../visits\/en\/english-mension-fisher-island-lot7\/p9\/","alt":"","author":"1","description":"","caption":"","name":"p9","status":"inherit","uploaded_to":6307,"date":"2025-10-24 12:41:11","modified":"2025-10-24 12:41:11","menu_order":0,"mime_type":"image\/jpeg","type":"image","subtype":"jpeg","icon":"../visits\/wp-includes\/images\/media\/default.png","width":6000,"height":3000,"sizes":{"thumbnail":"../visits\/wp-content\/uploads\/2025\/10\/P9.jpg","thumbnail-width":128,"thumbnail-height":64,"medium":"../visits\/wp-content\/uploads\/2025\/10\/P9.jpg","medium-width":6000,"medium-height":3000,"medium_large":"../visits\/wp-content\/uploads\/2025\/10\/P9.jpg","medium_large-width":768,"medium_large-height":384,"large":"../visits\/wp-content\/uploads\/2025\/10\/P9.jpg","large-width":6000,"large-height":3000}},"audio_url":"","title":"prem9","image_pin_data":[{"pitch":-9.79139443929972230762359686195850372314453125,"yaw":-13.6426222512615140658454038202762603759765625,"type":"scene","id":"selectedOption_9_1","text":"master bedroom","text_key":"prem10","sceneId":"9","targetPitch":0,"targetYaw":0,"cssClass":"pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_9_1"},{"pitch":-12.4266959746106540052323907730169594287872314453125,"yaw":-168.570635594451914585079066455364227294921875,"type":"scene","id":"selectedOption_15_2","text":"bedroom","text_key":"prem16","sceneId":"15","targetPitch":0,"targetYaw":0,"cssClass":"pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_15_2"},{"pitch":10.8957034564749069005529236164875328540802001953125,"yaw":109.41266365507544833235442638397216796875,"type":"scene","id":"selectedOption_24_3","text":"vestibule","text_key":"prem25","sceneId":"24","targetPitch":0,"targetYaw":0,"cssClass":"pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_24_3"},{"pitch":-19.513947344126062688474121387116611003875732421875,"yaw":58.499230115006639607599936425685882568359375,"type":"scene","id":"selectedOption_7_3","text":"staircase","text_key":"prem8","sceneId":"7","targetPitch":0,"targetYaw":0,"cssClass":"pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_7_3"}],"image_title":"Upper living","default_yaw":"0","property_level":"2","field_path":"image_group_8_image_pin_data"},{"img":{"ID":6320,"id":6320,"title":"P10_FIX","filename":"P10_FIX.jpg","filesize":4435607,"url":"../visits\/wp-content\/uploads\/2025\/10\/P10_FIX.jpg","link":"../visits\/en\/english-mension-fisher-island-lot7\/p10_fix\/","alt":"","author":"1","description":"","caption":"","name":"p10_fix","status":"inherit","uploaded_to":6307,"date":"2025-10-24 12:41:13","modified":"2025-10-24 12:41:13","menu_order":0,"mime_type":"image\/jpeg","type":"image","subtype":"jpeg","icon":"../visits\/wp-includes\/images\/media\/default.png","width":6000,"height":3000,"sizes":{"thumbnail":"../visits\/wp-content\/uploads\/2025\/10\/P10_FIX.jpg","thumbnail-width":128,"thumbnail-height":64,"medium":"../visits\/wp-content\/uploads\/2025\/10\/P10_FIX.jpg","medium-width":6000,"medium-height":3000,"medium_large":"../visits\/wp-content\/uploads\/2025\/10\/P10_FIX.jpg","medium_large-width":768,"medium_large-height":384,"large":"../visits\/wp-content\/uploads\/2025\/10\/P10_FIX.jpg","large-width":6000,"large-height":3000}},"audio_url":"","title":"prem10","image_pin_data":[{"pitch":-3.294010605394152690905684721656143665313720703125,"yaw":139.367241671032161320908926427364349365234375,"type":"scene","id":"selectedOption_8_0","text":"prem9","text_key":"prem9","sceneId":"8","targetPitch":0,"targetYaw":0,"cssClass":"pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_8_0"},{"pitch":-5.1033013134863978166322340257465839385986328125,"yaw":1.82222405006808685357100330293178558349609375,"type":"scene","id":"selectedOption_10_2","text":"prem11","text_key":"prem11","sceneId":"10","targetPitch":0,"targetYaw":0,"cssClass":"pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_10_2"},{"pitch":-4.024181126380000250719604082405567169189453125,"yaw":-85.546264756661685169092379510402679443359375,"type":"scene","id":"selectedOption_13_3","text":"prem14","text_key":"prem14","sceneId":"13","targetPitch":0,"targetYaw":0,"cssClass":"pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_13_3"},{"pitch":-5.00466323716695438150736663374118506908416748046875,"yaw":82.2244610365506787275080569088459014892578125,"type":"scene","id":"selectedOption_11_3","text":"prem12","text_key":"prem12","sceneId":"11","targetPitch":0,"targetYaw":0,"cssClass":"pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_11_3"}],"image_title":"Master bedroom","default_yaw":"0","property_level":"2","field_path":"image_group_9_image_pin_data"},{"img":{"ID":6321,"id":6321,"title":"P11_FIX","filename":"P11_FIX.jpg","filesize":7397020,"url":"../visits\/wp-content\/uploads\/2025\/10\/P11_FIX.jpg","link":"../visits\/en\/english-mension-fisher-island-lot7\/p11_fix\/","alt":"","author":"1","description":"","caption":"","name":"p11_fix","status":"inherit","uploaded_to":6307,"date":"2025-10-24 12:41:14","modified":"2025-10-24 12:41:14","menu_order":0,"mime_type":"image\/jpeg","type":"image","subtype":"jpeg","icon":"../visits\/wp-includes\/images\/media\/default.png","width":6000,"height":3000,"sizes":{"thumbnail":"../visits\/wp-content\/uploads\/2025\/10\/P11_FIX.jpg","thumbnail-width":128,"thumbnail-height":64,"medium":"../visits\/wp-content\/uploads\/2025\/10\/P11_FIX.jpg","medium-width":6000,"medium-height":3000,"medium_large":"../visits\/wp-content\/uploads\/2025\/10\/P11_FIX.jpg","medium_large-width":768,"medium_large-height":384,"large":"../visits\/wp-content\/uploads\/2025\/10\/P11_FIX.jpg","large-width":6000,"large-height":3000}},"audio_url":"","title":"prem11","image_pin_data":[{"pitch":-5.14946316506723622552499364246614277362823486328125,"yaw":177.339240216208736455882899463176727294921875,"type":"scene","id":"selectedOption_9_1","text":"prem10","text_key":"prem10","sceneId":"9","targetPitch":0,"targetYaw":0,"cssClass":"pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_9_1"},{"pitch":-2.44204352920748579691689883475191891193389892578125,"yaw":-92.4938685638562674284912645816802978515625,"type":"scene","id":"selectedOption_13_2","text":"prem14","text_key":"prem14","sceneId":"13","targetPitch":0,"targetYaw":0,"cssClass":"pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_13_2"},{"pitch":1.66555795413697627083138286252506077289581298828125,"yaw":94.365074779836504603736102581024169921875,"type":"scene","id":"selectedOption_12_3","text":"prem13","text_key":"prem13","sceneId":"12","targetPitch":0,"targetYaw":0,"cssClass":"pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_12_3"},{"pitch":-3.17793130869800410920333888498134911060333251953125,"yaw":91.4923555490551052571390755474567413330078125,"type":"scene","id":"selectedOption_11_3","text":"prem12","text_key":"prem12","sceneId":"11","targetPitch":0,"targetYaw":0,"cssClass":"pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_11_3"}],"image_title":"Open terrace","default_yaw":"0","property_level":"2","field_path":"image_group_10_image_pin_data"},{"img":{"ID":6322,"id":6322,"title":"P12","filename":"P12.jpg","filesize":3732430,"url":"../visits\/wp-content\/uploads\/2025\/10\/P12.jpg","link":"../visits\/en\/english-mension-fisher-island-lot7\/p12\/","alt":"","author":"1","description":"","caption":"","name":"p12","status":"inherit","uploaded_to":6307,"date":"2025-10-24 12:41:16","modified":"2025-10-24 12:41:16","menu_order":0,"mime_type":"image\/jpeg","type":"image","subtype":"jpeg","icon":"../visits\/wp-includes\/images\/media\/default.png","width":6000,"height":3000,"sizes":{"thumbnail":"../visits\/wp-content\/uploads\/2025\/10\/P12.jpg","thumbnail-width":128,"thumbnail-height":64,"medium":"../visits\/wp-content\/uploads\/2025\/10\/P12.jpg","medium-width":6000,"medium-height":3000,"medium_large":"../visits\/wp-content\/uploads\/2025\/10\/P12.jpg","medium_large-width":768,"medium_large-height":384,"large":"../visits\/wp-content\/uploads\/2025\/10\/P12.jpg","large-width":6000,"large-height":3000}},"audio_url":"","title":"prem12","image_pin_data":[{"pitch":-4.06014088375012160980759290396235883235931396484375,"yaw":74.6335565249113415120518766343593597412109375,"type":"scene","id":"selectedOption_12_0","text":"prem13","text_key":"prem13","sceneId":"12","targetPitch":0,"targetYaw":0,"cssClass":"pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_12_0"},{"pitch":-7.8419283550507561386666566249914467334747314453125,"yaw":103.3078032593560919849551282823085784912109375,"type":"scene","id":"selectedOption_14_1","text":"prem15","text_key":"prem15","sceneId":"14","targetPitch":0,"targetYaw":0,"cssClass":"pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_14_1"},{"pitch":-8.271435412720375524031624081544578075408935546875,"yaw":-69.4123859015138577888137660920619964599609375,"type":"scene","id":"selectedOption_10_2","text":"prem11","text_key":"prem11","sceneId":"10","targetPitch":0,"targetYaw":0,"cssClass":"pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_10_2"}],"image_title":"Her master bath","default_yaw":"0","property_level":"2","field_path":"image_group_11_image_pin_data"},{"img":{"ID":6323,"id":6323,"title":"P13_FIX","filename":"P13_FIX.jpg","filesize":8055959,"url":"../visits\/wp-content\/uploads\/2025\/10\/P13_FIX.jpg","link":"../visits\/en\/english-mension-fisher-island-lot7\/p13_fix\/","alt":"","author":"1","description":"","caption":"","name":"p13_fix","status":"inherit","uploaded_to":6307,"date":"2025-10-24 12:41:18","modified":"2025-10-24 12:41:18","menu_order":0,"mime_type":"image\/jpeg","type":"image","subtype":"jpeg","icon":"../visits\/wp-includes\/images\/media\/default.png","width":6000,"height":3000,"sizes":{"thumbnail":"../visits\/wp-content\/uploads\/2025\/10\/P13_FIX.jpg","thumbnail-width":128,"thumbnail-height":64,"medium":"../visits\/wp-content\/uploads\/2025\/10\/P13_FIX.jpg","medium-width":6000,"medium-height":3000,"medium_large":"../visits\/wp-content\/uploads\/2025\/10\/P13_FIX.jpg","medium_large-width":768,"medium_large-height":384,"large":"../visits\/wp-content\/uploads\/2025\/10\/P13_FIX.jpg","large-width":6000,"large-height":3000}},"audio_url":"","title":"prem13","image_pin_data":[{"pitch":-3.90690346614626182741858428926207125186920166015625,"yaw":-74.32704064856943659833632409572601318359375,"type":"scene","id":"selectedOption_11_0","text":"prem12","text_key":"prem12","sceneId":"11","targetPitch":0,"targetYaw":0,"cssClass":"pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_11_0"}],"image_title":"Open terrace","default_yaw":"0","property_level":"2","field_path":"image_group_12_image_pin_data"},{"img":{"ID":6324,"id":6324,"title":"P14","filename":"P14.jpg","filesize":3933020,"url":"../visits\/wp-content\/uploads\/2025\/10\/P14.jpg","link":"../visits\/en\/english-mension-fisher-island-lot7\/p14\/","alt":"","author":"1","description":"","caption":"","name":"p14","status":"inherit","uploaded_to":6307,"date":"2025-10-24 12:41:20","modified":"2025-10-24 12:41:20","menu_order":0,"mime_type":"image\/jpeg","type":"image","subtype":"jpeg","icon":"../visits\/wp-includes\/images\/media\/default.png","width":6000,"height":3000,"sizes":{"thumbnail":"../visits\/wp-content\/uploads\/2025\/10\/P14.jpg","thumbnail-width":128,"thumbnail-height":64,"medium":"../visits\/wp-content\/uploads\/2025\/10\/P14.jpg","medium-width":6000,"medium-height":3000,"medium_large":"../visits\/wp-content\/uploads\/2025\/10\/P14.jpg","medium_large-width":768,"medium_large-height":384,"large":"../visits\/wp-content\/uploads\/2025\/10\/P14.jpg","large-width":6000,"large-height":3000}},"audio_url":"","title":"prem14","image_pin_data":[{"pitch":-7.86236070152579546999049853184260427951812744140625,"yaw":68.16661418984807596643804572522640228271484375,"type":"scene","id":"selectedOption_10_0","text":"prem11","text_key":"prem11","sceneId":"10","targetPitch":0,"targetYaw":0,"cssClass":"pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_10_0"}],"image_title":"His master bath","default_yaw":"0","property_level":"2","field_path":"image_group_13_image_pin_data"},{"img":{"ID":6325,"id":6325,"title":"P15free","filename":"P15free.jpg","filesize":3785470,"url":"../visits\/wp-content\/uploads\/2025\/10\/P15free.jpg","link":"../visits\/en\/english-mension-fisher-island-lot7\/p15free\/","alt":"","author":"1","description":"","caption":"","name":"p15free","status":"inherit","uploaded_to":6307,"date":"2025-10-24 12:41:21","modified":"2025-10-24 12:41:21","menu_order":0,"mime_type":"image\/jpeg","type":"image","subtype":"jpeg","icon":"../visits\/wp-includes\/images\/media\/default.png","width":6000,"height":3000,"sizes":{"thumbnail":"../visits\/wp-content\/uploads\/2025\/10\/P15free.jpg","thumbnail-width":128,"thumbnail-height":64,"medium":"../visits\/wp-content\/uploads\/2025\/10\/P15free.jpg","medium-width":6000,"medium-height":3000,"medium_large":"../visits\/wp-content\/uploads\/2025\/10\/P15free.jpg","medium_large-width":768,"medium_large-height":384,"large":"../visits\/wp-content\/uploads\/2025\/10\/P15free.jpg","large-width":6000,"large-height":3000}},"audio_url":"","title":"prem15","image_pin_data":[{"pitch":-12.7426456632934606005846944754011929035186767578125,"yaw":3.835689063594827530323527753353118896484375,"type":"scene","id":"selectedOption_11_0","text":"prem12","text_key":"prem12","sceneId":"11","targetPitch":0,"targetYaw":0,"cssClass":"pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_11_0"}],"image_title":"Her master closet","default_yaw":"0","property_level":"2","field_path":"image_group_14_image_pin_data"},{"img":{"ID":6326,"id":6326,"title":"P16","filename":"P16.jpg","filesize":4151935,"url":"../visits\/wp-content\/uploads\/2025\/10\/P16.jpg","link":"../visits\/en\/english-mension-fisher-island-lot7\/p16\/","alt":"","author":"1","description":"","caption":"","name":"p16","status":"inherit","uploaded_to":6307,"date":"2025-10-24 12:41:22","modified":"2025-10-24 12:41:22","menu_order":0,"mime_type":"image\/jpeg","type":"image","subtype":"jpeg","icon":"../visits\/wp-includes\/images\/media\/default.png","width":6000,"height":3000,"sizes":{"thumbnail":"../visits\/wp-content\/uploads\/2025\/10\/P16.jpg","thumbnail-width":128,"thumbnail-height":64,"medium":"../visits\/wp-content\/uploads\/2025\/10\/P16.jpg","medium-width":6000,"medium-height":3000,"medium_large":"../visits\/wp-content\/uploads\/2025\/10\/P16.jpg","medium_large-width":768,"medium_large-height":384,"large":"../visits\/wp-content\/uploads\/2025\/10\/P16.jpg","large-width":6000,"large-height":3000}},"audio_url":"","title":"prem16","image_pin_data":[{"pitch":-6.2222334660782454562877319403924047946929931640625,"yaw":-4.697207342910360239329747855663299560546875,"type":"scene","id":"selectedOption_8_0","text":"prem9","text_key":"prem9","sceneId":"8","targetPitch":0,"targetYaw":0,"cssClass":"pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_8_0"}],"image_title":"Bedroom","default_yaw":"0","property_level":"2","field_path":"image_group_15_image_pin_data"},{"img":{"ID":6327,"id":6327,"title":"P17","filename":"P17.jpg","filesize":3855898,"url":"../visits\/wp-content\/uploads\/2025\/10\/P17.jpg","link":"../visits\/en\/english-mension-fisher-island-lot7\/p17\/","alt":"","author":"1","description":"","caption":"","name":"p17","status":"inherit","uploaded_to":6307,"date":"2025-10-24 12:41:23","modified":"2025-10-24 12:41:23","menu_order":0,"mime_type":"image\/jpeg","type":"image","subtype":"jpeg","icon":"../visits\/wp-includes\/images\/media\/default.png","width":6000,"height":3000,"sizes":{"thumbnail":"../visits\/wp-content\/uploads\/2025\/10\/P17.jpg","thumbnail-width":128,"thumbnail-height":64,"medium":"../visits\/wp-content\/uploads\/2025\/10\/P17.jpg","medium-width":6000,"medium-height":3000,"medium_large":"../visits\/wp-content\/uploads\/2025\/10\/P17.jpg","medium_large-width":768,"medium_large-height":384,"large":"../visits\/wp-content\/uploads\/2025\/10\/P17.jpg","large-width":6000,"large-height":3000}},"audio_url":"","title":"prem17","image_pin_data":[{"pitch":-2.2833855133268148307479350478388369083404541015625,"yaw":21.317232910080065266811288893222808837890625,"type":"scene","id":"selectedOption_4_0","text":"prem5","text_key":"prem5","sceneId":"4","targetPitch":0,"targetYaw":0,"cssClass":"pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_4_0"}],"image_title":"Kitchen","default_yaw":"0","property_level":"1","field_path":"image_group_16_image_pin_data"},{"img":{"ID":6328,"id":6328,"title":"P18","filename":"P18.jpg","filesize":3789092,"url":"../visits\/wp-content\/uploads\/2025\/10\/P18.jpg","link":"../visits\/en\/english-mension-fisher-island-lot7\/p18\/","alt":"","author":"1","description":"","caption":"","name":"p18","status":"inherit","uploaded_to":6307,"date":"2025-10-24 12:41:24","modified":"2025-10-24 12:41:24","menu_order":0,"mime_type":"image\/jpeg","type":"image","subtype":"jpeg","icon":"../visits\/wp-includes\/images\/media\/default.png","width":6000,"height":3000,"sizes":{"thumbnail":"../visits\/wp-content\/uploads\/2025\/10\/P18.jpg","thumbnail-width":128,"thumbnail-height":64,"medium":"../visits\/wp-content\/uploads\/2025\/10\/P18.jpg","medium-width":6000,"medium-height":3000,"medium_large":"../visits\/wp-content\/uploads\/2025\/10\/P18.jpg","medium_large-width":768,"medium_large-height":384,"large":"../visits\/wp-content\/uploads\/2025\/10\/P18.jpg","large-width":6000,"large-height":3000}},"audio_url":"","title":"prem18","image_pin_data":[{"pitch":-7.9280337839820997913875544327311217784881591796875,"yaw":20.149335698777804282144643366336822509765625,"type":"scene","id":"selectedOption_20_1","text":"prem21","text_key":"prem21","sceneId":"20","targetPitch":0,"targetYaw":0,"cssClass":"pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_20_1"},{"pitch":-10.0063376254169096313262343755923211574554443359375,"yaw":172.54082673791089064252446405589580535888671875,"type":"scene","id":"selectedOption_22_1","text":"prem23","text_key":"prem23","sceneId":"22","targetPitch":0,"targetYaw":0,"cssClass":"pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_22_1"},{"pitch":-11.18811446486239447040134109556674957275390625,"yaw":71.00793848005679365087416954338550567626953125,"type":"scene","id":"selectedOption_24_2","text":"prem25","text_key":"prem25","sceneId":"24","targetPitch":0,"targetYaw":0,"cssClass":"pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_24_2"},{"pitch":-7.5457755544172737671715367469005286693572998046875,"yaw":-77.00143797287410052376799285411834716796875,"type":"scene","id":"selectedOption_18_3","text":"prem19","text_key":"prem19","sceneId":"18","targetPitch":0,"targetYaw":0,"cssClass":"pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_18_3"}],"image_title":"Lounge","default_yaw":"0","property_level":"3","field_path":"image_group_17_image_pin_data"},{"img":{"ID":6329,"id":6329,"title":"P19","filename":"P19.jpg","filesize":6341304,"url":"../visits\/wp-content\/uploads\/2025\/10\/P19.jpg","link":"../visits\/en\/english-mension-fisher-island-lot7\/p19\/","alt":"","author":"1","description":"","caption":"","name":"p19","status":"inherit","uploaded_to":6307,"date":"2025-10-24 12:41:26","modified":"2025-10-24 12:41:26","menu_order":0,"mime_type":"image\/jpeg","type":"image","subtype":"jpeg","icon":"../visits\/wp-includes\/images\/media\/default.png","width":6000,"height":3000,"sizes":{"thumbnail":"../visits\/wp-content\/uploads\/2025\/10\/P19.jpg","thumbnail-width":128,"thumbnail-height":64,"medium":"../visits\/wp-content\/uploads\/2025\/10\/P19.jpg","medium-width":6000,"medium-height":3000,"medium_large":"../visits\/wp-content\/uploads\/2025\/10\/P19.jpg","medium_large-width":768,"medium_large-height":384,"large":"../visits\/wp-content\/uploads\/2025\/10\/P19.jpg","large-width":6000,"large-height":3000}},"audio_url":"","title":"prem19","image_pin_data":[{"pitch":-7.429939381828841504784577409736812114715576171875,"yaw":172.78768631349288398268981836736202239990234375,"type":"scene","id":"selectedOption_23_0","text":"prem24","text_key":"prem24","sceneId":"23","targetPitch":0,"targetYaw":0,"cssClass":"pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_23_0"},{"pitch":-7.1426011483651716815757026779465377330780029296875,"yaw":118.62689841503214438489521853625774383544921875,"type":"scene","id":"selectedOption_17_1","text":"prem18","text_key":"prem18","sceneId":"17","targetPitch":0,"targetYaw":0,"cssClass":"pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_17_1"},{"pitch":-7.1976214319878994984946984914131462574005126953125,"yaw":64.202953805725655911373905837535858154296875,"type":"scene","id":"selectedOption_20_2","text":"prem21","text_key":"prem21","sceneId":"20","targetPitch":0,"targetYaw":0,"cssClass":"pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_20_2"},{"pitch":-9.0119268882516561092188567272387444972991943359375,"yaw":6.0426654806229862515465356409549713134765625,"type":"scene","id":"selectedOption_19_3","text":"prem20","text_key":"prem20","sceneId":"19","targetPitch":0,"targetYaw":0,"cssClass":"pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_19_3"}],"image_title":"GYM","default_yaw":"0","property_level":"3","field_path":"image_group_18_image_pin_data"},{"img":{"ID":6330,"id":6330,"title":"P20_FIX","filename":"P20_FIX.jpg","filesize":10430940,"url":"../visits\/wp-content\/uploads\/2025\/10\/P20_FIX.jpg","link":"../visits\/en\/english-mension-fisher-island-lot7\/p20_fix\/","alt":"","author":"1","description":"","caption":"","name":"p20_fix","status":"inherit","uploaded_to":6307,"date":"2025-10-24 12:41:28","modified":"2025-10-24 12:41:28","menu_order":0,"mime_type":"image\/jpeg","type":"image","subtype":"jpeg","icon":"../visits\/wp-includes\/images\/media\/default.png","width":6000,"height":3000,"sizes":{"thumbnail":"../visits\/wp-content\/uploads\/2025\/10\/P20_FIX.jpg","thumbnail-width":128,"thumbnail-height":64,"medium":"../visits\/wp-content\/uploads\/2025\/10\/P20_FIX.jpg","medium-width":6000,"medium-height":3000,"medium_large":"../visits\/wp-content\/uploads\/2025\/10\/P20_FIX.jpg","medium_large-width":768,"medium_large-height":384,"large":"../visits\/wp-content\/uploads\/2025\/10\/P20_FIX.jpg","large-width":6000,"large-height":3000}},"audio_url":"","title":"prem20","image_pin_data":[{"pitch":-6.362020732458578464729725965298712253570556640625,"yaw":-177.1440268856464399505057372152805328369140625,"type":"scene","id":"selectedOption_18_0","text":"prem19","text_key":"prem19","sceneId":"18","targetPitch":0,"targetYaw":0,"cssClass":"pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_18_0"},{"pitch":-7.978130912891320036806064308620989322662353515625,"yaw":124.94836491624664631672203540802001953125,"type":"scene","id":"selectedOption_20_1","text":"prem21","text_key":"prem21","sceneId":"20","targetPitch":0,"targetYaw":0,"cssClass":"pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_20_1"},{"pitch":-2.73767653962281354296237623202614486217498779296875,"yaw":114.729402844413698403513990342617034912109375,"type":"scene","id":"selectedOption_21_2","text":"prem22","text_key":"prem22","sceneId":"21","targetPitch":0,"targetYaw":0,"cssClass":"pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_21_2"},{"pitch":-1.510227181959873377081748913042247295379638671875,"yaw":128.0902623099644870308111421763896942138671875,"type":"scene","id":"selectedOption_24_3","text":"prem25","text_key":"prem25","sceneId":"24","targetPitch":0,"targetYaw":0,"cssClass":"pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_24_3"},{"pitch":-4.578869734768517218981287442147731781005859375,"yaw":140.103571721778507708222605288028717041015625,"type":"scene","id":"selectedOption_17_4","text":"prem18","text_key":"prem18","sceneId":"17","targetPitch":0,"targetYaw":0,"cssClass":"pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_17_4"}],"image_title":"Jacuzzi","default_yaw":"0","property_level":"3","field_path":"image_group_19_image_pin_data"},{"img":{"ID":6331,"id":6331,"title":"P21_FIX","filename":"P21_FIX.jpg","filesize":7576754,"url":"../visits\/wp-content\/uploads\/2025\/10\/P21_FIX.jpg","link":"../visits\/en\/english-mension-fisher-island-lot7\/p21_fix\/","alt":"","author":"1","description":"","caption":"","name":"p21_fix","status":"inherit","uploaded_to":6307,"date":"2025-10-24 12:41:30","modified":"2025-10-24 12:41:30","menu_order":0,"mime_type":"image\/jpeg","type":"image","subtype":"jpeg","icon":"../visits\/wp-includes\/images\/media\/default.png","width":6000,"height":3000,"sizes":{"thumbnail":"../visits\/wp-content\/uploads\/2025\/10\/P21_FIX.jpg","thumbnail-width":128,"thumbnail-height":64,"medium":"../visits\/wp-content\/uploads\/2025\/10\/P21_FIX.jpg","medium-width":6000,"medium-height":3000,"medium_large":"../visits\/wp-content\/uploads\/2025\/10\/P21_FIX.jpg","medium_large-width":768,"medium_large-height":384,"large":"../visits\/wp-content\/uploads\/2025\/10\/P21_FIX.jpg","large-width":6000,"large-height":3000}},"audio_url":"","title":"prem21","image_pin_data":[{"pitch":-4.0558127878008374267437829985283315181732177734375,"yaw":-65.703679352566496163490228354930877685546875,"type":"scene","id":"selectedOption_19_0","text":"prem20","text_key":"prem20","sceneId":"19","targetPitch":0,"targetYaw":0,"cssClass":"pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_19_0"},{"pitch":-7.34307602418745641870145846041850745677947998046875,"yaw":-114.8013860332106332862167619168758392333984375,"type":"scene","id":"selectedOption_18_1","text":"prem19","text_key":"prem19","sceneId":"18","targetPitch":0,"targetYaw":0,"cssClass":"pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_18_1"},{"pitch":-5.81363369623057035795454794424585998058319091796875,"yaw":-147.3706947679528411754290573298931121826171875,"type":"scene","id":"selectedOption_17_2","text":"prem18","text_key":"prem18","sceneId":"17","targetPitch":0,"targetYaw":0,"cssClass":"pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_17_2"},{"pitch":-5.2819674918196284352234215475618839263916015625,"yaw":149.0582947466563155103358440101146697998046875,"type":"scene","id":"selectedOption_24_3","text":"prem25","text_key":"prem25","sceneId":"24","targetPitch":0,"targetYaw":0,"cssClass":"pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_24_3"},{"pitch":-6.4425958131055320876612313441000878810882568359375,"yaw":84.79050055115504846980911679565906524658203125,"type":"scene","id":"selectedOption_21_4","text":"prem22","text_key":"prem22","sceneId":"21","targetPitch":0,"targetYaw":0,"cssClass":"pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_21_4"}],"image_title":"Balcony","default_yaw":"0","property_level":"3","field_path":"image_group_20_image_pin_data"},{"img":{"ID":6332,"id":6332,"title":"P22","filename":"P22.jpg","filesize":4537674,"url":"../visits\/wp-content\/uploads\/2025\/10\/P22.jpg","link":"../visits\/en\/english-mension-fisher-island-lot7\/p22\/","alt":"","author":"1","description":"","caption":"","name":"p22","status":"inherit","uploaded_to":6307,"date":"2025-10-24 12:41:32","modified":"2025-10-24 12:41:32","menu_order":0,"mime_type":"image\/jpeg","type":"image","subtype":"jpeg","icon":"../visits\/wp-includes\/images\/media\/default.png","width":6000,"height":3000,"sizes":{"thumbnail":"../visits\/wp-content\/uploads\/2025\/10\/P22.jpg","thumbnail-width":128,"thumbnail-height":64,"medium":"../visits\/wp-content\/uploads\/2025\/10\/P22.jpg","medium-width":6000,"medium-height":3000,"medium_large":"../visits\/wp-content\/uploads\/2025\/10\/P22.jpg","medium_large-width":768,"medium_large-height":384,"large":"../visits\/wp-content\/uploads\/2025\/10\/P22.jpg","large-width":6000,"large-height":3000}},"audio_url":"","title":"prem22","image_pin_data":[{"pitch":-11.9546248862088386744062518118880689144134521484375,"yaw":-108.530442693149552724207751452922821044921875,"type":"scene","id":"selectedOption_20_0","text":"prem21","text_key":"prem21","sceneId":"20","targetPitch":0,"targetYaw":0,"cssClass":"pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_20_0"},{"pitch":-2.554067619515425491272253566421568393707275390625,"yaw":-112.81597097313488120562396943569183349609375,"type":"scene","id":"selectedOption_17_1","text":"prem18","text_key":"prem18","sceneId":"17","targetPitch":0,"targetYaw":0,"cssClass":"pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_17_1"},{"pitch":-2.80234497957338302143170949420891702175140380859375,"yaw":-124.5072663071092620157287456095218658447265625,"type":"scene","id":"selectedOption_24_2","text":"prem25","text_key":"prem25","sceneId":"24","targetPitch":0,"targetYaw":0,"cssClass":"pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_24_2"}],"image_title":"BBQ terrace","default_yaw":"0","property_level":"3","field_path":"image_group_21_image_pin_data"},{"img":{"ID":6333,"id":6333,"title":"P23","filename":"P23.jpg","filesize":8331130,"url":"../visits\/wp-content\/uploads\/2025\/10\/P23.jpg","link":"../visits\/en\/english-mension-fisher-island-lot7\/p23\/","alt":"","author":"1","description":"","caption":"","name":"p23","status":"inherit","uploaded_to":6307,"date":"2025-10-24 12:41:33","modified":"2025-10-24 12:41:33","menu_order":0,"mime_type":"image\/jpeg","type":"image","subtype":"jpeg","icon":"../visits\/wp-includes\/images\/media\/default.png","width":6000,"height":3000,"sizes":{"thumbnail":"../visits\/wp-content\/uploads\/2025\/10\/P23.jpg","thumbnail-width":128,"thumbnail-height":64,"medium":"../visits\/wp-content\/uploads\/2025\/10\/P23.jpg","medium-width":6000,"medium-height":3000,"medium_large":"../visits\/wp-content\/uploads\/2025\/10\/P23.jpg","medium_large-width":768,"medium_large-height":384,"large":"../visits\/wp-content\/uploads\/2025\/10\/P23.jpg","large-width":6000,"large-height":3000}},"audio_url":"","title":"prem23","image_pin_data":[{"pitch":-4.039548766609154739626319496892392635345458984375,"yaw":0,"type":"scene","id":"selectedOption_24_0","text":"prem25","text_key":"prem25","sceneId":"24","targetPitch":0,"targetYaw":0,"cssClass":"pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_24_0"},{"pitch":-4.99222884019150736634173881611786782741546630859375,"yaw":-84.28227718998385853410582058131694793701171875,"type":"scene","id":"selectedOption_17_1","text":"prem18","text_key":"prem18","sceneId":"17","targetPitch":0,"targetYaw":0,"cssClass":"pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_17_1"}],"image_title":"Outdoor terrace","default_yaw":"0","property_level":"3","field_path":"image_group_22_image_pin_data"},{"img":{"ID":6334,"id":6334,"title":"P24","filename":"P24.jpg","filesize":7465339,"url":"../visits\/wp-content\/uploads\/2025\/10\/P24.jpg","link":"../visits\/en\/english-mension-fisher-island-lot7\/p24\/","alt":"","author":"1","description":"","caption":"","name":"p24","status":"inherit","uploaded_to":6307,"date":"2025-10-24 12:41:35","modified":"2025-10-24 12:41:35","menu_order":0,"mime_type":"image\/jpeg","type":"image","subtype":"jpeg","icon":"../visits\/wp-includes\/images\/media\/default.png","width":6000,"height":3000,"sizes":{"thumbnail":"../visits\/wp-content\/uploads\/2025\/10\/P24.jpg","thumbnail-width":128,"thumbnail-height":64,"medium":"../visits\/wp-content\/uploads\/2025\/10\/P24.jpg","medium-width":6000,"medium-height":3000,"medium_large":"../visits\/wp-content\/uploads\/2025\/10\/P24.jpg","medium_large-width":768,"medium_large-height":384,"large":"../visits\/wp-content\/uploads\/2025\/10\/P24.jpg","large-width":6000,"large-height":3000}},"audio_url":"","title":"prem24","image_pin_data":[{"pitch":-4.22022821104940870640120920143090188503265380859375,"yaw":81.1570530870629909259150736033916473388671875,"type":"scene","id":"selectedOption_22_0","text":"prem23","text_key":"prem23","sceneId":"22","targetPitch":0,"targetYaw":0,"cssClass":"pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_22_0"},{"pitch":-8.80774583846190495250993990339338779449462890625,"yaw":-2.1146125894446186066488735377788543701171875,"type":"scene","id":"selectedOption_18_1","text":"prem19","text_key":"prem19","sceneId":"18","targetPitch":0,"targetYaw":0,"cssClass":"pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_18_1"}],"image_title":"Meditation corner","default_yaw":"0","property_level":"3","field_path":"image_group_23_image_pin_data"},{"img":{"ID":6335,"id":6335,"title":"P25","filename":"P25.jpg","filesize":5513243,"url":"../visits\/wp-content\/uploads\/2025\/10\/P25.jpg","link":"../visits\/en\/english-mension-fisher-island-lot7\/p25\/","alt":"","author":"1","description":"","caption":"","name":"p25","status":"inherit","uploaded_to":6307,"date":"2025-10-24 12:41:37","modified":"2025-10-24 12:41:37","menu_order":0,"mime_type":"image\/jpeg","type":"image","subtype":"jpeg","icon":"../visits\/wp-includes\/images\/media\/default.png","width":6000,"height":3000,"sizes":{"thumbnail":"../visits\/wp-content\/uploads\/2025\/10\/P25.jpg","thumbnail-width":128,"thumbnail-height":64,"medium":"../visits\/wp-content\/uploads\/2025\/10\/P25.jpg","medium-width":6000,"medium-height":3000,"medium_large":"../visits\/wp-content\/uploads\/2025\/10\/P25.jpg","medium_large-width":768,"medium_large-height":384,"large":"../visits\/wp-content\/uploads\/2025\/10\/P25.jpg","large-width":6000,"large-height":3000}},"audio_url":"","title":"prem25","image_pin_data":[{"pitch":-5.4807667848736496551964592072181403636932373046875,"yaw":-0.6323833894672361566335894167423248291015625,"type":"scene","id":"selectedOption_20_1","text":"prem21","text_key":"prem21","sceneId":"20","targetPitch":0,"targetYaw":0,"cssClass":"pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_20_1"},{"pitch":-8.172284645142450898447350482456386089324951171875,"yaw":178.4697373621316955905058421194553375244140625,"type":"scene","id":"selectedOption_22_2","text":"prem23","text_key":"prem23","sceneId":"22","targetPitch":0,"targetYaw":0,"cssClass":"pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_22_2"},{"pitch":-7.432431675614452615263871848583221435546875,"yaw":-79.96490986479426510413759388029575347900390625,"type":"scene","id":"selectedOption_17_2","text":"prem18","text_key":"prem18","sceneId":"17","targetPitch":0,"targetYaw":0,"cssClass":"pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_17_2"},{"pitch":-2.25809201141111426380803095526061952114105224609375,"yaw":-88.1146989976281247436418198049068450927734375,"type":"scene","id":"selectedOption_18_3","text":"prem19","text_key":"prem19","sceneId":"18","targetPitch":0,"targetYaw":0,"cssClass":"pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_18_3"},{"pitch":-15.703378364336938233236651285551488399505615234375,"yaw":67.45279482853590025115408934652805328369140625,"type":"scene","id":"selectedOption_8_4","text":"prem9","text_key":"prem9","sceneId":"8","targetPitch":0,"targetYaw":0,"cssClass":"pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_8_4"}],"image_title":"Vestibule","default_yaw":"0","property_level":"3","field_path":"image_group_24_image_pin_data"}];
-
-    // pannellumData = JSON.parse(pannellumData);
-
-    let flatImagePins = (() => {
-        try {
-            return JSON.parse('[{"left":259,"id":0,"top":196,"angle":"180","scene":"0"},{"left":149,"id":1,"top":168,"angle":"180","scene":"2"},{"left":206,"id":2,"top":170,"angle":"180","scene":"1"},{"left":101,"id":3,"top":189,"angle":"180","scene":"3"},{"left":47,"id":4,"top":195,"angle":"180","scene":"4"},{"left":46,"id":5,"top":129,"angle":"0","scene":"5"},{"left":139,"id":6,"top":131,"angle":"-180","scene":"7"},{"left":101,"id":7,"top":264,"angle":"-180","scene":"16"},{"left":169,"id":8,"top":139,"angle":"-180","scene":"15"},{"left":129,"id":9,"top":165,"angle":"-180","scene":"8"},{"left":69,"id":10,"top":195,"angle":"-180","scene":"9"},{"left":40,"id":11,"top":203,"angle":"-179","scene":"10"},{"left":45,"id":12,"top":135,"angle":"-179","scene":"11"},{"left":46,"id":13,"top":98,"angle":"-180","scene":"12"},{"left":91,"id":14,"top":133,"angle":"-180","scene":"14"},{"left":48,"id":15,"top":259,"angle":"-180","scene":"13"},{"left":131,"id":16,"top":171,"angle":"-180","scene":"24"},{"left":179,"id":17,"top":170,"angle":"-180","scene":"22"},{"left":138,"id":18,"top":209,"angle":"-177","scene":"17"},{"left":106,"id":19,"top":256,"angle":"168","scene":"18"},{"left":35,"id":20,"top":261,"angle":"180","scene":"19"},{"left":72,"id":21,"top":198,"angle":"180","scene":"20"},{"left":80,"id":22,"top":135,"angle":"180","scene":"21"},{"left":197,"id":23,"top":260,"angle":"180","scene":"23"},{"left":60,"id":24,"top":78,"angle":"180","scene":"6"}]');
-        } catch (e) {
-            return [];
-        }
-    })();
-    
-
-    window.addEventListener('DOMContentLoaded',function(evt){
-        
-        if (Object.entries(pannellumData).length === 0) return;
-
-        const defaultSceneId = new URLSearchParams(window.location.search).get('scene') || Object.keys(pannellumData)[0];
-        // Define the value for minPitch in JavaScript
-        const minPitch = -90;
-        const maxPitch = 90;
-        const hfov= 360;
-        // If you want to restrict the yaw to 170 degrees, calculate half of that (85° to either side)
-        const minYaw = -180;  // Starting angle for left side
-        const maxYaw = 180;  // Ending angle for right side
-        const defaultHfov = 100;
-        
-        const mobileDefaultHfov = 50;
-
-        // Зум після завантаження сцени на екранах, ширших за 1024px: значення поля hfov_default.
-        // Якщо воно порожнє, не число або менше 60 — береться 100, як було завжди. Поріг 60 — це зум
-        // вузьких екранів: менше значення для десктопа є помилкою вводу (панорама виглядала б як під лупою).
-        // На вужчих екранах зум лишається 60: hfov_default_mobile сюди свідомо не підключено,
-        // бо це змінило б вигляд уже опублікованих турів на телефонах.
-        const desktopHfov = 100;
-
-        const panorama = pannellum.viewer('panorama', {   
-            default: {
-                // "firstScene": Object.keys(pannellumData)[0],
-                "firstScene": defaultSceneId,
-            },
-            "autoRotate": 0,
-            "minPitch": minPitch,
-            "maxPitch": maxPitch,
-            // "minYaw": minYaw,
-            // "maxYaw": maxYaw,
-            sceneFadeDuration: 1000,
-            yaw: Object.values(pannellumData)[0]['default_yaw'] !== undefined ? +Object.values(pannellumData)[0]['default_yaw'] : 0,
-            // hfov: window.innerWidth > 1024 ? 100 : 50,
-            hfov: window.innerWidth > 1024 ? defaultHfov : mobileDefaultHfov,
-            // hfov: defaultHfov,
-            minHfov: 20,
-            maxHfov: 120,
-            // "hfov":  hfov,
-            "minYaw": minYaw,   // Restrict left view
-            "maxYaw": maxYaw,   // Restrict right view
-            showControls: false,
-            autoLoad: true,
-                        scenes: Object.entries(pannellumData).reduce((acc, [ title, link]) => {
-                acc[title] = {
-                    "title": link['title'],
-                    "type": "equirectangular",
-                    "yaw": link['default_yaw'] !== undefined ? +link['default_yaw'] : 0,
-                    "panorama": link['img']['url'],
-                    "audio_url": link['audio_url'] || null,
-                };
-
-                if (Array.isArray(link['image_pin_data'])) {
-                    /**Пошук підписів для хотспотів відповідно до вибраної мови */
-                    const mutated = link['image_pin_data'].map(el => {
-                        // console.log('el', el);
-                        
-                        const scene = pannellumData.find(scene1 => scene1['title'] === el['text_key']);
-                        // console.log(scene, 'scene');
-                        
-                        if (!scene) return el;
-                        return {
-                            ...el,
-                            text: scene['image_title'],
-                        }
-                    })
-                    acc[title]['hotSpots'] = mutated;
-                }
-                return acc;
-            }, {})
+<script>let pannellumData = [{ "img": { "ID": 6311, "id": 6311, "title": "P1_FIX", "filename": "P1_FIX.jpg", "filesize": 7633656, "url": "../visits/wp-content/uploads/2025/10/P1_FIX.jpg", "link": "", "alt": "", "author": "1", "description": "", "caption": "", "name": "p1_fix", "status": "inherit", "uploaded_to": 6307, "date": "2025-10-24 12:40:25", "modified": "2025-10-24 12:40:25", "menu_order": 0, "mime_type": "image/jpeg", "type": "image", "subtype": "jpeg", "icon": "../visits/wp-includes/images/media/default.png", "width": 6e3, "height": 3e3, "sizes": { "thumbnail": "../visits/wp-content/uploads/2025/10/P1_FIX.jpg", "thumbnail-width": 128, "thumbnail-height": 64, "medium": "../visits/wp-content/uploads/2025/10/P1_FIX.jpg", "medium-width": 6e3, "medium-height": 3e3, "medium_large": "../visits/wp-content/uploads/2025/10/P1_FIX.jpg", "medium_large-width": 768, "medium_large-height": 384, "large": "../visits/wp-content/uploads/2025/10/P1_FIX.jpg", "large-width": 6e3, "large-height": 3e3 } }, "audio_url": "", "title": "prem1", "image_pin_data": [{ "pitch": 0.07415032076577432, "yaw": 33.531683460258705, "type": "scene", "id": "selectedOption_1_0", "text": "(English) prem2", "text_key": "prem2", "sceneId": "1", "targetPitch": 0, "targetYaw": 0, "cssClass": "pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_1_0" }], "image_title": "Front yard", "default_yaw": "0", "property_level": "1", "field_path": "image_group_0_image_pin_data" }, { "img": { "ID": 6312, "id": 6312, "title": "P2_FIX", "filename": "P2_FIX.jpg", "filesize": 6443281, "url": "../visits/wp-content/uploads/2025/10/P2_FIX.jpg", "link": "", "alt": "", "author": "1", "description": "", "caption": "", "name": "p2_fix", "status": "inherit", "uploaded_to": 6307, "date": "2025-10-24 12:40:26", "modified": "2025-10-24 12:40:26", "menu_order": 0, "mime_type": "image/jpeg", "type": "image", "subtype": "jpeg", "icon": "../visits/wp-includes/images/media/default.png", "width": 6e3, "height": 3e3, "sizes": { "thumbnail": "../visits/wp-content/uploads/2025/10/P2_FIX.jpg", "thumbnail-width": 128, "thumbnail-height": 64, "medium": "../visits/wp-content/uploads/2025/10/P2_FIX.jpg", "medium-width": 6e3, "medium-height": 3e3, "medium_large": "../visits/wp-content/uploads/2025/10/P2_FIX.jpg", "medium_large-width": 768, "medium_large-height": 384, "large": "../visits/wp-content/uploads/2025/10/P2_FIX.jpg", "large-width": 6e3, "large-height": 3e3 } }, "audio_url": "", "title": "prem2", "image_pin_data": [{ "pitch": -1.6869094412383847, "yaw": 4.143125640695757, "type": "scene", "id": "selectedOption_2_0", "text": "prem3", "text_key": "prem3", "sceneId": "2", "targetPitch": 0, "targetYaw": 0, "cssClass": "pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_2_0" }, { "pitch": -11.34569506566925, "yaw": -151.30540283316645, "type": "scene", "id": "selectedOption_0_1", "text": "prem1", "text_key": "prem1", "sceneId": "0", "targetPitch": 0, "targetYaw": 0, "cssClass": "pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_0_1" }], "image_title": "Covered entry", "default_yaw": "0", "property_level": "1", "field_path": "image_group_1_image_pin_data" }, { "img": { "ID": 6313, "id": 6313, "title": "P3", "filename": "P3.jpg", "filesize": 5092657, "url": "../visits/wp-content/uploads/2025/10/P3.jpg", "link": "", "alt": "", "author": "1", "description": "", "caption": "", "name": "p3", "status": "inherit", "uploaded_to": 6307, "date": "2025-10-24 12:40:27", "modified": "2025-10-24 12:40:27", "menu_order": 0, "mime_type": "image/jpeg", "type": "image", "subtype": "jpeg", "icon": "../visits/wp-includes/images/media/default.png", "width": 6e3, "height": 3e3, "sizes": { "thumbnail": "../visits/wp-content/uploads/2025/10/P3.jpg", "thumbnail-width": 128, "thumbnail-height": 64, "medium": "../visits/wp-content/uploads/2025/10/P3.jpg", "medium-width": 6e3, "medium-height": 3e3, "medium_large": "../visits/wp-content/uploads/2025/10/P3.jpg", "medium_large-width": 768, "medium_large-height": 384, "large": "../visits/wp-content/uploads/2025/10/P3.jpg", "large-width": 6e3, "large-height": 3e3 } }, "audio_url": "", "title": "prem3", "image_pin_data": [{ "pitch": -10.781078333434532, "yaw": -15.374932889832394, "type": "scene", "id": "selectedOption_3_0", "text": "prem4", "text_key": "prem4", "sceneId": "3", "targetPitch": 0, "targetYaw": 0, "cssClass": "pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_3_0" }, { "pitch": -7.259800238702187, "yaw": -0.44735716896980193, "type": "scene", "id": "selectedOption_4_1", "text": "prem5", "text_key": "prem5", "sceneId": "4", "targetPitch": 0, "targetYaw": 0, "cssClass": "pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_4_1" }, { "pitch": 0.5232734917070658, "yaw": 62.28623523412227, "type": "scene", "id": "selectedOption_7_2", "text": "prem8", "text_key": "prem8", "sceneId": "7", "targetPitch": 0, "targetYaw": 0, "cssClass": "pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_7_2" }, { "pitch": -5.8323473138403035, "yaw": 178.5663968242519, "type": "scene", "id": "selectedOption_1_3", "text": "prem2", "text_key": "prem2", "sceneId": "1", "targetPitch": 0, "targetYaw": 0, "cssClass": "pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_1_3" }], "image_title": "Entry foyer", "default_yaw": "0", "property_level": "1", "field_path": "image_group_2_image_pin_data" }, { "img": { "ID": 6314, "id": 6314, "title": "P4", "filename": "P4.jpg", "filesize": 3871547, "url": "../visits/wp-content/uploads/2025/10/P4.jpg", "link": "", "alt": "", "author": "1", "description": "", "caption": "", "name": "p4", "status": "inherit", "uploaded_to": 6307, "date": "2025-10-24 12:40:28", "modified": "2025-10-24 12:40:28", "menu_order": 0, "mime_type": "image/jpeg", "type": "image", "subtype": "jpeg", "icon": "../visits/wp-includes/images/media/default.png", "width": 6e3, "height": 3e3, "sizes": { "thumbnail": "../visits/wp-content/uploads/2025/10/P4.jpg", "thumbnail-width": 128, "thumbnail-height": 64, "medium": "../visits/wp-content/uploads/2025/10/P4.jpg", "medium-width": 6e3, "medium-height": 3e3, "medium_large": "../visits/wp-content/uploads/2025/10/P4.jpg", "medium_large-width": 768, "medium_large-height": 384, "large": "../visits/wp-content/uploads/2025/10/P4.jpg", "large-width": 6e3, "large-height": 3e3 } }, "audio_url": "", "title": "prem4", "image_pin_data": [{ "pitch": -2.090516556071265, "yaw": 158.3400164381327, "type": "scene", "id": "selectedOption_2_0", "text": "prem3", "text_key": "prem3", "sceneId": "2", "targetPitch": 0, "targetYaw": 0, "cssClass": "pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_2_0" }, { "pitch": -5.932136428361607, "yaw": -7.094400142198197, "type": "scene", "id": "selectedOption_4_1", "text": "prem5", "text_key": "prem5", "sceneId": "4", "targetPitch": 0, "targetYaw": 0, "cssClass": "pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_4_1" }, { "pitch": -4.2619107976867445, "yaw": 39.08652989145844, "type": "scene", "id": "selectedOption_5_2", "text": "prem6", "text_key": "prem6", "sceneId": "5", "targetPitch": 0, "targetYaw": 0, "cssClass": "pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_5_2" }, { "pitch": -1.127373795040867, "yaw": 133.0350116755211, "type": "scene", "id": "selectedOption_7_3", "text": "prem8", "text_key": "prem8", "sceneId": "7", "targetPitch": 0, "targetYaw": 0, "cssClass": "pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_7_3" }], "image_title": "Living room", "default_yaw": "0", "property_level": "1", "field_path": "image_group_3_image_pin_data" }, { "img": { "ID": 6315, "id": 6315, "title": "P5_FIX", "filename": "P5_FIX.jpg", "filesize": 5686673, "url": "../visits/wp-content/uploads/2025/10/P5_FIX.jpg", "link": "", "alt": "", "author": "1", "description": "", "caption": "", "name": "p5_fix", "status": "inherit", "uploaded_to": 6307, "date": "2025-10-24 12:41:04", "modified": "2025-10-24 12:41:04", "menu_order": 0, "mime_type": "image/jpeg", "type": "image", "subtype": "jpeg", "icon": "../visits/wp-includes/images/media/default.png", "width": 6e3, "height": 3e3, "sizes": { "thumbnail": "../visits/wp-content/uploads/2025/10/P5_FIX.jpg", "thumbnail-width": 128, "thumbnail-height": 64, "medium": "../visits/wp-content/uploads/2025/10/P5_FIX.jpg", "medium-width": 6e3, "medium-height": 3e3, "medium_large": "../visits/wp-content/uploads/2025/10/P5_FIX.jpg", "medium_large-width": 768, "medium_large-height": 384, "large": "../visits/wp-content/uploads/2025/10/P5_FIX.jpg", "large-width": 6e3, "large-height": 3e3 } }, "audio_url": "", "title": "prem5", "image_pin_data": [{ "pitch": -6.768401329791972, "yaw": 170.96096803076364, "type": "scene", "id": "selectedOption_3_0", "text": "prem4", "text_key": "prem4", "sceneId": "3", "targetPitch": 0, "targetYaw": 0, "cssClass": "pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_3_0" }, { "pitch": -3.7370801605834423, "yaw": 91.95271142188244, "type": "scene", "id": "selectedOption_5_1", "text": "prem6", "text_key": "prem6", "sceneId": "5", "targetPitch": 0, "targetYaw": 0, "cssClass": "pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_5_1" }, { "pitch": -2.343549305154567, "yaw": -95.95872306924753, "type": "scene", "id": "selectedOption_16_2", "text": "prem17", "text_key": "prem17", "sceneId": "16", "targetPitch": 0, "targetYaw": 0, "cssClass": "pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_16_2" }], "image_title": "Terrace", "default_yaw": "0", "property_level": "1", "field_path": "image_group_4_image_pin_data" }, { "img": { "ID": 6316, "id": 6316, "title": "P6", "filename": "P6.jpg", "filesize": 5392649, "url": "../visits/wp-content/uploads/2025/10/P6.jpg", "link": "", "alt": "", "author": "1", "description": "", "caption": "", "name": "p6", "status": "inherit", "uploaded_to": 6307, "date": "2025-10-24 12:41:06", "modified": "2025-10-24 12:41:06", "menu_order": 0, "mime_type": "image/jpeg", "type": "image", "subtype": "jpeg", "icon": "../visits/wp-includes/images/media/default.png", "width": 6e3, "height": 3e3, "sizes": { "thumbnail": "../visits/wp-content/uploads/2025/10/P6.jpg", "thumbnail-width": 128, "thumbnail-height": 64, "medium": "../visits/wp-content/uploads/2025/10/P6.jpg", "medium-width": 6e3, "medium-height": 3e3, "medium_large": "../visits/wp-content/uploads/2025/10/P6.jpg", "medium_large-width": 768, "medium_large-height": 384, "large": "../visits/wp-content/uploads/2025/10/P6.jpg", "large-width": 6e3, "large-height": 3e3 } }, "audio_url": "", "title": "prem6", "image_pin_data": [{ "pitch": -4.012661778591973, "yaw": 94.49237935956012, "type": "scene", "id": "selectedOption_4_0", "text": "prem5", "text_key": "prem5", "sceneId": "4", "targetPitch": 0, "targetYaw": 0, "cssClass": "pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_4_0" }, { "pitch": -2.284627332717374, "yaw": 38.34943851044375, "type": "scene", "id": "selectedOption_3_1", "text": "prem4", "text_key": "prem4", "sceneId": "3", "targetPitch": 0, "targetYaw": 0, "cssClass": "pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_3_1" }, { "pitch": -3.8989065762807935, "yaw": 16.09923343356502, "type": "scene", "id": "selectedOption_7_2", "text": "prem8", "text_key": "prem8", "sceneId": "7", "targetPitch": 0, "targetYaw": 0, "cssClass": "pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_7_2" }, { "pitch": -4.834100419995285, "yaw": -118.54476283736489, "type": "scene", "id": "selectedOption_6_3", "text": "prem7", "text_key": "prem7", "sceneId": "6", "targetPitch": 0, "targetYaw": 0, "cssClass": "pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_6_3" }], "image_title": "Family room", "default_yaw": "0", "property_level": "1", "field_path": "image_group_5_image_pin_data" }, { "img": { "ID": 6317, "id": 6317, "title": "P7", "filename": "P7.jpg", "filesize": 5573319, "url": "../visits/wp-content/uploads/2025/10/P7.jpg", "link": "", "alt": "", "author": "1", "description": "", "caption": "", "name": "p7", "status": "inherit", "uploaded_to": 6307, "date": "2025-10-24 12:41:07", "modified": "2025-10-24 12:41:07", "menu_order": 0, "mime_type": "image/jpeg", "type": "image", "subtype": "jpeg", "icon": "../visits/wp-includes/images/media/default.png", "width": 6e3, "height": 3e3, "sizes": { "thumbnail": "../visits/wp-content/uploads/2025/10/P7.jpg", "thumbnail-width": 128, "thumbnail-height": 64, "medium": "../visits/wp-content/uploads/2025/10/P7.jpg", "medium-width": 6e3, "medium-height": 3e3, "medium_large": "../visits/wp-content/uploads/2025/10/P7.jpg", "medium_large-width": 768, "medium_large-height": 384, "large": "../visits/wp-content/uploads/2025/10/P7.jpg", "large-width": 6e3, "large-height": 3e3 } }, "audio_url": "", "title": "prem7", "image_pin_data": [{ "pitch": -2.9805974330486826, "yaw": -41.65407450611792, "type": "scene", "id": "selectedOption_5_0", "text": "prem6", "text_key": "prem6", "sceneId": "5", "targetPitch": 0, "targetYaw": 0, "cssClass": "pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_5_0" }], "image_title": "BBQ terrace", "default_yaw": "0", "property_level": "1", "field_path": "image_group_6_image_pin_data" }, { "img": { "ID": 6318, "id": 6318, "title": "P8", "filename": "P8.jpg", "filesize": 6429874, "url": "../visits/wp-content/uploads/2025/10/P8.jpg", "link": "", "alt": "", "author": "1", "description": "", "caption": "", "name": "p8", "status": "inherit", "uploaded_to": 6307, "date": "2025-10-24 12:41:09", "modified": "2025-10-24 12:41:09", "menu_order": 0, "mime_type": "image/jpeg", "type": "image", "subtype": "jpeg", "icon": "../visits/wp-includes/images/media/default.png", "width": 6e3, "height": 3e3, "sizes": { "thumbnail": "../visits/wp-content/uploads/2025/10/P8.jpg", "thumbnail-width": 128, "thumbnail-height": 64, "medium": "../visits/wp-content/uploads/2025/10/P8.jpg", "medium-width": 6e3, "medium-height": 3e3, "medium_large": "../visits/wp-content/uploads/2025/10/P8.jpg", "medium_large-width": 768, "medium_large-height": 384, "large": "../visits/wp-content/uploads/2025/10/P8.jpg", "large-width": 6e3, "large-height": 3e3 } }, "audio_url": "", "title": "prem8", "image_pin_data": [{ "pitch": -8.8682607904157, "yaw": -77.95465729092211, "type": "scene", "id": "selectedOption_3_0", "text": "prem4", "text_key": "prem4", "sceneId": "3", "targetPitch": 0, "targetYaw": 0, "cssClass": "pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_3_0" }, { "pitch": -9.062029539951299, "yaw": -102.6699055233181, "type": "scene", "id": "selectedOption_2_1", "text": "prem3", "text_key": "prem3", "sceneId": "2", "targetPitch": 0, "targetYaw": 0, "cssClass": "pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_2_1" }, { "pitch": 17.33920618707475, "yaw": 57.944261173277255, "type": "scene", "id": "selectedOption_8_2", "text": "prem9", "text_key": "prem9", "sceneId": "8", "targetPitch": 0, "targetYaw": 0, "cssClass": "pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_8_2" }], "image_title": "Staircase", "default_yaw": "0", "property_level": "1", "field_path": "image_group_7_image_pin_data" }, { "img": { "ID": 6319, "id": 6319, "title": "P9", "filename": "P9.jpg", "filesize": 3293994, "url": "../visits/wp-content/uploads/2025/10/P9.jpg", "link": "", "alt": "", "author": "1", "description": "", "caption": "", "name": "p9", "status": "inherit", "uploaded_to": 6307, "date": "2025-10-24 12:41:11", "modified": "2025-10-24 12:41:11", "menu_order": 0, "mime_type": "image/jpeg", "type": "image", "subtype": "jpeg", "icon": "../visits/wp-includes/images/media/default.png", "width": 6e3, "height": 3e3, "sizes": { "thumbnail": "../visits/wp-content/uploads/2025/10/P9.jpg", "thumbnail-width": 128, "thumbnail-height": 64, "medium": "../visits/wp-content/uploads/2025/10/P9.jpg", "medium-width": 6e3, "medium-height": 3e3, "medium_large": "../visits/wp-content/uploads/2025/10/P9.jpg", "medium_large-width": 768, "medium_large-height": 384, "large": "../visits/wp-content/uploads/2025/10/P9.jpg", "large-width": 6e3, "large-height": 3e3 } }, "audio_url": "", "title": "prem9", "image_pin_data": [{ "pitch": -9.791394439299722, "yaw": -13.642622251261514, "type": "scene", "id": "selectedOption_9_1", "text": "master bedroom", "text_key": "prem10", "sceneId": "9", "targetPitch": 0, "targetYaw": 0, "cssClass": "pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_9_1" }, { "pitch": -12.426695974610654, "yaw": -168.57063559445191, "type": "scene", "id": "selectedOption_15_2", "text": "bedroom", "text_key": "prem16", "sceneId": "15", "targetPitch": 0, "targetYaw": 0, "cssClass": "pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_15_2" }, { "pitch": 10.895703456474907, "yaw": 109.41266365507545, "type": "scene", "id": "selectedOption_24_3", "text": "vestibule", "text_key": "prem25", "sceneId": "24", "targetPitch": 0, "targetYaw": 0, "cssClass": "pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_24_3" }, { "pitch": -19.513947344126063, "yaw": 58.49923011500664, "type": "scene", "id": "selectedOption_7_3", "text": "staircase", "text_key": "prem8", "sceneId": "7", "targetPitch": 0, "targetYaw": 0, "cssClass": "pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_7_3" }], "image_title": "Upper living", "default_yaw": "0", "property_level": "2", "field_path": "image_group_8_image_pin_data" }, { "img": { "ID": 6320, "id": 6320, "title": "P10_FIX", "filename": "P10_FIX.jpg", "filesize": 4435607, "url": "../visits/wp-content/uploads/2025/10/P10_FIX.jpg", "link": "", "alt": "", "author": "1", "description": "", "caption": "", "name": "p10_fix", "status": "inherit", "uploaded_to": 6307, "date": "2025-10-24 12:41:13", "modified": "2025-10-24 12:41:13", "menu_order": 0, "mime_type": "image/jpeg", "type": "image", "subtype": "jpeg", "icon": "../visits/wp-includes/images/media/default.png", "width": 6e3, "height": 3e3, "sizes": { "thumbnail": "../visits/wp-content/uploads/2025/10/P10_FIX.jpg", "thumbnail-width": 128, "thumbnail-height": 64, "medium": "../visits/wp-content/uploads/2025/10/P10_FIX.jpg", "medium-width": 6e3, "medium-height": 3e3, "medium_large": "../visits/wp-content/uploads/2025/10/P10_FIX.jpg", "medium_large-width": 768, "medium_large-height": 384, "large": "../visits/wp-content/uploads/2025/10/P10_FIX.jpg", "large-width": 6e3, "large-height": 3e3 } }, "audio_url": "", "title": "prem10", "image_pin_data": [{ "pitch": -3.2940106053941527, "yaw": 139.36724167103216, "type": "scene", "id": "selectedOption_8_0", "text": "prem9", "text_key": "prem9", "sceneId": "8", "targetPitch": 0, "targetYaw": 0, "cssClass": "pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_8_0" }, { "pitch": -5.103301313486398, "yaw": 1.8222240500680869, "type": "scene", "id": "selectedOption_10_2", "text": "prem11", "text_key": "prem11", "sceneId": "10", "targetPitch": 0, "targetYaw": 0, "cssClass": "pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_10_2" }, { "pitch": -4.02418112638, "yaw": -85.54626475666169, "type": "scene", "id": "selectedOption_13_3", "text": "prem14", "text_key": "prem14", "sceneId": "13", "targetPitch": 0, "targetYaw": 0, "cssClass": "pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_13_3" }, { "pitch": -5.004663237166954, "yaw": 82.22446103655068, "type": "scene", "id": "selectedOption_11_3", "text": "prem12", "text_key": "prem12", "sceneId": "11", "targetPitch": 0, "targetYaw": 0, "cssClass": "pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_11_3" }], "image_title": "Master bedroom", "default_yaw": "0", "property_level": "2", "field_path": "image_group_9_image_pin_data" }, { "img": { "ID": 6321, "id": 6321, "title": "P11_FIX", "filename": "P11_FIX.jpg", "filesize": 7397020, "url": "../visits/wp-content/uploads/2025/10/P11_FIX.jpg", "link": "", "alt": "", "author": "1", "description": "", "caption": "", "name": "p11_fix", "status": "inherit", "uploaded_to": 6307, "date": "2025-10-24 12:41:14", "modified": "2025-10-24 12:41:14", "menu_order": 0, "mime_type": "image/jpeg", "type": "image", "subtype": "jpeg", "icon": "../visits/wp-includes/images/media/default.png", "width": 6e3, "height": 3e3, "sizes": { "thumbnail": "../visits/wp-content/uploads/2025/10/P11_FIX.jpg", "thumbnail-width": 128, "thumbnail-height": 64, "medium": "../visits/wp-content/uploads/2025/10/P11_FIX.jpg", "medium-width": 6e3, "medium-height": 3e3, "medium_large": "../visits/wp-content/uploads/2025/10/P11_FIX.jpg", "medium_large-width": 768, "medium_large-height": 384, "large": "../visits/wp-content/uploads/2025/10/P11_FIX.jpg", "large-width": 6e3, "large-height": 3e3 } }, "audio_url": "", "title": "prem11", "image_pin_data": [{ "pitch": -5.149463165067236, "yaw": 177.33924021620874, "type": "scene", "id": "selectedOption_9_1", "text": "prem10", "text_key": "prem10", "sceneId": "9", "targetPitch": 0, "targetYaw": 0, "cssClass": "pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_9_1" }, { "pitch": -2.442043529207486, "yaw": -92.49386856385627, "type": "scene", "id": "selectedOption_13_2", "text": "prem14", "text_key": "prem14", "sceneId": "13", "targetPitch": 0, "targetYaw": 0, "cssClass": "pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_13_2" }, { "pitch": 1.6655579541369763, "yaw": 94.3650747798365, "type": "scene", "id": "selectedOption_12_3", "text": "prem13", "text_key": "prem13", "sceneId": "12", "targetPitch": 0, "targetYaw": 0, "cssClass": "pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_12_3" }, { "pitch": -3.177931308698004, "yaw": 91.4923555490551, "type": "scene", "id": "selectedOption_11_3", "text": "prem12", "text_key": "prem12", "sceneId": "11", "targetPitch": 0, "targetYaw": 0, "cssClass": "pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_11_3" }], "image_title": "Open terrace", "default_yaw": "0", "property_level": "2", "field_path": "image_group_10_image_pin_data" }, { "img": { "ID": 6322, "id": 6322, "title": "P12", "filename": "P12.jpg", "filesize": 3732430, "url": "../visits/wp-content/uploads/2025/10/P12.jpg", "link": "", "alt": "", "author": "1", "description": "", "caption": "", "name": "p12", "status": "inherit", "uploaded_to": 6307, "date": "2025-10-24 12:41:16", "modified": "2025-10-24 12:41:16", "menu_order": 0, "mime_type": "image/jpeg", "type": "image", "subtype": "jpeg", "icon": "../visits/wp-includes/images/media/default.png", "width": 6e3, "height": 3e3, "sizes": { "thumbnail": "../visits/wp-content/uploads/2025/10/P12.jpg", "thumbnail-width": 128, "thumbnail-height": 64, "medium": "../visits/wp-content/uploads/2025/10/P12.jpg", "medium-width": 6e3, "medium-height": 3e3, "medium_large": "../visits/wp-content/uploads/2025/10/P12.jpg", "medium_large-width": 768, "medium_large-height": 384, "large": "../visits/wp-content/uploads/2025/10/P12.jpg", "large-width": 6e3, "large-height": 3e3 } }, "audio_url": "", "title": "prem12", "image_pin_data": [{ "pitch": -4.060140883750122, "yaw": 74.63355652491134, "type": "scene", "id": "selectedOption_12_0", "text": "prem13", "text_key": "prem13", "sceneId": "12", "targetPitch": 0, "targetYaw": 0, "cssClass": "pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_12_0" }, { "pitch": -7.841928355050756, "yaw": 103.30780325935609, "type": "scene", "id": "selectedOption_14_1", "text": "prem15", "text_key": "prem15", "sceneId": "14", "targetPitch": 0, "targetYaw": 0, "cssClass": "pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_14_1" }, { "pitch": -8.271435412720376, "yaw": -69.41238590151386, "type": "scene", "id": "selectedOption_10_2", "text": "prem11", "text_key": "prem11", "sceneId": "10", "targetPitch": 0, "targetYaw": 0, "cssClass": "pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_10_2" }], "image_title": "Her master bath", "default_yaw": "0", "property_level": "2", "field_path": "image_group_11_image_pin_data" }, { "img": { "ID": 6323, "id": 6323, "title": "P13_FIX", "filename": "P13_FIX.jpg", "filesize": 8055959, "url": "../visits/wp-content/uploads/2025/10/P13_FIX.jpg", "link": "", "alt": "", "author": "1", "description": "", "caption": "", "name": "p13_fix", "status": "inherit", "uploaded_to": 6307, "date": "2025-10-24 12:41:18", "modified": "2025-10-24 12:41:18", "menu_order": 0, "mime_type": "image/jpeg", "type": "image", "subtype": "jpeg", "icon": "../visits/wp-includes/images/media/default.png", "width": 6e3, "height": 3e3, "sizes": { "thumbnail": "../visits/wp-content/uploads/2025/10/P13_FIX.jpg", "thumbnail-width": 128, "thumbnail-height": 64, "medium": "../visits/wp-content/uploads/2025/10/P13_FIX.jpg", "medium-width": 6e3, "medium-height": 3e3, "medium_large": "../visits/wp-content/uploads/2025/10/P13_FIX.jpg", "medium_large-width": 768, "medium_large-height": 384, "large": "../visits/wp-content/uploads/2025/10/P13_FIX.jpg", "large-width": 6e3, "large-height": 3e3 } }, "audio_url": "", "title": "prem13", "image_pin_data": [{ "pitch": -3.906903466146262, "yaw": -74.32704064856944, "type": "scene", "id": "selectedOption_11_0", "text": "prem12", "text_key": "prem12", "sceneId": "11", "targetPitch": 0, "targetYaw": 0, "cssClass": "pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_11_0" }], "image_title": "Open terrace", "default_yaw": "0", "property_level": "2", "field_path": "image_group_12_image_pin_data" }, { "img": { "ID": 6324, "id": 6324, "title": "P14", "filename": "P14.jpg", "filesize": 3933020, "url": "../visits/wp-content/uploads/2025/10/P14.jpg", "link": "", "alt": "", "author": "1", "description": "", "caption": "", "name": "p14", "status": "inherit", "uploaded_to": 6307, "date": "2025-10-24 12:41:20", "modified": "2025-10-24 12:41:20", "menu_order": 0, "mime_type": "image/jpeg", "type": "image", "subtype": "jpeg", "icon": "../visits/wp-includes/images/media/default.png", "width": 6e3, "height": 3e3, "sizes": { "thumbnail": "../visits/wp-content/uploads/2025/10/P14.jpg", "thumbnail-width": 128, "thumbnail-height": 64, "medium": "../visits/wp-content/uploads/2025/10/P14.jpg", "medium-width": 6e3, "medium-height": 3e3, "medium_large": "../visits/wp-content/uploads/2025/10/P14.jpg", "medium_large-width": 768, "medium_large-height": 384, "large": "../visits/wp-content/uploads/2025/10/P14.jpg", "large-width": 6e3, "large-height": 3e3 } }, "audio_url": "", "title": "prem14", "image_pin_data": [{ "pitch": -7.8623607015257955, "yaw": 68.16661418984808, "type": "scene", "id": "selectedOption_10_0", "text": "prem11", "text_key": "prem11", "sceneId": "10", "targetPitch": 0, "targetYaw": 0, "cssClass": "pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_10_0" }], "image_title": "His master bath", "default_yaw": "0", "property_level": "2", "field_path": "image_group_13_image_pin_data" }, { "img": { "ID": 6325, "id": 6325, "title": "P15free", "filename": "P15free.jpg", "filesize": 3785470, "url": "../visits/wp-content/uploads/2025/10/P15free.jpg", "link": "", "alt": "", "author": "1", "description": "", "caption": "", "name": "p15free", "status": "inherit", "uploaded_to": 6307, "date": "2025-10-24 12:41:21", "modified": "2025-10-24 12:41:21", "menu_order": 0, "mime_type": "image/jpeg", "type": "image", "subtype": "jpeg", "icon": "../visits/wp-includes/images/media/default.png", "width": 6e3, "height": 3e3, "sizes": { "thumbnail": "../visits/wp-content/uploads/2025/10/P15free.jpg", "thumbnail-width": 128, "thumbnail-height": 64, "medium": "../visits/wp-content/uploads/2025/10/P15free.jpg", "medium-width": 6e3, "medium-height": 3e3, "medium_large": "../visits/wp-content/uploads/2025/10/P15free.jpg", "medium_large-width": 768, "medium_large-height": 384, "large": "../visits/wp-content/uploads/2025/10/P15free.jpg", "large-width": 6e3, "large-height": 3e3 } }, "audio_url": "", "title": "prem15", "image_pin_data": [{ "pitch": -12.74264566329346, "yaw": 3.8356890635948275, "type": "scene", "id": "selectedOption_11_0", "text": "prem12", "text_key": "prem12", "sceneId": "11", "targetPitch": 0, "targetYaw": 0, "cssClass": "pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_11_0" }], "image_title": "Her master closet", "default_yaw": "0", "property_level": "2", "field_path": "image_group_14_image_pin_data" }, { "img": { "ID": 6326, "id": 6326, "title": "P16", "filename": "P16.jpg", "filesize": 4151935, "url": "../visits/wp-content/uploads/2025/10/P16.jpg", "link": "", "alt": "", "author": "1", "description": "", "caption": "", "name": "p16", "status": "inherit", "uploaded_to": 6307, "date": "2025-10-24 12:41:22", "modified": "2025-10-24 12:41:22", "menu_order": 0, "mime_type": "image/jpeg", "type": "image", "subtype": "jpeg", "icon": "../visits/wp-includes/images/media/default.png", "width": 6e3, "height": 3e3, "sizes": { "thumbnail": "../visits/wp-content/uploads/2025/10/P16.jpg", "thumbnail-width": 128, "thumbnail-height": 64, "medium": "../visits/wp-content/uploads/2025/10/P16.jpg", "medium-width": 6e3, "medium-height": 3e3, "medium_large": "../visits/wp-content/uploads/2025/10/P16.jpg", "medium_large-width": 768, "medium_large-height": 384, "large": "../visits/wp-content/uploads/2025/10/P16.jpg", "large-width": 6e3, "large-height": 3e3 } }, "audio_url": "", "title": "prem16", "image_pin_data": [{ "pitch": -6.2222334660782455, "yaw": -4.69720734291036, "type": "scene", "id": "selectedOption_8_0", "text": "prem9", "text_key": "prem9", "sceneId": "8", "targetPitch": 0, "targetYaw": 0, "cssClass": "pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_8_0" }], "image_title": "Bedroom", "default_yaw": "0", "property_level": "2", "field_path": "image_group_15_image_pin_data" }, { "img": { "ID": 6327, "id": 6327, "title": "P17", "filename": "P17.jpg", "filesize": 3855898, "url": "../visits/wp-content/uploads/2025/10/P17.jpg", "link": "", "alt": "", "author": "1", "description": "", "caption": "", "name": "p17", "status": "inherit", "uploaded_to": 6307, "date": "2025-10-24 12:41:23", "modified": "2025-10-24 12:41:23", "menu_order": 0, "mime_type": "image/jpeg", "type": "image", "subtype": "jpeg", "icon": "../visits/wp-includes/images/media/default.png", "width": 6e3, "height": 3e3, "sizes": { "thumbnail": "../visits/wp-content/uploads/2025/10/P17.jpg", "thumbnail-width": 128, "thumbnail-height": 64, "medium": "../visits/wp-content/uploads/2025/10/P17.jpg", "medium-width": 6e3, "medium-height": 3e3, "medium_large": "../visits/wp-content/uploads/2025/10/P17.jpg", "medium_large-width": 768, "medium_large-height": 384, "large": "../visits/wp-content/uploads/2025/10/P17.jpg", "large-width": 6e3, "large-height": 3e3 } }, "audio_url": "", "title": "prem17", "image_pin_data": [{ "pitch": -2.283385513326815, "yaw": 21.317232910080065, "type": "scene", "id": "selectedOption_4_0", "text": "prem5", "text_key": "prem5", "sceneId": "4", "targetPitch": 0, "targetYaw": 0, "cssClass": "pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_4_0" }], "image_title": "Kitchen", "default_yaw": "0", "property_level": "1", "field_path": "image_group_16_image_pin_data" }, { "img": { "ID": 6328, "id": 6328, "title": "P18", "filename": "P18.jpg", "filesize": 3789092, "url": "../visits/wp-content/uploads/2025/10/P18.jpg", "link": "", "alt": "", "author": "1", "description": "", "caption": "", "name": "p18", "status": "inherit", "uploaded_to": 6307, "date": "2025-10-24 12:41:24", "modified": "2025-10-24 12:41:24", "menu_order": 0, "mime_type": "image/jpeg", "type": "image", "subtype": "jpeg", "icon": "../visits/wp-includes/images/media/default.png", "width": 6e3, "height": 3e3, "sizes": { "thumbnail": "../visits/wp-content/uploads/2025/10/P18.jpg", "thumbnail-width": 128, "thumbnail-height": 64, "medium": "../visits/wp-content/uploads/2025/10/P18.jpg", "medium-width": 6e3, "medium-height": 3e3, "medium_large": "../visits/wp-content/uploads/2025/10/P18.jpg", "medium_large-width": 768, "medium_large-height": 384, "large": "../visits/wp-content/uploads/2025/10/P18.jpg", "large-width": 6e3, "large-height": 3e3 } }, "audio_url": "", "title": "prem18", "image_pin_data": [{ "pitch": -7.9280337839821, "yaw": 20.149335698777804, "type": "scene", "id": "selectedOption_20_1", "text": "prem21", "text_key": "prem21", "sceneId": "20", "targetPitch": 0, "targetYaw": 0, "cssClass": "pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_20_1" }, { "pitch": -10.00633762541691, "yaw": 172.5408267379109, "type": "scene", "id": "selectedOption_22_1", "text": "prem23", "text_key": "prem23", "sceneId": "22", "targetPitch": 0, "targetYaw": 0, "cssClass": "pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_22_1" }, { "pitch": -11.188114464862394, "yaw": 71.0079384800568, "type": "scene", "id": "selectedOption_24_2", "text": "prem25", "text_key": "prem25", "sceneId": "24", "targetPitch": 0, "targetYaw": 0, "cssClass": "pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_24_2" }, { "pitch": -7.545775554417274, "yaw": -77.0014379728741, "type": "scene", "id": "selectedOption_18_3", "text": "prem19", "text_key": "prem19", "sceneId": "18", "targetPitch": 0, "targetYaw": 0, "cssClass": "pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_18_3" }], "image_title": "Lounge", "default_yaw": "0", "property_level": "3", "field_path": "image_group_17_image_pin_data" }, { "img": { "ID": 6329, "id": 6329, "title": "P19", "filename": "P19.jpg", "filesize": 6341304, "url": "../visits/wp-content/uploads/2025/10/P19.jpg", "link": "", "alt": "", "author": "1", "description": "", "caption": "", "name": "p19", "status": "inherit", "uploaded_to": 6307, "date": "2025-10-24 12:41:26", "modified": "2025-10-24 12:41:26", "menu_order": 0, "mime_type": "image/jpeg", "type": "image", "subtype": "jpeg", "icon": "../visits/wp-includes/images/media/default.png", "width": 6e3, "height": 3e3, "sizes": { "thumbnail": "../visits/wp-content/uploads/2025/10/P19.jpg", "thumbnail-width": 128, "thumbnail-height": 64, "medium": "../visits/wp-content/uploads/2025/10/P19.jpg", "medium-width": 6e3, "medium-height": 3e3, "medium_large": "../visits/wp-content/uploads/2025/10/P19.jpg", "medium_large-width": 768, "medium_large-height": 384, "large": "../visits/wp-content/uploads/2025/10/P19.jpg", "large-width": 6e3, "large-height": 3e3 } }, "audio_url": "", "title": "prem19", "image_pin_data": [{ "pitch": -7.4299393818288415, "yaw": 172.78768631349288, "type": "scene", "id": "selectedOption_23_0", "text": "prem24", "text_key": "prem24", "sceneId": "23", "targetPitch": 0, "targetYaw": 0, "cssClass": "pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_23_0" }, { "pitch": -7.142601148365172, "yaw": 118.62689841503214, "type": "scene", "id": "selectedOption_17_1", "text": "prem18", "text_key": "prem18", "sceneId": "17", "targetPitch": 0, "targetYaw": 0, "cssClass": "pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_17_1" }, { "pitch": -7.1976214319878995, "yaw": 64.20295380572566, "type": "scene", "id": "selectedOption_20_2", "text": "prem21", "text_key": "prem21", "sceneId": "20", "targetPitch": 0, "targetYaw": 0, "cssClass": "pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_20_2" }, { "pitch": -9.011926888251656, "yaw": 6.042665480622986, "type": "scene", "id": "selectedOption_19_3", "text": "prem20", "text_key": "prem20", "sceneId": "19", "targetPitch": 0, "targetYaw": 0, "cssClass": "pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_19_3" }], "image_title": "GYM", "default_yaw": "0", "property_level": "3", "field_path": "image_group_18_image_pin_data" }, { "img": { "ID": 6330, "id": 6330, "title": "P20_FIX", "filename": "P20_FIX.jpg", "filesize": 10430940, "url": "../visits/wp-content/uploads/2025/10/P20_FIX.jpg", "link": "", "alt": "", "author": "1", "description": "", "caption": "", "name": "p20_fix", "status": "inherit", "uploaded_to": 6307, "date": "2025-10-24 12:41:28", "modified": "2025-10-24 12:41:28", "menu_order": 0, "mime_type": "image/jpeg", "type": "image", "subtype": "jpeg", "icon": "../visits/wp-includes/images/media/default.png", "width": 6e3, "height": 3e3, "sizes": { "thumbnail": "../visits/wp-content/uploads/2025/10/P20_FIX.jpg", "thumbnail-width": 128, "thumbnail-height": 64, "medium": "../visits/wp-content/uploads/2025/10/P20_FIX.jpg", "medium-width": 6e3, "medium-height": 3e3, "medium_large": "../visits/wp-content/uploads/2025/10/P20_FIX.jpg", "medium_large-width": 768, "medium_large-height": 384, "large": "../visits/wp-content/uploads/2025/10/P20_FIX.jpg", "large-width": 6e3, "large-height": 3e3 } }, "audio_url": "", "title": "prem20", "image_pin_data": [{ "pitch": -6.3620207324585785, "yaw": -177.14402688564644, "type": "scene", "id": "selectedOption_18_0", "text": "prem19", "text_key": "prem19", "sceneId": "18", "targetPitch": 0, "targetYaw": 0, "cssClass": "pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_18_0" }, { "pitch": -7.97813091289132, "yaw": 124.94836491624665, "type": "scene", "id": "selectedOption_20_1", "text": "prem21", "text_key": "prem21", "sceneId": "20", "targetPitch": 0, "targetYaw": 0, "cssClass": "pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_20_1" }, { "pitch": -2.7376765396228135, "yaw": 114.7294028444137, "type": "scene", "id": "selectedOption_21_2", "text": "prem22", "text_key": "prem22", "sceneId": "21", "targetPitch": 0, "targetYaw": 0, "cssClass": "pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_21_2" }, { "pitch": -1.5102271819598734, "yaw": 128.0902623099645, "type": "scene", "id": "selectedOption_24_3", "text": "prem25", "text_key": "prem25", "sceneId": "24", "targetPitch": 0, "targetYaw": 0, "cssClass": "pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_24_3" }, { "pitch": -4.578869734768517, "yaw": 140.1035717217785, "type": "scene", "id": "selectedOption_17_4", "text": "prem18", "text_key": "prem18", "sceneId": "17", "targetPitch": 0, "targetYaw": 0, "cssClass": "pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_17_4" }], "image_title": "Jacuzzi", "default_yaw": "0", "property_level": "3", "field_path": "image_group_19_image_pin_data" }, { "img": { "ID": 6331, "id": 6331, "title": "P21_FIX", "filename": "P21_FIX.jpg", "filesize": 7576754, "url": "../visits/wp-content/uploads/2025/10/P21_FIX.jpg", "link": "", "alt": "", "author": "1", "description": "", "caption": "", "name": "p21_fix", "status": "inherit", "uploaded_to": 6307, "date": "2025-10-24 12:41:30", "modified": "2025-10-24 12:41:30", "menu_order": 0, "mime_type": "image/jpeg", "type": "image", "subtype": "jpeg", "icon": "../visits/wp-includes/images/media/default.png", "width": 6e3, "height": 3e3, "sizes": { "thumbnail": "../visits/wp-content/uploads/2025/10/P21_FIX.jpg", "thumbnail-width": 128, "thumbnail-height": 64, "medium": "../visits/wp-content/uploads/2025/10/P21_FIX.jpg", "medium-width": 6e3, "medium-height": 3e3, "medium_large": "../visits/wp-content/uploads/2025/10/P21_FIX.jpg", "medium_large-width": 768, "medium_large-height": 384, "large": "../visits/wp-content/uploads/2025/10/P21_FIX.jpg", "large-width": 6e3, "large-height": 3e3 } }, "audio_url": "", "title": "prem21", "image_pin_data": [{ "pitch": -4.055812787800837, "yaw": -65.7036793525665, "type": "scene", "id": "selectedOption_19_0", "text": "prem20", "text_key": "prem20", "sceneId": "19", "targetPitch": 0, "targetYaw": 0, "cssClass": "pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_19_0" }, { "pitch": -7.343076024187456, "yaw": -114.80138603321063, "type": "scene", "id": "selectedOption_18_1", "text": "prem19", "text_key": "prem19", "sceneId": "18", "targetPitch": 0, "targetYaw": 0, "cssClass": "pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_18_1" }, { "pitch": -5.81363369623057, "yaw": -147.37069476795284, "type": "scene", "id": "selectedOption_17_2", "text": "prem18", "text_key": "prem18", "sceneId": "17", "targetPitch": 0, "targetYaw": 0, "cssClass": "pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_17_2" }, { "pitch": -5.281967491819628, "yaw": 149.05829474665632, "type": "scene", "id": "selectedOption_24_3", "text": "prem25", "text_key": "prem25", "sceneId": "24", "targetPitch": 0, "targetYaw": 0, "cssClass": "pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_24_3" }, { "pitch": -6.442595813105532, "yaw": 84.79050055115505, "type": "scene", "id": "selectedOption_21_4", "text": "prem22", "text_key": "prem22", "sceneId": "21", "targetPitch": 0, "targetYaw": 0, "cssClass": "pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_21_4" }], "image_title": "Balcony", "default_yaw": "0", "property_level": "3", "field_path": "image_group_20_image_pin_data" }, { "img": { "ID": 6332, "id": 6332, "title": "P22", "filename": "P22.jpg", "filesize": 4537674, "url": "../visits/wp-content/uploads/2025/10/P22.jpg", "link": "", "alt": "", "author": "1", "description": "", "caption": "", "name": "p22", "status": "inherit", "uploaded_to": 6307, "date": "2025-10-24 12:41:32", "modified": "2025-10-24 12:41:32", "menu_order": 0, "mime_type": "image/jpeg", "type": "image", "subtype": "jpeg", "icon": "../visits/wp-includes/images/media/default.png", "width": 6e3, "height": 3e3, "sizes": { "thumbnail": "../visits/wp-content/uploads/2025/10/P22.jpg", "thumbnail-width": 128, "thumbnail-height": 64, "medium": "../visits/wp-content/uploads/2025/10/P22.jpg", "medium-width": 6e3, "medium-height": 3e3, "medium_large": "../visits/wp-content/uploads/2025/10/P22.jpg", "medium_large-width": 768, "medium_large-height": 384, "large": "../visits/wp-content/uploads/2025/10/P22.jpg", "large-width": 6e3, "large-height": 3e3 } }, "audio_url": "", "title": "prem22", "image_pin_data": [{ "pitch": -11.954624886208839, "yaw": -108.53044269314955, "type": "scene", "id": "selectedOption_20_0", "text": "prem21", "text_key": "prem21", "sceneId": "20", "targetPitch": 0, "targetYaw": 0, "cssClass": "pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_20_0" }, { "pitch": -2.5540676195154255, "yaw": -112.81597097313488, "type": "scene", "id": "selectedOption_17_1", "text": "prem18", "text_key": "prem18", "sceneId": "17", "targetPitch": 0, "targetYaw": 0, "cssClass": "pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_17_1" }, { "pitch": -2.802344979573383, "yaw": -124.50726630710926, "type": "scene", "id": "selectedOption_24_2", "text": "prem25", "text_key": "prem25", "sceneId": "24", "targetPitch": 0, "targetYaw": 0, "cssClass": "pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_24_2" }], "image_title": "BBQ terrace", "default_yaw": "0", "property_level": "3", "field_path": "image_group_21_image_pin_data" }, { "img": { "ID": 6333, "id": 6333, "title": "P23", "filename": "P23.jpg", "filesize": 8331130, "url": "../visits/wp-content/uploads/2025/10/P23.jpg", "link": "", "alt": "", "author": "1", "description": "", "caption": "", "name": "p23", "status": "inherit", "uploaded_to": 6307, "date": "2025-10-24 12:41:33", "modified": "2025-10-24 12:41:33", "menu_order": 0, "mime_type": "image/jpeg", "type": "image", "subtype": "jpeg", "icon": "../visits/wp-includes/images/media/default.png", "width": 6e3, "height": 3e3, "sizes": { "thumbnail": "../visits/wp-content/uploads/2025/10/P23.jpg", "thumbnail-width": 128, "thumbnail-height": 64, "medium": "../visits/wp-content/uploads/2025/10/P23.jpg", "medium-width": 6e3, "medium-height": 3e3, "medium_large": "../visits/wp-content/uploads/2025/10/P23.jpg", "medium_large-width": 768, "medium_large-height": 384, "large": "../visits/wp-content/uploads/2025/10/P23.jpg", "large-width": 6e3, "large-height": 3e3 } }, "audio_url": "", "title": "prem23", "image_pin_data": [{ "pitch": -4.039548766609155, "yaw": 0, "type": "scene", "id": "selectedOption_24_0", "text": "prem25", "text_key": "prem25", "sceneId": "24", "targetPitch": 0, "targetYaw": 0, "cssClass": "pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_24_0" }, { "pitch": -4.992228840191507, "yaw": -84.28227718998386, "type": "scene", "id": "selectedOption_17_1", "text": "prem18", "text_key": "prem18", "sceneId": "17", "targetPitch": 0, "targetYaw": 0, "cssClass": "pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_17_1" }], "image_title": "Outdoor terrace", "default_yaw": "0", "property_level": "3", "field_path": "image_group_22_image_pin_data" }, { "img": { "ID": 6334, "id": 6334, "title": "P24", "filename": "P24.jpg", "filesize": 7465339, "url": "../visits/wp-content/uploads/2025/10/P24.jpg", "link": "", "alt": "", "author": "1", "description": "", "caption": "", "name": "p24", "status": "inherit", "uploaded_to": 6307, "date": "2025-10-24 12:41:35", "modified": "2025-10-24 12:41:35", "menu_order": 0, "mime_type": "image/jpeg", "type": "image", "subtype": "jpeg", "icon": "../visits/wp-includes/images/media/default.png", "width": 6e3, "height": 3e3, "sizes": { "thumbnail": "../visits/wp-content/uploads/2025/10/P24.jpg", "thumbnail-width": 128, "thumbnail-height": 64, "medium": "../visits/wp-content/uploads/2025/10/P24.jpg", "medium-width": 6e3, "medium-height": 3e3, "medium_large": "../visits/wp-content/uploads/2025/10/P24.jpg", "medium_large-width": 768, "medium_large-height": 384, "large": "../visits/wp-content/uploads/2025/10/P24.jpg", "large-width": 6e3, "large-height": 3e3 } }, "audio_url": "", "title": "prem24", "image_pin_data": [{ "pitch": -4.220228211049409, "yaw": 81.15705308706299, "type": "scene", "id": "selectedOption_22_0", "text": "prem23", "text_key": "prem23", "sceneId": "22", "targetPitch": 0, "targetYaw": 0, "cssClass": "pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_22_0" }, { "pitch": -8.807745838461905, "yaw": -2.1146125894446186, "type": "scene", "id": "selectedOption_18_1", "text": "prem19", "text_key": "prem19", "sceneId": "18", "targetPitch": 0, "targetYaw": 0, "cssClass": "pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_18_1" }], "image_title": "Meditation corner", "default_yaw": "0", "property_level": "3", "field_path": "image_group_23_image_pin_data" }, { "img": { "ID": 6335, "id": 6335, "title": "P25", "filename": "P25.jpg", "filesize": 5513243, "url": "../visits/wp-content/uploads/2025/10/P25.jpg", "link": "", "alt": "", "author": "1", "description": "", "caption": "", "name": "p25", "status": "inherit", "uploaded_to": 6307, "date": "2025-10-24 12:41:37", "modified": "2025-10-24 12:41:37", "menu_order": 0, "mime_type": "image/jpeg", "type": "image", "subtype": "jpeg", "icon": "../visits/wp-includes/images/media/default.png", "width": 6e3, "height": 3e3, "sizes": { "thumbnail": "../visits/wp-content/uploads/2025/10/P25.jpg", "thumbnail-width": 128, "thumbnail-height": 64, "medium": "../visits/wp-content/uploads/2025/10/P25.jpg", "medium-width": 6e3, "medium-height": 3e3, "medium_large": "../visits/wp-content/uploads/2025/10/P25.jpg", "medium_large-width": 768, "medium_large-height": 384, "large": "../visits/wp-content/uploads/2025/10/P25.jpg", "large-width": 6e3, "large-height": 3e3 } }, "audio_url": "", "title": "prem25", "image_pin_data": [{ "pitch": -5.48076678487365, "yaw": -0.6323833894672362, "type": "scene", "id": "selectedOption_20_1", "text": "prem21", "text_key": "prem21", "sceneId": "20", "targetPitch": 0, "targetYaw": 0, "cssClass": "pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_20_1" }, { "pitch": -8.172284645142451, "yaw": 178.4697373621317, "type": "scene", "id": "selectedOption_22_2", "text": "prem23", "text_key": "prem23", "sceneId": "22", "targetPitch": 0, "targetYaw": 0, "cssClass": "pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_22_2" }, { "pitch": -7.432431675614453, "yaw": -79.96490986479427, "type": "scene", "id": "selectedOption_17_2", "text": "prem18", "text_key": "prem18", "sceneId": "17", "targetPitch": 0, "targetYaw": 0, "cssClass": "pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_17_2" }, { "pitch": -2.2580920114111143, "yaw": -88.11469899762812, "type": "scene", "id": "selectedOption_18_3", "text": "prem19", "text_key": "prem19", "sceneId": "18", "targetPitch": 0, "targetYaw": 0, "cssClass": "pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_18_3" }, { "pitch": -15.703378364336938, "yaw": 67.4527948285359, "type": "scene", "id": "selectedOption_8_4", "text": "prem9", "text_key": "prem9", "sceneId": "8", "targetPitch": 0, "targetYaw": 0, "cssClass": "pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_8_4" }], "image_title": "Vestibule", "default_yaw": "0", "property_level": "3", "field_path": "image_group_24_image_pin_data" }];
+let flatImagePins = (() => {
+  try {
+    return JSON.parse('[{"left":259,"id":0,"top":196,"angle":"180","scene":"0"},{"left":149,"id":1,"top":168,"angle":"180","scene":"2"},{"left":206,"id":2,"top":170,"angle":"180","scene":"1"},{"left":101,"id":3,"top":189,"angle":"180","scene":"3"},{"left":47,"id":4,"top":195,"angle":"180","scene":"4"},{"left":46,"id":5,"top":129,"angle":"0","scene":"5"},{"left":139,"id":6,"top":131,"angle":"-180","scene":"7"},{"left":101,"id":7,"top":264,"angle":"-180","scene":"16"},{"left":169,"id":8,"top":139,"angle":"-180","scene":"15"},{"left":129,"id":9,"top":165,"angle":"-180","scene":"8"},{"left":69,"id":10,"top":195,"angle":"-180","scene":"9"},{"left":40,"id":11,"top":203,"angle":"-179","scene":"10"},{"left":45,"id":12,"top":135,"angle":"-179","scene":"11"},{"left":46,"id":13,"top":98,"angle":"-180","scene":"12"},{"left":91,"id":14,"top":133,"angle":"-180","scene":"14"},{"left":48,"id":15,"top":259,"angle":"-180","scene":"13"},{"left":131,"id":16,"top":171,"angle":"-180","scene":"24"},{"left":179,"id":17,"top":170,"angle":"-180","scene":"22"},{"left":138,"id":18,"top":209,"angle":"-177","scene":"17"},{"left":106,"id":19,"top":256,"angle":"168","scene":"18"},{"left":35,"id":20,"top":261,"angle":"180","scene":"19"},{"left":72,"id":21,"top":198,"angle":"180","scene":"20"},{"left":80,"id":22,"top":135,"angle":"180","scene":"21"},{"left":197,"id":23,"top":260,"angle":"180","scene":"23"},{"left":60,"id":24,"top":78,"angle":"180","scene":"6"}]');
+  } catch (e) {
+    return [];
+  }
+})();
+window.addEventListener("DOMContentLoaded", function(evt) {
+  if (Object.entries(pannellumData).length === 0) return;
+  const defaultSceneId = new URLSearchParams(window.location.search).get("scene") || Object.keys(pannellumData)[0];
+  const minPitch = -90;
+  const maxPitch = 90;
+  const hfov = 360;
+  const minYaw = -180;
+  const maxYaw = 180;
+  const defaultHfov = 100;
+  const mobileDefaultHfov = 50;
+  const desktopHfov = 100;
+  const panorama2 = pannellum.viewer("panorama", {
+    default: {
+      // "firstScene": Object.keys(pannellumData)[0],
+      "firstScene": defaultSceneId
+    },
+    "autoRotate": 0,
+    "minPitch": minPitch,
+    "maxPitch": maxPitch,
+    // "minYaw": minYaw,
+    // "maxYaw": maxYaw,
+    sceneFadeDuration: matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1e3,
+    yaw: Object.values(pannellumData)[0]["default_yaw"] !== void 0 ? +Object.values(pannellumData)[0]["default_yaw"] : 0,
+    // hfov: window.innerWidth > 1024 ? 100 : 50,
+    hfov: window.innerWidth > 1024 ? defaultHfov : mobileDefaultHfov,
+    // hfov: defaultHfov,
+    minHfov: 20,
+    maxHfov: 120,
+    // "hfov":  hfov,
+    "minYaw": minYaw,
+    // Restrict left view
+    "maxYaw": maxYaw,
+    // Restrict right view
+    showControls: false,
+    autoLoad: true,
+    scenes: Object.entries(pannellumData).reduce((acc, [title, link]) => {
+      acc[title] = {
+        "title": link["title"],
+        "type": "equirectangular",
+        "yaw": link["default_yaw"] !== void 0 ? +link["default_yaw"] : 0,
+        "panorama": link["img"]["url"],
+        "audio_url": link["audio_url"] || null
+      };
+      if (Array.isArray(link["image_pin_data"])) {
+        const mutated = link["image_pin_data"].map((el) => {
+          const scene = pannellumData.find((scene1) => scene1["title"] === el["text_key"]);
+          if (!scene) return el;
+          return {
+            ...el,
+            text: scene["image_title"]
+          };
         });
-
-        console.log(panorama, 'panorama');
-
-        customControlsHandler(panorama);
-        onSceneMoveHandler(panorama, setAngleOfActiveFlatPin);
-        panorama.on('scenechange', onSceneChange)
-        panorama.on('scenechange', setAngleOfActiveFlatPin)
-        panorama.on('load', (evt) => {
-            if (window.appToursTime) {
-                
-            }
-            window.dispatchEvent(new CustomEvent('panorama-load-end', { detail: { id: panorama.getScene(), timestamp: new Date().getTime() } }));
-
-            
-        })
-
-        // УВАГА: два обробники нижче виглядають як дубль, але прибирати жоден з них не можна.
-        // Pannellum (pannellum.js, цикл виклику обробників події) пропускає наступний за списком обробник,
-        // якщо поточний під час роботи додав новий. createAudioButton() саме так і робить — додає обробник,
-        // що зупиняє звук сцени. Тому в сцені з аудіо перший обробник створює кнопку, а другий пропускається
-        // і приймає цей пропуск на себе. Без нього пропущеним виявився б обробник зупинки звуку попередньої
-        // сцени (звук грав би далі без кнопки) або обробник зуму з клієнтського скрипта в categories/.
-        panorama.on('scenechange', () => {
-            const sceneId = panorama.getScene();
-            const currentScene = pannellumData[sceneId];
-            const audioUrl = currentScene?.audio_url;
-
-            createAudioButton(audioUrl);
-        });
-
-        panorama.on('scenechange', function() {
-            const sceneId = panorama.getScene();
-            const scene = panorama.getConfig().scenes[sceneId];
-            // Гарантовано очищаємо контейнер
-            const wrap = document.querySelector('.scene-audio-control-wrap');
-            if (wrap) wrap.innerHTML = '';
-
-            // Якщо аудіо існує і непорожнє — рендеримо кнопку
-            if (scene && scene.audio_url && typeof scene.audio_url === 'string' && scene.audio_url.trim() !== '') {
-                createAudioButton(scene.audio_url);
-            }
-            // Якщо нема аудіо — wrap залишається порожнім
-        });
-
-        // Для якої ширини екрана востаннє виставляли зум: true — понад 1024px, false — вужче, null — ще не виставляли.
-        let isWideViewport = null;
-
-        function updateHfov() {
-            isWideViewport = window.innerWidth > 1024;
-            if (isWideViewport) {
-                panorama.setHfov(desktopHfov);
-            } else {
-                panorama.setHfov(60);
-            }
-        }
-
-        panorama.on('load', function() {
-            updateHfov();
-            
-          
-            
-            const container = document.querySelector('.pnlm-container');
-            if (container) {
-                container.style.transition = 'opacity 0.1s ease-in-out';
-            }
-            const viewerContainer = document.getElementById('panorama');
-            if (viewerContainer) {
-                viewerContainer.addEventListener('wheel', function(e) {
-                }, { passive: true });
-            }
-        });
-        // Стандартний зум повертаємо лише тоді, коли ширина вікна переходить межу 1024px
-        // (поворот планшета, зміна розміру вікна). Звичайний resize зум користувача не чіпає:
-        // на мобільному він спрацьовує щоразу, коли ховається адресний рядок браузера.
-        window.addEventListener('resize', function() {
-            if ((window.innerWidth > 1024) !== isWideViewport) {
-                updateHfov();
-            }
-        });
-
-    
-        function enableStereographicMode() {
-            const currentScene = panorama.getScene();
-            panorama.setPitch(0); // Reset pitch
-            panorama.setYaw(0);   // Reset yaw
-            panorama.setHfov(60);
-            
-            const renderContainer = document.querySelector('.pnlm-render-container');
-            if (renderContainer) {
-                renderContainer.style.filter = 'brightness(1.05) contrast(1.02)';
-            }
-        }
-        window.panorama = panorama;
-        document.body.addEventListener(window.screen.width<1024?'touchend':'click',switchScene);
-                
-                window.dispatchEvent(new Event('panorama-inited'));
-    }, {
-        once: true
-    
-    });
-    function createAudioButton(audioSrc) {
-            const wrap = document.querySelector('.scene-audio-control-wrap');
-            if (!wrap) return;
-            wrap.innerHTML = '';
-
-            if (!audioSrc || typeof audioSrc !== 'string' || audioSrc.trim() === '') return;
-
-            const btn = document.createElement('button');
-            btn.innerHTML = `
+        acc[title]["hotSpots"] = mutated;
+      }
+      return acc;
+    }, {})
+  });
+  console.log(panorama2, "panorama");
+  customControlsHandler(panorama2);
+  onSceneMoveHandler(panorama2, setAngleOfActiveFlatPin);
+  panorama2.on("scenechange", onSceneChange);
+  panorama2.on("scenechange", setAngleOfActiveFlatPin);
+  panorama2.on("load", (evt2) => {
+    if (window.appToursTime) {
+    }
+    window.dispatchEvent(new CustomEvent("panorama-load-end", { detail: { id: panorama2.getScene(), timestamp: (/* @__PURE__ */ new Date()).getTime() } }));
+  });
+  panorama2.on("scenechange", () => {
+    const sceneId = panorama2.getScene();
+    const currentScene = pannellumData[sceneId];
+    const audioUrl = currentScene == null ? void 0 : currentScene.audio_url;
+    createAudioButton(audioUrl);
+  });
+  panorama2.on("scenechange", function() {
+    const sceneId = panorama2.getScene();
+    const scene = panorama2.getConfig().scenes[sceneId];
+    const wrap = document.querySelector(".scene-audio-control-wrap");
+    if (wrap) wrap.innerHTML = "";
+    if (scene && scene.audio_url && typeof scene.audio_url === "string" && scene.audio_url.trim() !== "") {
+      createAudioButton(scene.audio_url);
+    }
+  });
+  let isWideViewport = null;
+  function updateHfov() {
+    isWideViewport = window.innerWidth > 1024;
+    if (isWideViewport) {
+      panorama2.setHfov(desktopHfov);
+    } else {
+      panorama2.setHfov(60);
+    }
+  }
+  panorama2.on("load", function() {
+    updateHfov();
+    const container = document.querySelector(".pnlm-container");
+    if (container) {
+      container.style.transition = "opacity 0.1s ease-in-out";
+    }
+    const viewerContainer = document.getElementById("panorama");
+    if (viewerContainer) {
+      viewerContainer.addEventListener("wheel", function(e) {
+      }, { passive: true });
+    }
+  });
+  window.addEventListener("resize", function() {
+    if (window.innerWidth > 1024 !== isWideViewport) {
+      updateHfov();
+    }
+  });
+  function enableStereographicMode() {
+    const currentScene = panorama2.getScene();
+    panorama2.setPitch(0);
+    panorama2.setYaw(0);
+    panorama2.setHfov(60);
+    const renderContainer = document.querySelector(".pnlm-render-container");
+    if (renderContainer) {
+      renderContainer.style.filter = "brightness(1.05) contrast(1.02)";
+    }
+  }
+  window.panorama = panorama2;
+  document.body.addEventListener(window.screen.width < 1024 ? "touchend" : "click", switchScene);
+  window.dispatchEvent(new Event("panorama-inited"));
+}, {
+  once: true
+});
+function createAudioButton(audioSrc) {
+  const wrap = document.querySelector(".scene-audio-control-wrap");
+  if (!wrap) return;
+  wrap.innerHTML = "";
+  if (!audioSrc || typeof audioSrc !== "string" || audioSrc.trim() === "") return;
+  const btn = document.createElement("button");
+  btn.innerHTML = `
             <svg class="scene-audio-button-svg" xmlns="http://www.w3.org/2000/svg" width="800px" height="800px" viewBox="0 0 15 15" fill="none">
                 <path d="M9 1.5C9 1.31989 8.90313 1.1537 8.74641 1.06494C8.58969 0.976173 8.39734 0.978558 8.24288 1.07118L3.36159 3.99805H1.5C0.671218 3.99805 0 4.66817 0 5.49731V9.5C0 10.3287 0.67074 11 1.5 11H3.36151L8.24275 13.9287C8.39722 14.0214 8.58959 14.0239 8.74635 13.9351C8.9031 13.8463 9 13.6801 9 13.5V1.5Z" fill="#000000"/>
                 <path d="M13.2075 7.49622L14.6211 8.90895L13.9142 9.61629L12.5001 8.20309L11.086 9.61629L10.3792 8.90895L11.7928 7.49622L10.3789 6.08324L11.0858 5.3759L12.5001 6.78934L13.9145 5.3759L14.6214 6.08324L13.2075 7.49622Z" fill="#000000"/>
                 </svg>
             `;
-            btn.className = 'scene-audio-button';
-
-            const audio = new Audio(audioSrc);
-            audio.preload = 'auto';
-
-            let isPlaying = false;
-
-            btn.addEventListener('click', () => {
-                if (isPlaying) {
-                    audio.pause();
-                    audio.currentTime = 0;
-                    btn.innerHTML = `
+  btn.className = "scene-audio-button";
+  const audio = new Audio(audioSrc);
+  audio.preload = "auto";
+  let isPlaying = false;
+  btn.addEventListener("click", () => {
+    if (isPlaying) {
+      audio.pause();
+      audio.currentTime = 0;
+      btn.innerHTML = `
                     <svg class="scene-audio-button-svg" xmlns="http://www.w3.org/2000/svg" width="800px" height="800px" viewBox="0 0 15 15" fill="none">
                 <path d="M9 1.5C9 1.31989 8.90313 1.1537 8.74641 1.06494C8.58969 0.976173 8.39734 0.978558 8.24288 1.07118L3.36159 3.99805H1.5C0.671218 3.99805 0 4.66817 0 5.49731V9.5C0 10.3287 0.67074 11 1.5 11H3.36151L8.24275 13.9287C8.39722 14.0214 8.58959 14.0239 8.74635 13.9351C8.9031 13.8463 9 13.6801 9 13.5V1.5Z" fill="#000000"/>
                 <path d="M13.2075 7.49622L14.6211 8.90895L13.9142 9.61629L12.5001 8.20309L11.086 9.61629L10.3792 8.90895L11.7928 7.49622L10.3789 6.08324L11.0858 5.3759L12.5001 6.78934L13.9145 5.3759L14.6214 6.08324L13.2075 7.49622Z" fill="#000000"/>
                 </svg>`;
-                } else {
-                    audio.play().then(() => {
-                        btn.innerHTML = `
+    } else {
+      audio.play().then(() => {
+        btn.innerHTML = `
                         <svg class="scene-audio-button-svg" xmlns="http://www.w3.org/2000/svg" width="800px" height="800px" viewBox="0 0 15 15" fill="none">
                 <path d="M8.74641 1.06494C8.90313 1.1537 9 1.31989 9 1.5V13.5C9 13.6801 8.9031 13.8463 8.74635 13.9351C8.58959 14.0239 8.39722 14.0214 8.24275 13.9287L3.36151 11H1.5C0.672066 11 0 10.329 0 9.5V5.49739C0 4.66798 0.672491 3.99804 1.5 3.99804H3.36159L8.24288 1.07118C8.39735 0.978558 8.58969 0.976173 8.74641 1.06494Z" fill="#000000"/>
                 <path d="M13.8535 4.14438L13.4998 3.79094L12.793 4.49827L13.1444 4.84953L13.1466 4.85184C13.1502 4.85561 13.1571 4.86308 13.1669 4.87426C13.1864 4.89663 13.2175 4.93374 13.2564 4.98555C13.3342 5.08924 13.4428 5.2512 13.5529 5.47128C13.7723 5.90979 14.0001 6.58318 14.0001 7.49609C14.0001 8.409 13.7723 9.08238 13.5529 9.5209C13.4428 9.74097 13.3342 9.90294 13.2564 10.0066C13.2175 10.0584 13.1864 10.0955 13.1669 10.1179C13.1571 10.1291 13.1502 10.1366 13.1466 10.1403L13.1445 10.1426L12.793 10.4939L13.4998 11.2012L13.8535 10.8478L13.5001 10.4941C13.8535 10.8478 13.8533 10.848 13.8535 10.8478L13.8543 10.8471L13.8551 10.8462L13.857 10.8443L13.862 10.8392L13.876 10.8245C13.8871 10.8127 13.9017 10.7967 13.9192 10.7767C13.9543 10.7366 14.0014 10.68 14.0562 10.6069C14.1659 10.4607 14.3073 10.2479 14.4472 9.96835C14.7278 9.40751 15.0001 8.58188 15.0001 7.49609C15.0001 6.4103 14.7278 5.58467 14.4472 5.02383C14.3073 4.74423 14.1659 4.53144 14.0562 4.3853C14.0014 4.31219 13.9543 4.25561 13.9192 4.21551C13.9017 4.19546 13.8871 4.17951 13.876 4.16767L13.862 4.15296L13.857 4.1479L13.8551 4.14595L13.8543 4.14511C13.8541 4.14493 13.8535 4.14438 13.5001 4.49804L13.8535 4.14438Z" fill="#000000"/>
                 </svg>`;
-
-                        
-                    });
-                }
-                isPlaying = !isPlaying;
-            });
-
-            
-            panorama.on('scenechange', () => {
-                if (!audio.paused) {
-                    audio.pause();
-                    audio.currentTime = 0;
-                    isPlaying = false;
-                    btn.innerHTML = `
+      });
+    }
+    isPlaying = !isPlaying;
+  });
+  panorama.on("scenechange", () => {
+    if (!audio.paused) {
+      audio.pause();
+      audio.currentTime = 0;
+      isPlaying = false;
+      btn.innerHTML = `
                         <svg class="scene-audio-button-svg" xmlns="http://www.w3.org/2000/svg" width="800px" height="800px" viewBox="0 0 15 15" fill="none">
                 <path d="M9 1.5C9 1.31989 8.90313 1.1537 8.74641 1.06494C8.58969 0.976173 8.39734 0.978558 8.24288 1.07118L3.36159 3.99805H1.5C0.671218 3.99805 0 4.66817 0 5.49731V9.5C0 10.3287 0.67074 11 1.5 11H3.36151L8.24275 13.9287C8.39722 14.0214 8.58959 14.0239 8.74635 13.9351C8.9031 13.8463 9 13.6801 9 13.5V1.5Z" fill="#000000"/>
                 <path d="M13.2075 7.49622L14.6211 8.90895L13.9142 9.61629L12.5001 8.20309L11.086 9.61629L10.3792 8.90895L11.7928 7.49622L10.3789 6.08324L11.0858 5.3759L12.5001 6.78934L13.9145 5.3759L14.6214 6.08324L13.2075 7.49622Z" fill="#000000"/>
                 </svg>`;
-                }
-            });
-
-            wrap.appendChild(btn);
-        }
-
-       
-    
-
-    function handleMoveInIframe(panorama) {
-        let isFullScreenOpened = false;
-        let isCtrlPressed = false;
-        document.querySelector('.pnlm-grab').style.pointerEvents = 'none';
-        document.body.insertAdjacentHTML(`beforeend`, `
+    }
+  });
+  wrap.appendChild(btn);
+}
+function handleMoveInIframe(panorama2) {
+  let isFullScreenOpened = false;
+  let isCtrlPressed = false;
+  document.querySelector(".pnlm-grab").style.pointerEvents = "none";
+  document.body.insertAdjacentHTML(`beforeend`, `
             <div class="desktop-navigation-faq">
                 Press ctrl to move
             </div>
-        `)
-        document.body.addEventListener('keydown',function(evt){
-            if (evt.ctrlKey) {
-                isCtrlPressed = true;
-            }
-            handlePannelumPointerEvents(isFullScreenOpened, isCtrlPressed);
-        });
-        document.body.addEventListener('keyup',function(evt){
-            isCtrlPressed = false;
-            handlePannelumPointerEvents(isFullScreenOpened, isCtrlPressed);
-        });
-        panorama.on('fullscreenchange', (isFullScreen) => {
-            isFullScreenOpened = isFullScreen;
-            handlePannelumPointerEvents(isFullScreenOpened, isCtrlPressed);
-        });
-
+        `);
+  document.body.addEventListener("keydown", function(evt) {
+    if (evt.ctrlKey) {
+      isCtrlPressed = true;
     }
-    function handlePannelumPointerEvents(isFullScreenOpened, isCtrlPressed) {
-        if (isFullScreenOpened || isCtrlPressed) {
-            document.querySelector('.pnlm-grab').style.pointerEvents = '';
-        } else {
-            document.querySelector('.pnlm-grab').style.pointerEvents = 'none';
-        }
-    }
-
-    function isInIframeAndDesktop() {
-        return window.self !== window.top && document.body.getBoundingClientRect().width > 1024;
-    }
-    function isInIframeAndMobile() {
-        return window.self !== window.top && document.body.getBoundingClientRect().width < 1024;
-    }
-
-    function onSceneMoveHandler(panorama, cb = () => {}) {
-        let isMouseDown = false;
-        panorama.getContainer().addEventListener('pointerdown', function(evt) {
-            isMouseDown = true;
-        });
-        panorama.getContainer().addEventListener('pointerup', function(evt) {
-            isMouseDown = false;
-        });
-        panorama.getContainer().addEventListener('pointermove', function(evt) {
-            if (!isMouseDown) return;
-            cb(evt);
-        });
-    }
-
-    function onHotSpotRightClick(evt) {
-        const target = evt.target.closest('.pnlm-hotspot');
-        if (!target) return;
-        evt.preventDefault();
-
-        showContextMenu(evt, () => {
-            const clickedHotspot = Array.from(target.classList).find(el => /selectedOption/.test(el));
-            if (!clickedHotspot) return;
-            const [sceneId, hotspotId] = clickedHotspot.split('_').slice(1);
-            const currentScene = window.panorama.getConfig().scenes[window.panorama.getScene()];
-            
-            const filteredHotSpots = currentScene.hotSpots.filter(el => el.id !== clickedHotspot).map(el => {
-                const new1 = {...el};
-                delete new1.div;
-                return new1;
-            });
-
-            window.panorama.removeHotSpot(clickedHotspot);
-            updateFieldsOnServer(window.panorama.getScene(), filteredHotSpots);
-        });
-        return;
-    }
-
-    function onSceneChange(sceneId) {
-        const navButtons = document.querySelectorAll(`[data-key]`);
-        const activeButton = document.querySelectorAll(`[data-key="${sceneId}"]`);
-        navButtons.forEach(el => el.classList.remove('active'));
-        activeButton.forEach(el => el.classList.add('active'));
-
-        addQueryParam('scene', sceneId);
-        document.querySelector('.panorama-navigation').classList.remove('active');
-
-        /*Виставлення куту огляду, який вноситься в адмінці*/
-        if (Object.values(pannellumData)[sceneId]['default_yaw'] !== undefined) {
-            setTimeout(() => {
-                window.panorama.setYaw(+Object.values(pannellumData)[sceneId]['default_yaw']);
-            }, 500);
-        }
-
-        if (document.querySelector('[data-levels-swiper]') && document.querySelector('[data-levels-swiper]').swiper) {
-
-            
-            // console.log(activeButton, 'activeButton');
-            const levelToSlideOnPreview = document.querySelector(`button.active[data-key="${sceneId}"]`)
-            
-            const swiper = document.querySelector('[data-levels-swiper]').swiper;
-            swiper.dontClickOnActiveButton = true;
-            swiper.slideTo(Array.from(swiper.slides).findIndex(el => el.dataset.changeLevel === levelToSlideOnPreview.dataset.level));
-
-            
-            
-
-            setTimeout(() => {
-                swiper.dontClickOnActiveButton = false;
-            }, 1500);
-        }
-    }
-
-    function switchScene(evt) {
-        const target = evt.target.closest('[data-key]');
-        if (!target || target.classList.contains('active')) return;
-        
-        panorama.loadScene(target.dataset.key);
-        window.appToursTime = new Date().getTime();
-
-        window.dispatchEvent(new CustomEvent('panorama-load-start', { detail: { id: panorama.getScene(), timestamp: new Date().getTime() } }));
-        
-        
-        const navButtons = document.querySelectorAll('[data-key]');
-        navButtons.forEach(el => {
-            if (el.dataset.key === target.dataset.key) return el.classList.add('active');
-            if (el === target) return el.classList.add('active');
-            el.classList.remove('active');
-        })
-    }
-
-    function togglePopup() {
-        var popup = document.getElementById("popup");
-        if (popup.style.display === "block") {
-            popup.style.display = "none";
-        } else {
-            popup.style.display = "block";
-        }
-    }
-
-    function addHotspot() {
-        var dropdown = document.getElementById("dropdown");
-        var selectedOption = dropdown.options[dropdown.selectedIndex].value;
-
-        const hotSpotClassName = 'pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_'+selectedOption+'_'+panorama.getConfig().hotSpots.length;
-        const hotSpotId = 'selectedOption_'+selectedOption+'_'+panorama.getConfig().hotSpots.length;
-
-        const hotSpotType = selectedOption === 'external_url' ? 'info' : 'scene';
-        const externalUrl = document.querySelector('[name="new_hotspot_url"]').value;
-
-        switch (hotSpotType) {
-            case 'scene':
-                window.panorama.addHotSpot({
-                    "pitch": panorama.getPitch(),
-                    "yaw": panorama.getYaw(),
-                    "type": "scene",
-                    id: hotSpotId,
-                    "text": dropdown.options[dropdown.selectedIndex].textContent,
-                    "text_key": pannellumData[selectedOption]['title'],
-                    "sceneId": selectedOption,
-                    "targetPitch": 0,
-                    "targetYaw": 0,
-                    cssClass: hotSpotClassName,
-                });
-                break;
-            case 'info':
-                window.panorama.addHotSpot({
-                    "pitch": panorama.getPitch(),
-                    "yaw": panorama.getYaw(),
-                    "type": "info",
-                    id: hotSpotId,
-                    "targetPitch": 0,
-                    "targetYaw": 0,
-                    "text": externalUrl,
-                    "URL": externalUrl,
-                    cssClass: 'pnlm-hotspot pnlm-sprite pnlm-scene pnlm-info selectedOption_'+selectedOption+'_'+panorama.getConfig().hotSpots.length,
-                });
-                document.querySelector('[name="new_hotspot_url"]').value = '';
-                break;
-        
-            default:
-                break;
-        }
-
-        alert("Ви обрали опцію: " + selectedOption);
-
-        const hotSpots = window.panorama.getConfig().hotSpots.map(el => {
-            const new1 = {...el};
-            delete new1.div;
-            return new1;
-        });
-
-        togglePopup();
-        updateFieldsOnServer(panorama.getScene(), hotSpots);    
-    }
-
-
-    function updateFieldsOnServer(sceneNumber, hotSpots) {
-        const fd = new FormData();
-
-        fd.append('fieldPath', pannellumData[sceneNumber]['field_path']);
-        fd.append('value', JSON.stringify(hotSpots));
-        fd.append('postId', '6307');
-        fd.append('action', 'ajaxUpdateCustomField');
-
-        fetch('/wp-admin/admin-ajax.php', {
-            method: 'POST',
-            body: fd
-        });
-    }
-
-
-    function addQueryParam(key, value) {
-        var currentUrl = window.location.href;
-        var regex = new RegExp("([?&])" + key + "=.*?(&|$)", "i");
-        var separator = currentUrl.indexOf('?') !== -1 ? '&' : '?';
-
-        if (currentUrl.match(regex)) {
-            var newUrl = currentUrl.replace(regex, '$1' + key + '=' + value + '$2');
-        } else {
-            var newUrl = currentUrl + separator + encodeURIComponent(key) + '=' + encodeURIComponent(value);
-        }
-        window.history.replaceState({ path: newUrl }, '', newUrl);
-    }
-
-    function customControlsHandler(panorama) {
-        document.getElementById('pan-up').addEventListener('click', function(e) {
-            panorama.setPitch(panorama.getPitch() + 10);
-        });
-        document.getElementById('pan-down').addEventListener('click', function(e) {
-            panorama.setPitch(panorama.getPitch() - 10);
-        });
-        document.getElementById('pan-left').addEventListener('click', function(e) {
-            panorama.setYaw(panorama.getYaw() - 10);
-        });
-        document.getElementById('pan-right').addEventListener('click', function(e) {
-            panorama.setYaw(panorama.getYaw() + 10);
-        });
-        document.getElementById('zoom-in').addEventListener('click', function(e) {
-            panorama.setHfov(panorama.getHfov() - 10);
-        });
-        document.getElementById('zoom-out').addEventListener('click', function(e) {
-            panorama.setHfov(panorama.getHfov() + 10);
-        });
-        if (document.webkitFullscreenElement || document.fullscreenEnabled || document.webkitFullscreenEnabled || document.mozFullScreenEnabled || document.msFullscreenEnabled) {
-            document.getElementById('fullscreen').addEventListener('click', function(e) {
-                // panorama.toggleFullscreen();
-                if (!document.fullscreenElement) {
-                    fullscreenMode(document.documentElement);
-                } 
-                if (document.fullscreenElement) {
-                    exitFullscreenMode(document);
-                }
-            });
-        }
-    }
-
-    function showContextMenu(e, onButtonClick = () => {}) {
-
-        const deleteButton = document.createElement('button');
-        deleteButton.textContent = 'Видалити';
-        deleteButton.onclick = function() {
-            this.parentElement.remove();
-            onButtonClick();
-        }
-
-        document.body.insertAdjacentHTML('beforeend', `
+    handlePannelumPointerEvents(isFullScreenOpened, isCtrlPressed);
+  });
+  document.body.addEventListener("keyup", function(evt) {
+    isCtrlPressed = false;
+    handlePannelumPointerEvents(isFullScreenOpened, isCtrlPressed);
+  });
+  panorama2.on("fullscreenchange", (isFullScreen) => {
+    isFullScreenOpened = isFullScreen;
+    handlePannelumPointerEvents(isFullScreenOpened, isCtrlPressed);
+  });
+}
+function handlePannelumPointerEvents(isFullScreenOpened, isCtrlPressed) {
+  if (isFullScreenOpened || isCtrlPressed) {
+    document.querySelector(".pnlm-grab").style.pointerEvents = "";
+  } else {
+    document.querySelector(".pnlm-grab").style.pointerEvents = "none";
+  }
+}
+function isInIframeAndDesktop() {
+  return window.self !== window.top && document.body.getBoundingClientRect().width > 1024;
+}
+function isInIframeAndMobile() {
+  return window.self !== window.top && document.body.getBoundingClientRect().width < 1024;
+}
+function onSceneMoveHandler(panorama2, cb = () => {
+}) {
+  let isMouseDown = false;
+  panorama2.getContainer().addEventListener("pointerdown", function(evt) {
+    isMouseDown = true;
+  });
+  panorama2.getContainer().addEventListener("pointerup", function(evt) {
+    isMouseDown = false;
+  });
+  panorama2.getContainer().addEventListener("pointermove", function(evt) {
+    if (!isMouseDown) return;
+    cb(evt);
+  });
+}
+function onHotSpotRightClick(evt) {
+  const target = evt.target.closest(".pnlm-hotspot");
+  if (!target) return;
+  evt.preventDefault();
+  showContextMenu(evt, () => {
+    const clickedHotspot = Array.from(target.classList).find((el) => /selectedOption/.test(el));
+    if (!clickedHotspot) return;
+    const [sceneId, hotspotId] = clickedHotspot.split("_").slice(1);
+    const currentScene = window.panorama.getConfig().scenes[window.panorama.getScene()];
+    const filteredHotSpots = currentScene.hotSpots.filter((el) => el.id !== clickedHotspot).map((el) => {
+      const new1 = { ...el };
+      delete new1.div;
+      return new1;
+    });
+    window.panorama.removeHotSpot(clickedHotspot);
+    updateFieldsOnServer(window.panorama.getScene(), filteredHotSpots);
+  });
+  return;
+}
+function onSceneChange(sceneId) {
+  const navButtons = document.querySelectorAll(`[data-key]`);
+  const activeButton = document.querySelectorAll(`[data-key="${sceneId}"]`);
+  navButtons.forEach((el) => el.classList.remove("active"));
+  activeButton.forEach((el) => el.classList.add("active"));
+  addQueryParam("scene", sceneId);
+  document.querySelector(".panorama-navigation").classList.remove("active");
+  if (Object.values(pannellumData)[sceneId]["default_yaw"] !== void 0) {
+    setTimeout(() => {
+      window.panorama.setYaw(+Object.values(pannellumData)[sceneId]["default_yaw"]);
+    }, 500);
+  }
+  if (document.querySelector("[data-levels-swiper]") && document.querySelector("[data-levels-swiper]").swiper) {
+    const levelToSlideOnPreview = document.querySelector(`button.active[data-key="${sceneId}"]`);
+    const swiper = document.querySelector("[data-levels-swiper]").swiper;
+    swiper.slideTo(Array.from(swiper.slides).findIndex((el) => el.dataset.changeLevel === levelToSlideOnPreview.dataset.level));
+  }
+}
+function switchScene(evt) {
+  const target = evt.target.closest("[data-key]");
+  if (!target || target.classList.contains("active")) return;
+  panorama.loadScene(target.dataset.key);
+  window.appToursTime = (/* @__PURE__ */ new Date()).getTime();
+  window.dispatchEvent(new CustomEvent("panorama-load-start", { detail: { id: panorama.getScene(), timestamp: (/* @__PURE__ */ new Date()).getTime() } }));
+  const navButtons = document.querySelectorAll("[data-key]");
+  navButtons.forEach((el) => {
+    if (el.dataset.key === target.dataset.key) return el.classList.add("active");
+    if (el === target) return el.classList.add("active");
+    el.classList.remove("active");
+  });
+}
+function togglePopup() {
+  var popup = document.getElementById("popup");
+  if (popup.style.display === "block") {
+    popup.style.display = "none";
+  } else {
+    popup.style.display = "block";
+  }
+}
+function addHotspot() {
+  var dropdown = document.getElementById("dropdown");
+  var selectedOption = dropdown.options[dropdown.selectedIndex].value;
+  const hotSpotClassName = "pnlm-hotspot pnlm-sprite pnlm-scene selectedOption_" + selectedOption + "_" + panorama.getConfig().hotSpots.length;
+  const hotSpotId = "selectedOption_" + selectedOption + "_" + panorama.getConfig().hotSpots.length;
+  const hotSpotType = selectedOption === "external_url" ? "info" : "scene";
+  const externalUrl = document.querySelector('[name="new_hotspot_url"]').value;
+  switch (hotSpotType) {
+    case "scene":
+      window.panorama.addHotSpot({
+        "pitch": panorama.getPitch(),
+        "yaw": panorama.getYaw(),
+        "type": "scene",
+        id: hotSpotId,
+        "text": dropdown.options[dropdown.selectedIndex].textContent,
+        "text_key": pannellumData[selectedOption]["title"],
+        "sceneId": selectedOption,
+        "targetPitch": 0,
+        "targetYaw": 0,
+        cssClass: hotSpotClassName
+      });
+      break;
+    case "info":
+      window.panorama.addHotSpot({
+        "pitch": panorama.getPitch(),
+        "yaw": panorama.getYaw(),
+        "type": "info",
+        id: hotSpotId,
+        "targetPitch": 0,
+        "targetYaw": 0,
+        "text": externalUrl,
+        "URL": externalUrl,
+        cssClass: "pnlm-hotspot pnlm-sprite pnlm-scene pnlm-info selectedOption_" + selectedOption + "_" + panorama.getConfig().hotSpots.length
+      });
+      document.querySelector('[name="new_hotspot_url"]').value = "";
+      break;
+    default:
+      break;
+  }
+  alert("Ви обрали опцію: " + selectedOption);
+  const hotSpots = window.panorama.getConfig().hotSpots.map((el) => {
+    const new1 = { ...el };
+    delete new1.div;
+    return new1;
+  });
+  togglePopup();
+  updateFieldsOnServer(panorama.getScene(), hotSpots);
+}
+function updateFieldsOnServer(sceneNumber, hotSpots) {
+  const fd = new FormData();
+  fd.append("fieldPath", pannellumData[sceneNumber]["field_path"]);
+  fd.append("value", JSON.stringify(hotSpots));
+  fd.append("postId", "6307");
+  fd.append("action", "ajaxUpdateCustomField");
+  fetch("/wp-admin/admin-ajax.php", {
+    method: "POST",
+    body: fd
+  });
+}
+function addQueryParam(key, value) {
+  var currentUrl = window.location.href;
+  var regex = new RegExp("([?&])" + key + "=.*?(&|$)", "i");
+  var separator = currentUrl.indexOf("?") !== -1 ? "&" : "?";
+  if (currentUrl.match(regex)) {
+    var newUrl = currentUrl.replace(regex, "$1" + key + "=" + value + "$2");
+  } else {
+    var newUrl = currentUrl + separator + encodeURIComponent(key) + "=" + encodeURIComponent(value);
+  }
+  window.history.replaceState({ path: newUrl }, "", newUrl);
+}
+function customControlsHandler(panorama2) {
+  document.getElementById("pan-up").addEventListener("click", function(e) {
+    panorama2.setPitch(panorama2.getPitch() + 10);
+  });
+  document.getElementById("pan-down").addEventListener("click", function(e) {
+    panorama2.setPitch(panorama2.getPitch() - 10);
+  });
+  document.getElementById("pan-left").addEventListener("click", function(e) {
+    panorama2.setYaw(panorama2.getYaw() - 10);
+  });
+  document.getElementById("pan-right").addEventListener("click", function(e) {
+    panorama2.setYaw(panorama2.getYaw() + 10);
+  });
+  document.getElementById("zoom-in").addEventListener("click", function(e) {
+    panorama2.setHfov(panorama2.getHfov() - 10);
+  });
+  document.getElementById("zoom-out").addEventListener("click", function(e) {
+    panorama2.setHfov(panorama2.getHfov() + 10);
+  });
+  if (document.webkitFullscreenElement || document.fullscreenEnabled || document.webkitFullscreenEnabled || document.mozFullScreenEnabled || document.msFullscreenEnabled) {
+    document.getElementById("fullscreen").addEventListener("click", function(e) {
+      if (!document.fullscreenElement) {
+        fullscreenMode(document.documentElement);
+      }
+      if (document.fullscreenElement) {
+        exitFullscreenMode(document);
+      }
+    });
+  }
+}
+function showContextMenu(e, onButtonClick = () => {
+}) {
+  const deleteButton = document.createElement("button");
+  deleteButton.textContent = "Видалити";
+  deleteButton.onclick = function() {
+    this.parentElement.remove();
+    onButtonClick();
+  };
+  document.body.insertAdjacentHTML("beforeend", `
             <div class="context-menu" style="position: absolute; top: ${e.clientY}px; left: ${e.clientX}px;">
                 <svg class="context-menu__close" onclick="this.parentElement.remove()" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path fill-rule="evenodd" clip-rule="evenodd" d="M3.29289 3.29289C3.68342 2.90237 4.31658 2.90237 4.70711 3.29289L8 6.58579L11.2929 3.29289C11.6834 2.90237 12.3166 2.90237 12.7071 3.29289C13.0976 3.68342 13.0976 4.31658 12.7071 4.70711L9.41421 8L12.7071 11.2929C13.0976 11.6834 13.0976 12.3166 12.7071 12.7071C12.3166 13.0976 11.6834 13.0976 11.2929 12.7071L8 9.41421L4.70711 12.7071C4.31658 13.0976 3.68342 13.0976 3.29289 12.7071C2.90237 12.3166 2.90237 11.6834 3.29289 11.2929L6.58579 8L3.29289 4.70711C2.90237 4.31658 2.90237 3.68342 3.29289 3.29289Z" fill="#1A1E21"/>
                 </svg>
             </div>
         `);
-
-        document.querySelector('.context-menu').appendChild(deleteButton);
-
-        document.body.addEventListener('click', function(evt) {
-            if (evt.target.closest('.context-menu')) return;
-            document.querySelector('.context-menu').remove();
-            document.body.removeEventListener('click', arguments.callee);
-        });
-    }
-
-    document.querySelector('.flat-plan').insertAdjacentHTML('beforeend', flatImagePins.map(el => {        
-        const pinLevel = Object.entries(pannellumData).find(el1 => el1[0] == el.scene) ? Object.entries(pannellumData).find(el1 => el1[0] == el.scene)[1].property_level : 1;
-        return $flatImagePin(el.left, el.top, el.scene, el.id, pinLevel);
-    }).join(''));
-
-
-    function onChangeRangeInAnglePopup() {
-        const range = document.getElementById('point-of-view');
-        range.addEventListener('input', function(evt) {
-            document.querySelector('.popup-flat-plan-img-marker').style.transform = `translate(-50%, -50%) rotate(${evt.target.value}deg)`;
-
-            document.querySelectorAll('.js-point-of-view-val').forEach(el => el.textContent = evt.target.value);
-        });
-    }
-
-    onChangeRangeInAnglePopup();
-
-    function addMarkerToMiniPlanHandler() {
-
-        document.body.addEventListener('contextmenu', (evt) => {
-            const target = evt.target.closest('.flat-plan-pin');
-            if (!target) return;
-            evt.preventDefault();
-            showContextMenu(evt, () => {
-                const newPins = flatImagePins.filter(el => el.id != +target.dataset.id);
-                flatImagePins = newPins;
-                target.remove();
-
-                const fd = new FormData();
-
-                fd.append('fieldPath', 'flat_tour_id');
-                fd.append('value', JSON.stringify(flatImagePins));
-                fd.append('postId', '6307');
-                fd.append('action', 'ajaxUpdateCustomField');
-
-                fetch('/wp-admin/admin-ajax.php', {
-                    method: 'POST',
-                    body: fd
-                });
-
-            })
-        })
-
-        document.body.addEventListener('click', function(evt) {
-            const target = evt.target.closest('.flat-plan');
-            if (evt.target.closest('[data-key]')) return;
-            if (!target) return;
-            
-            const left = evt.clientX - target.getBoundingClientRect().left;
-            const top = evt.clientY - target.getBoundingClientRect().top;
-
-            document.querySelectorAll('.popup-flat-plan-img-marker').forEach(el => {
-                el.style.left = left + 'px';
-                el.style.top = top + 'px';
-            });
-            
-
-            document.querySelector('.popup').style.display = 'block';
-
-            document.querySelector('.popup img[data-panorama-angle]').src = panorama.getConfig().scenes[panorama.getScene()].panorama;
-
-            document.querySelector('.popup>button:not(.popup-close)').onclick = () => {
-                const range = document.getElementById('point-of-view');
-                flatImagePins.push({
-                    left: left,
-                    id: flatImagePins.length,
-                    top: top,
-                    angle: range.value,
-                    scene: panorama.getScene()
-                });
-
-                const fd = new FormData();
-
-                fd.append('fieldPath', 'flat_tour_id');
-                fd.append('value', JSON.stringify(flatImagePins));
-                fd.append('postId', '6307');
-                fd.append('action', 'ajaxUpdateCustomField');
-
-                fetch('/wp-admin/admin-ajax.php', {
-                    method: 'POST',
-                    body: fd
-                });
-
-                document.querySelector('.popup').style.display = '';
-                target.insertAdjacentHTML('beforeend', 
-                    $flatImagePin(left, top, panorama.getScene(), flatImagePins.length)
-                );
-            }
-        });
-    }
-
-    function setAngleOfActiveFlatPin(evt) {
-        const $activeFlatPlanPin = document.querySelector('.flat-plan-pin.active');
-        if (!$activeFlatPlanPin) return;
-
-        const activeFlatPinData = flatImagePins.find(el => el.id === +$activeFlatPlanPin.dataset.id);
-        if (!activeFlatPinData) return;
-
-        const angleOfActiveFlatPlanPin = activeFlatPinData.angle ? +activeFlatPinData.angle : 0;
-        const angleOffsetForCurrentPin = gsap.utils.mapRange(-180, 180, 0, 360, angleOfActiveFlatPlanPin);
-        const panoramaYawMapRange = gsap.utils.mapRange(-180, 180, 0, 360, panorama.getYaw());
-
-        $activeFlatPlanPin.style.transform = `rotate(${panoramaYawMapRange + angleOffsetForCurrentPin + 70}deg)`;
-    }
-
-    function $flatImagePin(left, top, sceneId, id, pinLevel = 0) {
-
-        return `<div class="flat-plan-pin" style="left: ${left - 10}px; top: ${top - 10}px" data-key="${sceneId}" data-id="${id}" data-preview-pin-level="${pinLevel}">
+  document.querySelector(".context-menu").appendChild(deleteButton);
+  document.body.addEventListener("click", function(evt) {
+    if (evt.target.closest(".context-menu")) return;
+    document.querySelector(".context-menu").remove();
+    document.body.removeEventListener("click", arguments.callee);
+  });
+}
+document.querySelector(".flat-plan").insertAdjacentHTML("beforeend", flatImagePins.map((el) => {
+  const pinLevel = Object.entries(pannellumData).find((el1) => el1[0] == el.scene) ? Object.entries(pannellumData).find((el1) => el1[0] == el.scene)[1].property_level : 1;
+  return $flatImagePin(el.left, el.top, el.scene, el.id, pinLevel);
+}).join(""));
+function onChangeRangeInAnglePopup() {
+  const range = document.getElementById("point-of-view");
+  range.addEventListener("input", function(evt) {
+    document.querySelector(".popup-flat-plan-img-marker").style.transform = `translate(-50%, -50%) rotate(${evt.target.value}deg)`;
+    document.querySelectorAll(".js-point-of-view-val").forEach((el) => el.textContent = evt.target.value);
+  });
+}
+onChangeRangeInAnglePopup();
+function addMarkerToMiniPlanHandler() {
+  document.body.addEventListener("contextmenu", (evt) => {
+    const target = evt.target.closest(".flat-plan-pin");
+    if (!target) return;
+    evt.preventDefault();
+    showContextMenu(evt, () => {
+      const newPins = flatImagePins.filter((el) => el.id != +target.dataset.id);
+      flatImagePins = newPins;
+      target.remove();
+      const fd = new FormData();
+      fd.append("fieldPath", "flat_tour_id");
+      fd.append("value", JSON.stringify(flatImagePins));
+      fd.append("postId", "6307");
+      fd.append("action", "ajaxUpdateCustomField");
+      fetch("/wp-admin/admin-ajax.php", {
+        method: "POST",
+        body: fd
+      });
+    });
+  });
+  document.body.addEventListener("click", function(evt) {
+    const target = evt.target.closest(".flat-plan");
+    if (evt.target.closest("[data-key]")) return;
+    if (!target) return;
+    const left = evt.clientX - target.getBoundingClientRect().left;
+    const top = evt.clientY - target.getBoundingClientRect().top;
+    document.querySelectorAll(".popup-flat-plan-img-marker").forEach((el) => {
+      el.style.left = left + "px";
+      el.style.top = top + "px";
+    });
+    document.querySelector(".popup").style.display = "block";
+    document.querySelector(".popup img[data-panorama-angle]").src = panorama.getConfig().scenes[panorama.getScene()].panorama;
+    document.querySelector(".popup>button:not(.popup-close)").onclick = () => {
+      const range = document.getElementById("point-of-view");
+      flatImagePins.push({
+        left,
+        id: flatImagePins.length,
+        top,
+        angle: range.value,
+        scene: panorama.getScene()
+      });
+      const fd = new FormData();
+      fd.append("fieldPath", "flat_tour_id");
+      fd.append("value", JSON.stringify(flatImagePins));
+      fd.append("postId", "6307");
+      fd.append("action", "ajaxUpdateCustomField");
+      fetch("/wp-admin/admin-ajax.php", {
+        method: "POST",
+        body: fd
+      });
+      document.querySelector(".popup").style.display = "";
+      target.insertAdjacentHTML(
+        "beforeend",
+        $flatImagePin(left, top, panorama.getScene(), flatImagePins.length)
+      );
+    };
+  });
+}
+function setAngleOfActiveFlatPin(evt) {
+  const $activeFlatPlanPin = document.querySelector(".flat-plan-pin.active");
+  if (!$activeFlatPlanPin) return;
+  const activeFlatPinData = flatImagePins.find((el) => el.id === +$activeFlatPlanPin.dataset.id);
+  if (!activeFlatPinData) return;
+  const angleOfActiveFlatPlanPin = activeFlatPinData.angle ? +activeFlatPinData.angle : 0;
+  const angleOffsetForCurrentPin = gsap.utils.mapRange(-180, 180, 0, 360, angleOfActiveFlatPlanPin);
+  const panoramaYawMapRange = gsap.utils.mapRange(-180, 180, 0, 360, panorama.getYaw());
+  $activeFlatPlanPin.style.transform = `rotate(${panoramaYawMapRange + angleOffsetForCurrentPin + 70}deg)`;
+}
+function $flatImagePin(left, top, sceneId, id, pinLevel = 0) {
+  return `<div class="flat-plan-pin" style="left: ${left - 10}px; top: ${top - 10}px" data-key="${sceneId}" data-id="${id}" data-preview-pin-level="${pinLevel}">
             <svg width="85" height="85" viewBox="0 0 85 85" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <g filter="url(#filter0_b_3252_14)">
                 <path d="M 43 27.75 L 17.5 -0 L 69 0 L 43 27.75 Z" fill="white" fill-opacity="1"/>
@@ -1182,15 +1422,13 @@ body{--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: 
                 </filter>
                 </defs>
             </svg>
-        </div>`
-
-    }
-
-    function handleExternalUrlInput(selectValue) {
-        const input = document.querySelector('[name="new_hotspot_url"]');
-        input.style.display = selectValue === 'external_url' ? '' : 'none';
-    }
-    </script>
+        </div>`;
+}
+function handleExternalUrlInput(selectValue) {
+  const input = document.querySelector('[name="new_hotspot_url"]');
+  input.style.display = selectValue === "external_url" ? "" : "none";
+}
+</script>
 
 
 
@@ -1344,108 +1582,89 @@ body{--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: 
             </div>
 
         </div> 
-<script>
-    const flatLevelsImages = {
-        1: "../visits/wp-content/uploads/2025/10/Ground-Flor.png",
-        2: "../visits/wp-content/uploads/2025/10/1st-Floor.png",
-        3: "../visits/wp-content/uploads/2025/10/Rooftops.png",
-        4: "",
-        5: ""
-    };
-
-    function mobileFlatPlanScaleHandler() {
-        if (window.screen.width<1024) {
-            let opened = false;
-            document.body.addEventListener('click',function(evt){
-                const target = evt.target.closest('.flat-plan');
-                if (!target && !evt.target.closest('.flat-plan-pin')) {
-                    document.documentElement.style.setProperty('--flat-plan-scale', '');
-                    opened = false;
-                    return;
-                }
-                if (evt.target.closest('.flat-plan-pin')) return;
-                document.documentElement.style.setProperty('--flat-plan-scale', opened ? '' : 1);
-                opened = !opened;
-    
-            });
+<script>const flatLevelsImages = {
+  1: "../visits/wp-content/uploads/2025/10/Ground-Flor.png",
+  2: "../visits/wp-content/uploads/2025/10/1st-Floor.png",
+  3: "../visits/wp-content/uploads/2025/10/Rooftops.png",
+  4: "",
+  5: ""
+};
+function mobileFlatPlanScaleHandler() {
+  if (window.screen.width < 1024) {
+    let opened = false;
+    document.body.addEventListener("click", function(evt) {
+      const target = evt.target.closest(".flat-plan");
+      if (!target && !evt.target.closest(".flat-plan-pin")) {
+        document.documentElement.style.setProperty("--flat-plan-scale", "");
+        opened = false;
+        return;
+      }
+      if (evt.target.closest(".flat-plan-pin")) return;
+      document.documentElement.style.setProperty("--flat-plan-scale", opened ? "" : 1);
+      opened = !opened;
+    });
+  }
+}
+mobileFlatPlanScaleHandler();
+window.addEventListener("panorama-inited", function(evt) {
+  const levelsSwiper = new Swiper("[data-levels-swiper]", {
+    slidesPerView: 1,
+    direction: "vertical",
+    effect: "slide",
+    initialSlide: document.querySelector("button.active[data-key]").dataset.level ? +document.querySelector("button.active[data-key]").dataset.level - 1 : 0,
+    navigation: {
+      nextEl: ".flat-levels-slider__nav:last-of-type",
+      prevEl: ".flat-levels-slider__nav:first-of-type"
+    },
+    on: {
+      init: function(swiper) {
+        if (swiper.slides.length < 2) {
+          document.querySelector(".flat-levels-slider").style.display = "none";
         }
+        const index = swiper.realIndex;
+        const level = swiper.slides[index].dataset.changeLevel;
+        changePreviewImg(level, flatLevelsImages[level]);
+        changePreviewAddPopupImg(level, flatLevelsImages[level]);
+        document.querySelectorAll("[data-preview-pin-level]").forEach(($pin) => {
+          $pin.style.display = $pin.dataset.previewPinLevel == level ? "" : "none";
+        });
+        document.querySelectorAll("[data-level]").forEach(($levelButton) => {
+          $levelButton.style.display = $levelButton.dataset.level == level ? "" : "none";
+        });
+      },
+      slideChange: function(swiper, e) {
+        var _a;
+        const index = swiper.realIndex;
+        const level = swiper.slides[index].dataset.changeLevel;
+        changePreviewImg(level, flatLevelsImages[level]);
+        changePreviewAddPopupImg(level, flatLevelsImages[level]);
+        document.querySelectorAll("[data-preview-pin-level]").forEach(($pin) => {
+          $pin.style.display = $pin.dataset.previewPinLevel == level ? "" : "none";
+        });
+        document.querySelectorAll("[data-level]").forEach(($levelButton) => {
+          $levelButton.style.display = $levelButton.dataset.level == level ? "" : "none";
+        });
+        if (((_a = document.querySelector(".panorama-navigation button.active")) == null ? void 0 : _a.dataset.level) === level) return;
+        document.querySelectorAll(`button[data-level="${level}"]`).forEach((el, index2) => {
+          if (index2 === 0) {
+            el.click();
+          }
+        });
+      }
     }
-
-    mobileFlatPlanScaleHandler();
-
-
-
-    window.addEventListener('panorama-inited',function(evt){
-
-        // console.log(document.querySelector('button.active[data-key]').dataset.level);
-        
-        const levelsSwiper = new Swiper('[data-levels-swiper]', {
-            slidesPerView: 1,
-            direction: 'vertical',
-            effect: 'slide',
-            initialSlide: document.querySelector('button.active[data-key]').dataset.level ? +document.querySelector('button.active[data-key]').dataset.level - 1 : 0,
-            navigation: {
-                nextEl: '.flat-levels-slider__nav:last-of-type',
-                prevEl: '.flat-levels-slider__nav:first-of-type',
-            },
-            on: {
-                init: function(swiper) {
-                    if (swiper.slides.length < 2) {
-                        document.querySelector('.flat-levels-slider').style.display = 'none';
-                    }
-                    
-                    const index = swiper.realIndex;
-                    const level = swiper.slides[index].dataset.changeLevel;
-                    changePreviewImg(level, flatLevelsImages[level]);
-                    changePreviewAddPopupImg(level, flatLevelsImages[level]);
-
-                    document.querySelectorAll('[data-preview-pin-level]').forEach($pin => {
-                        $pin.style.display = $pin.dataset.previewPinLevel == level ? '' : 'none';
-                    });
-                    document.querySelectorAll('[data-level]').forEach($levelButton => {
-                        $levelButton.style.display = $levelButton.dataset.level == level ? '' : 'none';
-                    });
-                },
-                slideChange: function(swiper, e) {
-                    // console.log('swiper.dontClickOnActiveButton', swiper.dontClickOnActiveButton,e);
-                    
-                    const index = swiper.realIndex;
-                    const level = swiper.slides[index].dataset.changeLevel;
-                    changePreviewImg(level, flatLevelsImages[level]);
-                    changePreviewAddPopupImg(level, flatLevelsImages[level]);
-                    document.querySelectorAll('[data-preview-pin-level]').forEach($pin => {
-                        $pin.style.display = $pin.dataset.previewPinLevel == level ? '' : 'none';
-                    });
-                    document.querySelectorAll('[data-level]').forEach($levelButton => {
-                        $levelButton.style.display = $levelButton.dataset.level == level ? '' : 'none';
-                    });
-
-                    if (swiper.dontClickOnActiveButton) return;
-                    
-                    document.querySelectorAll(`button[data-level="${level}"]`).forEach((el, index) => {
-                        if (index === 0) {
-                            el.click();
-                        }
-                    });
-                }
-            }
-        }); 
-    });
-
-    function changePreviewAddPopupImg(level, src) {
-        document.querySelector('.popup-flat-plan-img img').src = src;
-    }
-    function changePreviewImg(level, src) {
-        document.querySelector('.flat-plan img').src = src;
-    }
-
-
-    document.body.addEventListener('click',function(evt){
-        const target = evt.target.closest('[href="#"]');
-        if (!target) return;
-        evt.preventDefault();
-        
-    });
+  });
+});
+function changePreviewAddPopupImg(level, src) {
+  document.querySelector(".popup-flat-plan-img img").src = src;
+}
+function changePreviewImg(level, src) {
+  document.querySelector(".flat-plan img").src = src;
+}
+document.body.addEventListener("click", function(evt) {
+  const target = evt.target.closest('[href="#"]');
+  if (!target) return;
+  evt.preventDefault();
+});
 </script>
     
 </div>
@@ -1453,7 +1672,7 @@ body{--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: 
 <link rel='stylesheet' id='pannellum-styles-css' href='../visits/wp-content/themes/3d/assets/pannellum/pannellum.css?ver=1796706141' type='text/css' media='' />
 <link rel='stylesheet' id='swiper-styles-css' href='../visits/wp-content/themes/3d/assets/scripts/libs/swiper.css?ver=1732106851' type='text/css' media='' />
 <link rel='stylesheet' id='form-styles-css' href='../visits/wp-content/themes/3d/assets/scripts/formStyles.css?ver=1796707678' type='text/css' media='' />
-<link rel='stylesheet' id='Mension Fisher island-css' href='../visits/wp-content/themes/3d/assets/styles/categories/mension-fisher-island.css?ver=1796706146' type='text/css' media='' />
+<link rel='stylesheet' id='villa-07-css' href='../visits/wp-content/themes/3d/assets/styles/categories/villa-07.css?ver=1796706146' type='text/css' media='' />
 <script type='text/javascript' src='../visits/wp-content/themes/3d/assets/scripts/libs/gsap.js?ver=1796706144' id='libs-gsap-js'></script>
 <script type='text/javascript' src='../visits/wp-content/themes/3d/assets/scripts/libs/swiper.js?ver=1732106782' id='libs-swiper-js'></script>
 <script type='text/javascript' src='../visits/wp-content/themes/3d/assets/pannellum/pannellum.js?ver=1796706141' id='pannellum-js'></script>

@@ -96,7 +96,457 @@
       show();
     }
   },true);
-})({"title":"Lindenquai","company":"Swisseroo","person":"Joss Schürmann","key":"lindenquai"})</script></head>
+})({"title":"Lindenquai","company":"Swisseroo","person":"","key":"lindenquai"})</script><link rel="preload" as="image" href="buildings/lindenquai/tower.jpg" fetchpriority="high"><style>body .hoch-tools,body .hoch-kopf,body .hoch-liste,body .hoch-reihe{display:flex;gap:6px}
+body .hoch-tools{position:fixed;z-index:39;top:12px;right:max(var(--edge),env(safe-area-inset-right))}
+body .hoch-tools[hidden],body .hoch-tools [hidden]{display:none}
+body :is(.hoch-dialog,.hoch-tools) button{background:#182131f5;color:#fff;border:1px solid #8292a9;border-radius:12px;min-height:44px;min-width:44px;padding:5px 11px;font:600 14px/1.25 system-ui;cursor:pointer}
+body .hoch-tools button:last-child,body .hoch-kopf button{font:500 22px/1 system-ui;padding:0}
+body .hoch-dialog{background:#111a29;color:white;border:1px solid #6c7688;width:min(640px,96vw);margin:auto;padding:12px;border-radius:18px;box-sizing:border-box;max-height:94dvh}
+body .hoch-dialog::backdrop{background:#040916aa}
+body .hoch-kopf{align-items:center;justify-content:space-between;padding-bottom:10px}
+body .hoch-kopf h2{font:600 21px/1.15 system-ui;margin:0}
+body .hoch-liste{flex-direction:column;overflow:auto;max-height:calc(90dvh - 84px);overscroll-behavior:contain;padding:4px}
+body .hoch-reihe{flex-wrap:wrap;border-top:1px solid #464e58;padding:7px 0}
+body .hoch-reihe button{flex:1;display:grid;place-items:center;gap:2px;padding:4px}
+body .hoch-reihe button:first-child{background:#2e4158;min-width:102px}
+body .hoch-reihe small{font-size:12px;color:#dde3ea}
+body .hoch-reihe button[data-status=available] small{color:#86edba}
+body .hoch-reihe button[data-status=reserved] small{color:#ffcf82}
+body .hoch-dialog button:is(:hover,[aria-current]){background:#345471;border-color:white}
+body :focus-visible,body .switch:focus-within{outline:3px solid #ffd478!important;outline-offset:-3px;box-shadow:0 0 0 2px #132332}
+body :is(.brand,.brand__back,.brand__home,.navbar__menu,.navbar__link,.daynight button,.switch,.orbit-dock__arrow,.orbit-dock__slider,.chip,.unit-tab,.close-button,.icon-button,.amenity-pick,.viewer__arrow,.pin,.walk__tool,.floor-tag__enter){min-height:44px;min-width:44px}
+body .brand{min-height:46px}
+body .brand__back,body .icon-button,body .close-button{display:grid;place-items:center;flex-shrink:0}
+body .orbit-dock__slider{margin:0;cursor:pointer}
+body .orbit-dock__readout{pointer-events:none}
+body .tower-home__card,body .orbit-dock,body .drone__head,body .walk__info .unit-panel,body .amenity-panel,body .brand,body .walk__tool,body .navbar__links,body .tower-home__row>*{background:#101b2deb;color:#fff}
+body .tower-home__legend-lit{max-width:37ch;font-size:13px;line-height:1.35;opacity:1;color:#f1f4fa}
+body .drone__head{pointer-events:none}
+body .drone .pin{background:#101b2de8;color:white}
+body .walk__corner .walk__info{position:fixed;inset:72px auto auto max(12px,var(--edge));width:min(370px,calc(100vw - 24px));max-height:calc(100dvh - 148px);overflow:auto;overscroll-behavior:contain;animation:none;box-shadow:0 6px 32px #0006}
+body .walk__info .unit-panel{max-height:none;width:100%}
+body .walk__info .unit-panel__head{position:sticky;top:0;z-index:3;background:#101b2d}
+body .walk__info .unit-panel__body{overflow:visible}
+body .walk__map{width:min(280px,38vw,calc((100dvh - 148px) * var(--plan-ratio)))}
+body .walk__stop{width:44px;height:44px;margin:-22px 0 0 -22px}
+body .walk__stop i{pointer-events:auto;z-index:3}
+body .walk__stop::before{content:"";position:absolute;width:14px;height:14px;z-index:2}
+body .unit-panel{background:#101b2df5;color:white}
+body :is(.hoch-tools,.hoch-dialog) button{font-family:Arial,sans-serif}
+body .tower-home__stats{flex-wrap:wrap}
+body .walk__corner:has(.walk__info) .walk__tools{position:fixed;bottom:12px;left:var(--edge);z-index:10}
+body .walk__corner:has(.walk__info) .walk__map{visibility:hidden}
+body .walk__info .chip,body .walk__info .unit-tab{color:#fff}
+body .walk__info .chip.is-active,body .walk__info .unit-tab.is-active{background:#405576}
+body .walk__loading{background:#172338}
+body:has(.amenity-tour) .amenity-panel{visibility:hidden;pointer-events:none}
+body .amenity-tour__close{background:#101b2d;color:white}
+body .walk .pano__spot:focus-visible{outline:solid #ffcf82 3px!important}
+body .walk__tool{background:#101b2df2;color:white}
+@media(min-width:1001px){
+ body .walk__corner .walk__info{left:calc(var(--edge) + min(280px,38vw) + 14px);max-height:calc(100dvh - 90px)}
+ body .walk__corner:has(.walk__info) .walk__tools{position:static}
+ body .walk__corner:has(.walk__info) .walk__map{visibility:visible}
+}
+@media(max-width:1000px){
+ body .hoch-tools{top:10px;right:max(72px,calc(var(--edge) + 52px))}
+ body .hoch-tools button{font-size:13px;padding:4px 9px}
+ body .navbar .brand{max-width:min(42vw,calc(100vw - 205px));padding:0 2px}
+ body .brand__home{padding:0 3px}
+ body .brand__logo{max-width:95px}
+ body .tower-home__card{max-width:30vw}
+ body .navbar__links.is-open{max-height:calc(100dvh - 75px);overflow:auto}
+}
+@media(max-width:760px) and (orientation:portrait){
+ body .tower-home__card{max-width:none;padding:9px 12px}
+ body .tower-home__tagline{margin:0}
+ body .tower-home__stats{margin-top:5px}
+ body .tower-home__legend-lit{margin-top:6px;font-size:12px}
+ body .orbit-dock{top:64px;padding:1px 4px;gap:2px}
+ body .orbit-dock__model{display:none}
+ body .orbit-dock__middle{gap:0}
+ body .orbit-dock__readout{margin-top:-6px;padding-bottom:4px}
+ body .drone .pin{color:transparent;font-size:0}
+ body .drone__row strong{font-size:14px}
+ body .drone__list{bottom:max(12px,env(safe-area-inset-bottom))}
+}
+@media(max-width:550px){
+ body .hoch-reihe button:first-child{flex-basis:100%;display:flex;justify-content:space-between;padding:6px 12px}
+ body .hoch-reihe{gap:4px}
+ body .hoch-reihe small{font-size:11px}
+ body .hoch-liste{padding:1px}
+}
+@media(max-height:510px) and (orientation:landscape){
+ body .drone__head{top:68px;left:10px;width:20vw;padding:8px}
+ body .drone__head h1{font-size:18px}
+ body .drone__head p{font-size:12px}
+ body .tower-home__card{padding:8px 10px;max-width:32vw}
+ body .tower-home__card h1{font-size:21px}
+ body .tower-home__row{gap:5px}
+ body .tower-home__stats{gap:4px;margin-top:4px}
+ body .tower-home__stats .stat{padding:0 6px;font-size:12px;gap:4px}
+ body .tower-home__stats .stat svg{display:none}
+ body .drone .pin span{display:none}
+ body .drone .pin{padding:0;justify-content:center}
+ body .drone .pin i{width:12px;height:12px}
+ body .elevation{top:64px;bottom:10px}
+ body .elevation__card{max-height:100%;background:#101b2d}
+ body .elevation__canvas{flex:1;min-height:0;width:100%}
+ body .elevation__canvas svg{height:100%;width:100%;overflow:hidden}
+ body .amenity-panel{bottom:10px;top:68px;max-height:none}
+ body .amenity-panel .amenity-pick img{width:36px;height:36px}
+ body .tower-home__legend-lit{margin-top:4px;font-size:12px}
+ body .walk__corner .walk__info{max-height:calc(100dvh - 132px);top:66px}
+ body .walk__info .unit-panel__head{position:static}
+ body .walk__corner{bottom:8px}
+ /* Quer: Etagenkarte links statt über Menü und Drehleiste, ohne Bild, mit Knopf «Etage betreten». */
+ body .tower .floor-tag{position:fixed;left:max(10px,env(safe-area-inset-left))!important;top:68px!important;bottom:auto;right:auto;transform:none;max-width:40vw;z-index:40;pointer-events:auto}
+ body .tower .floor-tag__card{width:min(290px,40vw);min-width:0;max-height:calc(100svh - 78px);overflow:auto}
+ body .tower .floor-tag__card img,body .tower .floor-tag__line,body .tower .floor-tag__card picture{display:none}
+ body .tower .floor-tag__enter{display:block;width:100%;flex-shrink:0;border:0;border-radius:12px;background:#f6f8ff;color:#14263c;font-weight:600;touch-action:manipulation}
+ body:has(.floor-tag) .tower-home{visibility:hidden}
+}
+@media(prefers-reduced-motion:reduce){
+ body *,body *::before,body *::after{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+}
+
+/* Das Etagenbild beider Türme braucht eine eigene Fläche neben der Gebäudeübersicht. */
+html body .floor-view--drone .drone__frame{width:min(100cqw,150cqh);aspect-ratio:3/2}
+html body .floor-view--drone .drone__stage{inset:112px calc(28vw + 12px) 8px var(--edge);height:auto}
+html body .floor-view--drone .drone__head{inset:64px auto auto var(--edge);padding:8px 12px;display:flex;align-items:center;gap:14px;width:auto;max-width:66vw}
+html body .drone__head h1{font-size:18px}
+html body .drone__head p{margin:0;color:white;line-height:1.25}
+html body .floor-view--drone .drone__backdrop{opacity:.22}
+html body .elevation{max-width:27vw;top:72px;bottom:16px}
+html body .elevation__card{max-height:100%;width:100%;background:#131e31}
+html body .elevation__canvas{width:100%;flex:1;min-height:0}
+html body .elevation__canvas svg{width:100%;max-height:100%}
+html body .floor-view--drone .pin{background:#101b2def;font:600 13px/1.2 Arial,sans-serif;gap:5px;padding:0 9px}
+html body .floor-view--drone .pin span{display:inline}
+html body .drone__card{background:#0c172bf7;color:#fff}
+html body .floor-view__head{color:white;background:#121c2ef5;border-radius:14px;padding:15px;max-width:min(420px,62vw)}
+html body .floor-view__head p{color:#f4f5fa;font-size:15px;line-height:1.4}
+html body .hoch-reihe button{min-width:97px}
+html body .hoch-reihe button:first-child{flex:0 0 100%;display:flex;justify-content:space-between;padding:6px 12px}
+html body .hoch-reihe{gap:5px}
+html body .hoch-kopf h2{font-family:Arial,sans-serif}
+html body .walk__tools{align-items:center}
+html body .linde-karte{width:44px;height:44px;background:#101b2def;border-radius:12px;color:white;font:600 22px/1 Arial,sans-serif;display:grid;place-items:center;padding-bottom:6px}
+html body .linde-klein .linde-karte{transform:rotate(180deg)}
+html body .walk__corner.linde-klein .walk__map{display:none}
+html body .walk__corner.linde-klein:not(:has(.walk__info)){top:68px;bottom:auto}
+@media(max-width:370px){html body .walk__tools{gap:4px}html body .linde-muster{max-width:90px;white-space:normal;text-align:center}}
+html body .walk .walk__tool{background:#101b2def;color:white}
+html body .walk .walk__tool.is-on{background:#354c6d;color:white}
+html body .linde-muster,html body .linde-plan{display:inline-flex;align-items:center;justify-content:center;color:#fff;background:#101b2def;padding:0 11px;min-height:44px;font:600 13px/1.25 Arial,sans-serif;border-radius:10px}
+html body .linde-plan{cursor:pointer;border:1px solid #c2d3e8}
+html body .linde-plan:hover{background:#375274}
+html body .linde-muster{color:#ffc996;font-weight:400}
+html body .walk .walk__map{width:min(254px,38vw,calc((100svh - 158px) * var(--plan-ratio)))}
+html body .amenity-cards{top:74px!important;right:var(--edge)!important;left:auto!important;bottom:auto!important;max-height:calc(100% - 92px);overflow-y:auto!important;overflow-x:hidden;scrollbar-gutter:stable;overscroll-behavior:contain;touch-action:pan-y;padding:4px;width:365px}
+html body .amenity-card{background:#111c30ef;color:white;flex-shrink:0;min-height:60px}
+html body .amenity-card__main strong{font-size:14px;white-space:normal;line-height:1.2}
+html body .amenity-card__main span,html body .unit-panel__eyebrow,html body .specs dt,html body .unit-panel__copy{opacity:1;color:#ecf2fb}
+html body .amenity-lines{display:none}
+html body .amenity-sheet{max-height:calc(100svh - 24px);overflow:auto;background:#121c2e;color:#fff}
+html body :is(.amenity-sheet__close,.amenity-sheet .button,.round-button,.viewer__strip button,.close-button--overlay){min-width:44px;min-height:44px}
+html body .amenity-sheet__close{display:grid;place-items:center}
+html body .viewer__caption{overflow-wrap:anywhere}
+html body .unit-panel .status--available{color:#8af5bf}
+html body .unit-panel .status--reserved{color:#ffce89}
+html body .unit-panel .status--sold{color:#fbcbd0}
+@media(min-width:761px) and (max-width:1140px){
+ html body .floor-view--drone .pin{font-size:11px;gap:3px;padding:0 4px}
+}
+@media(max-width:760px){
+ html body .floor-view--drone .drone__stage{inset:60px 0 auto;height:240px}
+ html body .floor-view--drone .drone__head{inset:306px 10px auto;display:block;max-width:none;padding:6px 12px}
+ html body .drone__head p{font-size:12px;margin-top:3px}
+ html body .floor-view--drone .drone__list{top:369px}
+ html body .floor-view--drone .pin{padding:0;justify-content:center}
+ html body .floor-view--drone .pin span{display:none}
+ html body .drone__row{background:#142036;color:#fff}
+ html body .drone__row strong{font-size:13px;white-space:normal}
+ html body .drone__row small{color:#fff}
+ html body .floor-view__head{inset:70px 12px auto;max-width:none}
+ html body .hoch-reihe button{min-width:82px}
+ html body .amenity-cards{width:auto;left:12px!important;right:12px!important;top:142px!important;max-height:calc(100% - 156px)}
+ html body .amenities-title{top:70px!important;bottom:auto!important}
+ html body .amenities-title h1{font-size:23px}
+}
+@media(max-height:510px) and (orientation:landscape){
+ html body .floor-view--drone .drone__stage{inset:64px 27vw 12px 21vw}
+ html body .floor-view--drone .drone__head{inset:66px auto auto 8px;display:block;max-width:20vw}
+ html body .floor-view--drone .pin{padding:0;justify-content:center}
+ html body .floor-view--drone .pin span{display:none}
+ html body .elevation{width:24vw;top:66px;bottom:8px}
+ html body .amenity-cards{top:68px!important;max-height:calc(100% - 78px);width:44vw}
+ html body .amenities-title{max-width:45vw}
+ html body .amenities-title h1{font-size:23px}
+ html body .walk__corner .walk__info{top:60px;max-height:calc(100svh - 124px)}
+ html body .unit-panel__title{font-size:20px}
+}
+@media(max-width:360px){
+ html body .linde-muster,html body .linde-plan{font-size:12px;padding:0 7px}
+}
+</style><script>(() => {
+  const l = SWI.l, t = (...werte) => werte[['de','fr','it','en'].indexOf(l)];
+  const T = window.SWI_T ||= {};
+  T['Torre #'] = t('Turm #','Tour #','Torre #','Tower #');
+  T['# m² model · Torre #'] = t('Modell # m² · Turm #','Modèle # m² · Tour #','Modello # m² · Torre #','Model # m² · Tower #');
+  T['# m² Penthouse · Torre #'] = t('Penthouse # m² · Turm #','Penthouse # m² · Tour #','Attico # m² · Torre #','Penthouse # m² · Tower #');
+  T['Playroom'] = t('Kinderspielzimmer','Salle de jeux des enfants','Ludoteca','Children’s playroom');
+  T['Game room'] = t('Freizeitraum','Salle de loisirs','Sala giochi','Games room');
+  const plan = t('Originalplan','Plan original','Pianta originale','Original plan');
+  const muster = t('Musteransicht','Vue indicative','Vista indicativa','Sample view');
+  const schema = t('Schema','Schéma','Schema','Diagram');
+  const ohne = t('Für die Maisonettes dieser Etage liegt kein Grundriss vor. Der Verkaufsstatus ist nicht belegt.',
+    'Aucun plan des duplex de cet étage n’est fourni. Leur disponibilité reste à confirmer.',
+    'Non è disponibile una pianta dei duplex di questo piano. Lo stato di vendita non è confermato.',
+    'No plans are provided for the duplexes on this floor. Their availability is unconfirmed.');
+  const flaeche = (d,wert) => d.area === 61 ? t('61 oder 63 m²','61 ou 63 m²','61 o 63 m²','61 or 63 m²') : wert;
+  const kurz = (d,wert) => {
+    const bad = d.baths === 1 ? t('Bad','sdb','bagno','ba') : t('Bäder','sdb','bagni','ba');
+    return d.beds + t(' SZ',' ch.',' cam.',' bd') + ' · ' + String(d.baths).replace('.',l === 'fr' || l === 'it' ? ',' : '.') + ' ' + bad + ' · ' + flaeche(d,wert);
+  };
+  const typ = u => u.typeData.area === 61 ? t('Typ 61 · Turm 2','Type 61 · Tour 2','Tipo 61 · Torre 2','Type 61 · Tower 2') : SWI.tx(u.displayName);
+  const beschreibung = {
+    61:t('Ein Schlafzimmer, ein Bad und ein Gäste-WC. Wohn- und Essbereich, Küche, Waschküche, Balkon und ein Parkplatz. Die Unterlagen nennen 61 und 63 m². Die genaue Fläche ist offen.',
+      'Une chambre, une salle de bains et un WC visiteurs. Séjour, salle à manger, cuisine, buanderie, balcon et une place de parking. Les documents indiquent 61 et 63 m². La surface exacte reste à confirmer.',
+      'Una camera, un bagno e un WC per gli ospiti. Soggiorno, zona pranzo, cucina, lavanderia, balcone e un posto auto. I documenti indicano 61 e 63 m². La superficie esatta è da confermare.',
+      'One bedroom, a bathroom and a guest toilet, living and dining area, kitchen, laundry room, balcony and one parking space. The documents list both 61 and 63 m². The exact area is unconfirmed.'),
+    82:t('Zwei Schlafzimmer, ein Bad, Wohn- und Essbereich, Küche, Waschküche, Balkon und ein Parkplatz.',
+      'Deux chambres, une salle de bains, séjour et salle à manger, cuisine, buanderie, balcon et une place de parking.',
+      'Due camere, un bagno, zona giorno e pranzo, cucina, lavanderia, balcone e un posto auto.',
+      'Two bedrooms, one bathroom, living and dining space, a kitchen, laundry room, balcony and one parking space.'),
+    zwei:t('Zwei Schlafzimmer, zwei Bäder, Wohn- und Essbereich, Küche, Waschküche, Balkon und zwei Parkplätze.',
+      'Deux chambres, deux salles de bains, séjour et salle à manger, cuisine, buanderie, balcon et deux places de parking.',
+      'Due camere, due bagni, zona giorno e pranzo, cucina, lavanderia, balcone e due posti auto.',
+      'Two bedrooms, two bathrooms, living and dining space, a kitchen, laundry room, balcony and two parking spaces.')
+  };
+  const text = d => {
+    const a = d.area;
+    if (a === 61 || a === 82) return beschreibung[a];
+    if (/^t2-/.test(d.id) && (a === 95 || a === 98)) return beschreibung.zwei;
+    if (a < 147) return SWI.tx(d.description);
+    const c = a === 147 ? '' : t(' Familienzimmer.',' Séjour familial.',' Sala per la famiglia.',' Family room.');
+    const b = a === 182 ? t(' Doppelbalkon.',' Double balcon.',' Doppio balcone.',' Double balcony.') : t(' Balkon.',' Balcon.',' Balcone.',' Balcony.');
+    return t('Penthouse auf einer Ebene mit drei Schlafzimmern, zwei Bädern und Gäste-WC, Wohn- und Essbereich, Küche, Waschküche und zwei Parkplätzen.',
+      'Penthouse de plain-pied avec trois chambres, deux salles de bains, WC visiteurs, séjour, salle à manger, cuisine, buanderie et deux places de parking.',
+      'Attico su un piano con tre camere, due bagni, WC per gli ospiti, zona giorno e pranzo, cucina, lavanderia e due posti auto.',
+      'Single-level penthouse with three bedrooms, two bathrooms, a guest toilet, living and dining space, kitchen, laundry room and two parking spaces.') + c + b;
+  };
+  const karte = t('Raumplan','Plan des pièces','Pianta dei locali','Room map');
+  const ziel = (x,y,w,h,s) => {
+    // Zielkreis mit Beschriftung misst je nach Perspektive bis zu rund 100 px.
+    if (x >= -50 && x <= w + 50 && y >= -50 && y <= h + 50) {
+      x = Math.min(w - 76,Math.max(76,x));
+      y = Math.min(h - 50,Math.max(110,y));
+    }
+    return 'translate(' + x + 'px, ' + y + 'px) translate(-50%, -50%) scale(' + s + ')';
+  };
+  const umschalten = e => {
+    const taste = e.currentTarget;
+    const zu = taste.closest('.walk__corner').classList.toggle('linde-klein');
+    taste.setAttribute('aria-expanded',String(!zu));
+  };
+  SWI.linde = { ohne, muster, schema, kurz, plan, text, typ, flaeche, karte, umschalten, ziel, legende: name => SWI.tx(name) + ' · ' + muster };
+})();
+
+(() => {
+  const { l, pfad, id, einstieg } = SWI, basis = pfad + '/' + id;
+  const t = (...texte) => texte[['de','fr','it','en'].indexOf(l)];
+  if (/^#blick\/(?:floors(?:\/(?:t[12]-)?\d{1,2}(?:\/(?:T[12]-)?\d{3,4}(?:\/gallery)?)?)?|amenities(?:\/[a-z0-9-]+)?)(?:\?(?:stop=[a-z0-9-]+|i=\d{1,2}))?$/.test(einstieg)) {
+    const [ort, stop] = einstieg.slice(6).split('?');
+    history.replaceState(null, '', basis + ort + '?lang=en&chat=0' + (stop ? '&' + stop : ''));
+  }
+  const T = window.SWI_T ||= {};
+  T['A two-bedroom corner home with floor-to-ceiling glass to the bay and the west, a # m balcony, an open kitchen with an island and a primary suite with a spa bath and walk-in closet.'] = t(
+    'Eckwohnung mit zwei Schlafzimmern, raumhohen Fenstern zur Bucht und nach Westen, # m langem Balkon und offener Küche mit Kochinsel. Das Hauptschlafzimmer hat ein eigenes Bad und eine Ankleide.',
+    'Appartement d’angle avec deux chambres, baies vitrées sur la baie et à l’ouest, balcon de # m et cuisine ouverte avec îlot. La suite principale dispose d’une salle de bains et d’un dressing.',
+    'Appartamento angolare con due camere, vetrate a tutta altezza verso la baia e a ovest, balcone di # m e cucina aperta con isola. La camera principale ha un bagno privato e una cabina armadio.',
+    'Two-bedroom corner home with full-height windows facing the bay and west, a # m balcony and an open kitchen with an island. The main bedroom has a private bath and walk-in closet.');
+  T['A corner one-bedroom plus den with glass to the bay and the east, a # m balcony, an open kitchen with an island, a den behind double doors and a guest powder room.'] = t(
+    'Eckwohnung mit einem Schlafzimmer, Fenstern zur Bucht und nach Osten, # m langem Balkon, offener Küche mit Kochinsel, Arbeitszimmer mit Doppeltür und Gäste-WC.',
+    'Appartement d’angle avec une chambre, vue sur la baie et à l’est, balcon de # m, cuisine ouverte avec îlot, bureau à double porte et WC visiteurs.',
+    'Appartamento angolare con una camera, vetrate verso la baia e a est, balcone di # m, cucina aperta con isola, studio con doppia porta e bagno di servizio.',
+    'One-bedroom corner home facing the bay and east, with a # m balcony, open kitchen with an island, study with double doors and guest toilet.');
+  T['Pool and bar'] = t('Pool und Bar','Piscine et bar','Piscina e bar','Pool and bar');
+  if (l === 'fr') T.Den = 'Bureau';
+  const bilanz = (zahl, anzahl) => zahl + t(' Wohnungen · ', ' logements · ', ' appartamenti · ', ' homes · ') +
+    anzahl + (anzahl === 1 ? t(' verfügbar',' disponible',' disponibile',' available') : t(' verfügbar',' disponibles',' disponibili',' available'));
+  T['Sky Penthouse'] = t('Sky-Penthouse','Penthouse au sommet','Attico panoramico','Sky penthouse');
+  if (l === 'it') {
+    T['Fitness Club'] = 'Centro fitness';
+  }
+  const zeit = wert => typeof wert === 'string' && l !== 'en' ? wert.replace(/^Daily, (\d+) am to (\d+) pm$/, (_, ab, bis) =>
+    t('Täglich ', 'Tous les jours ', 'Ogni giorno ') + ab + '–' + (Number(bis) + 12) + t(' Uhr',' h','')) : wert;
+  const licht = t('Das Licht zeigt die Verfügbarkeit je Etage ungefähr an. Der Plan zeigt den Status jeder Wohnung.',
+    'L’éclairage donne une indication par étage. Le plan précise le statut de chaque logement.',
+    'La luce è indicativa per piano. La pianta mostra lo stato di ogni appartamento.',
+    'Lighting is an indication by floor. Check the plan for each home’s status.');
+  const stock = t('Etage','Étage','Piano','Floor'), frei = t('frei','libres','liberi','available');
+  const plan = t('Wohnungsplan','Plan du logement','Pianta dell’appartamento','Home layout');
+  const blick = t('Rundblick mit Pfeiltasten drehen, mit + und − zoomen','Flèches pour pivoter, + et − pour zoomer','Frecce per ruotare, + e − per lo zoom','Arrow keys to turn, + and − to zoom');
+  const titel = t('Etagen','Étages','Piani','Floors'), raum = t('Räume','Pièces','Locali','Rooms');
+  const zu = t('Schliessen','Fermer','Chiudi','Close');
+  const gross = t('Vollbild','Plein écran','Schermo intero','Full screen');
+  const klein = t('Vollbild beenden','Quitter le plein écran','Esci dallo schermo intero','Exit full screen');
+  const kurz = (p, ms) => new Promise((ok, nein) => {
+    const u = setTimeout(() => nein(Error('Zeit für Vorschau überschritten')), ms);
+    Promise.resolve(p).then(ok, nein).finally(() => clearTimeout(u));
+  });
+  const bereit = async (video, src, holen, init) => {
+    const datei = await kurz(holen(src), 1700);
+    if (!video.isConnected) throw Error('Ansicht gewechselt');
+    try { await kurz(init(video, datei), 1250); }
+    catch (e) { video.pause(); video.removeAttribute('src'); video.load(); throw e; }
+  };
+  const spielen = async (video, ref) => {
+    try {
+      await kurz(video.play(), 1200);
+      await new Promise(ok => {
+        let alt = video.currentTime, zeit = performance.now();
+        const beendet = () => {
+          clearInterval(timer);
+          video.removeEventListener('ended', beendet);
+          video.removeEventListener('error', beendet);
+          video.pause(); ok();
+        };
+        const timer = setInterval(() => {
+          if (video.currentTime > alt + .03) { alt = video.currentTime; zeit = performance.now(); }
+          if (video.ended || !video.isConnected || performance.now() - zeit > 900) beendet();
+        }, 150);
+        ref.current = beendet;
+        video.addEventListener('ended', beendet);
+        video.addEventListener('error', beendet);
+      });
+    } finally { video.pause(); ref.current = null; }
+  };
+
+  const $ = s => document.querySelector(s);
+  const neu = (tag, klasse, inhalt) => {
+    const el = document.createElement(tag);
+    if (klasse) el.className = klasse;
+    if (inhalt) el.textContent = inhalt;
+    return el;
+  };
+  const knopf = (name, fn) => {
+    const b = neu('button', '', name);
+    b.type = 'button'; b.onclick = fn; return b;
+  };
+  let haus, gehen, etage, ziele, aktiv, tools, liste, zimmer, voll, dialog, kopf, inhalt, ausloeser;
+  const oeffnen = (name, taste) => {
+    ausloeser = taste;
+    kopf.textContent = name;
+    inhalt.replaceChildren();
+    dialog.showModal();
+    inhalt.scrollTop = 0;
+  };
+  const stockwerke = () => {
+    oeffnen(titel, liste);
+    const weg = location.pathname.slice(basis.length).split('/');
+    for (const f of haus.floors) {
+      const reihe = neu('div','hoch-reihe');
+      const anzahl = f.units.filter(u => u.status === 'available').length;
+      const turm = f.towerName ? SWI.tx(f.towerName) + ' · ' : '';
+      const b = knopf(turm + stock + ' ' + f.number, () => { dialog.close(); gehen(etage(haus, f)); });
+      b.append(neu('small','',f.units.length ? anzahl + ' / ' + f.units.length + ' ' + frei : t('Kein Plan','Sans plan','Senza pianta','No plan')));
+      if (String(f.key) === weg[2]) b.setAttribute('aria-current','true');
+      reihe.append(b);
+      for (const u of f.units) {
+        const w = knopf(u.id, () => { dialog.close(); gehen(ziele.unit(haus.slug, f.key, u.id)); });
+        w.dataset.status = u.status;
+        const status = {available:'Available',reserved:'Reserved',sold:'Sold'}[u.status];
+        w.append(neu('small','',SWI.tx(status)));
+        w.setAttribute('aria-label', u.id + ' · ' + SWI.tx(u.displayName) + ' · ' + SWI.tx(status));
+        reihe.append(w);
+      }
+      inhalt.append(reihe);
+    }
+    inhalt.querySelector('[aria-current]')?.scrollIntoView({block:'center'});
+  };
+  const standorte = () => {
+    const punkte = document.querySelectorAll('.walk__stop,.amenity-tour .pano__spot');
+    oeffnen(raum, zimmer);
+    for (const ziel of punkte) {
+      const b = knopf(ziel.getAttribute('aria-label'), () => { dialog.close(); ziel.click(); });
+      if (ziel.classList.contains('is-here')) b.setAttribute('aria-current','true');
+      inhalt.append(b);
+    }
+  };
+  const statisch = ziel => typeof ziel === 'string' && (ziel === basis || ziel.startsWith(basis + '/'))
+    ? pfad + '/?l=' + l + '#blick' + ziel.slice(basis.length) : ziel;
+  const sync = () => {
+    const ort = location.pathname.slice(basis.length), q = new URLSearchParams(location.search);
+    const weg = '#blick' + ort + (q.get('stop') ? '?stop=' + q.get('stop') : q.has('i') ? '?i=' + q.get('i') : '');
+    if (aktiv !== weg) {
+      if (dialog?.open) dialog.close();
+      if (parent !== window && (aktiv || ort)) parent.postMessage({hochWeg:weg}, '*');
+      aktiv = weg;
+    }
+    if (!tools) return;
+    const zuhause = !!$('.tower-home'), stock = !!$('.drone.is-done,.floor-view__head');
+    liste.hidden = !(zuhause || stock);
+    zimmer.hidden = !$('.walk__stop,.amenity-tour .pano__spot');
+    tools.hidden = !!$('.navbar__links.is-open,.floor-tag') || !$('.tower-home,.drone.is-done,.floor-view__head,.walk,.viewer,.amenity-panel');
+    tools.classList.toggle('hoch-panorama',!!$('.walk'));
+    const feld = $('.walk__info');
+    if (feld && !feld.hasAttribute('tabindex')) feld.tabIndex = 0;
+  };
+  const start = () => {
+    if (tools) return;
+    tools = neu('div','hoch-tools');
+    liste = knopf(titel, stockwerke);
+    zimmer = knopf(raum, standorte);
+    const nennen = () => {
+      const v = document.fullscreenElement || document.body.classList.contains('hoch-breit');
+      voll.setAttribute('aria-label', v ? klein : gross); voll.title = v ? klein : gross;
+    };
+    voll = knopf('⛶', async () => {
+      try {
+        if (document.fullscreenElement) await document.exitFullscreen();
+        else if (document.fullscreenEnabled) await document.documentElement.requestFullscreen();
+        else throw Error('kein Vollbild');
+      } catch {
+        document.body.classList.toggle('hoch-breit');
+        if (parent !== window) parent.postMessage({hochBreit:document.body.classList.contains('hoch-breit')}, '*');
+        nennen();
+      }
+    });
+    nennen(); document.addEventListener('fullscreenchange', nennen);
+    tools.append(liste,zimmer,voll);
+    dialog = neu('dialog','hoch-dialog');
+    kopf = neu('h2','',titel); kopf.id = 'hoch-titel'; dialog.setAttribute('aria-labelledby',kopf.id);
+    const oben = neu('div','hoch-kopf'), ende = knopf('×', () => dialog.close());
+    ende.setAttribute('aria-label',zu);
+    oben.append(kopf,ende); inhalt = neu('div','hoch-liste'); dialog.append(oben,inhalt);
+    dialog.onclose = () => { if (ausloeser?.isConnected) ausloeser.focus({preventScroll:true}); };
+    document.body.prepend(tools); document.body.append(dialog);
+    const beobachter = new MutationObserver(sync);
+    beobachter.observe($('#root'),{subtree:true,childList:true,attributes:true,attributeFilter:['class','src']});
+    addEventListener('popstate', () => requestAnimationFrame(sync));
+    addEventListener('keydown', e => {
+      if (dialog.open) {
+        e.stopImmediatePropagation();
+        if (e.key === 'Escape') { e.preventDefault(); dialog.close(); }
+      } else if (e.key === 'Escape' && !document.fullscreenElement) {
+        const x = $('.walk__info .icon-button,.amenity-tour__close');
+        if (document.body.classList.contains('hoch-breit') || x) {
+          e.preventDefault(); e.stopImmediatePropagation(); (x || voll).click();
+        }
+      }
+    }, true);
+    sync();
+  };
+  SWI.hoch = { start, sync, bereit, spielen, statisch, plan, stock, licht, blick, zeit, bilanz, navigation(e,u,la,U) {
+    haus = e; gehen = u; etage = la; ziele = U;
+  }, flug() {
+    const n = navigator.connection;
+    return !n?.saveData && !/2g|3g/.test(n?.effectiveType || '') && !(n?.downlink && n.downlink < 2);
+  }};
+})();
+</script></head>
   <body>
     <div id="root"></div>
   </body>

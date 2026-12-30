@@ -96,7 +96,472 @@
       show();
     }
   },true);
-})({"title":"Tour Montévia","company":"Swisseroo","person":"Joss Schürmann","key":"tour-montevia"})</script></head>
+})({"title":"Tour Montévia","company":"Swisseroo","person":"","key":"tour-montevia"})</script><link rel="preload" as="image" href="buildings/tour-montevia/hero-sm.jpg" fetchpriority="high"><style>/* Tour Montévia und Drei Gärten */
+html body { background:#111b2c; font-family:system-ui,sans-serif }
+html body .tower__plane { background:#172239 url("buildings/tour-montevia/hero-sm.jpg") center/100% 100% no-repeat }
+html body :is(.unit-panel,.navbar__link,.brand,.navbar__menu,.floor-tag__card,.elevation__card,.drone__head,.drone__card,.amenity-card,.tower-home__card,.switch,.round-button,.minimap,.close-button--overlay,.pin,.stat) {
+  background:rgba(16,27,43,.95)!important; color:#fff!important; border-color:rgba(255,255,255,.28)!important;
+  -webkit-backdrop-filter:none!important; backdrop-filter:none!important;
+}
+html body .navbar__link.active,html body .chip.is-active,html body .unit-tab.is-active {background:#354963!important;color:#fff!important;box-shadow:inset 0 -3px #ffb37a}
+html body :is(.unit-panel,.drone__row,.pin,.el-legend,.floor-tag__card) .status--available {color:#83efb9!important}
+html body :is(.unit-panel,.drone__row,.pin,.el-legend,.floor-tag__card) .status--reserved {color:#ffce83!important}
+html body :is(.unit-panel,.drone__row,.pin,.el-legend,.floor-tag__card) .status--sold {color:#ffb6b6!important}
+html body :is(.unit-panel__eyebrow,.unit-panel__label,.unit-panel__copy,.specs dt,.amenity-card__main>span,.drone__head p,.floor-tag__facts) {color:#eef4fb!important;opacity:1}
+html body :is(.icon-button,.unit-tab,.chip,.pin,.round-button,.close-button,.brand__back,.navbar__link,.brand__home,.navbar__menu,.switch,.dot) {
+  min-height:44px;min-width:44px;touch-action:manipulation
+}
+html body .pin {font-size:13px}
+html body .dot {width:44px;height:44px}
+html body .dot:focus-visible {outline-offset:-3px!important;background:#0d203ad9;border-radius:50%}
+html body .switch:has(input:focus-visible) {outline:3px solid #ffb37a;outline-offset:2px}
+html body .room-caption {background:#101b2bea;color:white;border-radius:10px;padding:.5rem .8rem;white-space:nowrap}
+html body .room-caption strong {font-size:clamp(.82rem,1.3vw,1.12rem)}
+html body .room-caption span {color:#fff;font-size:.82rem}
+html body .amenity-cards {
+  top:80px!important;right:var(--edge)!important;left:auto!important;bottom:auto!important;max-height:calc(100% - 100px);
+  overflow-y:auto!important;overflow-x:hidden;scrollbar-gutter:stable;overscroll-behavior:contain;touch-action:pan-y;padding:5px;
+}
+html body .amenity-card {flex-shrink:0;min-height:58px;margin:0}
+html body .amenity-lines {display:none}
+html body .amenity-sheet {max-height:calc(100svh - 24px);overflow:auto}
+html body .stage--viewer .viewer__note {max-height:28%;overflow:auto}
+html body .mont-gemeinsam {position:absolute;inset:132px min(26vw,375px) 66px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+html body .mont-gemeinsam img {display:block;max-height:calc(100% - 54px);width:100%;object-fit:contain;background:white;border-radius:12px}
+html body .mont-gemeinsam a {display:flex;justify-content:center;align-items:center;min-height:44px;background:#132136;color:white;padding:0 18px;border-radius:12px}
+html body .mont-blatt {object-fit:contain;background:#fff}
+html body .viewer:has(.mont-blatt) {background:white}
+html body .viewer:has(.mont-blatt) .viewer__footer {background:#101b2b;color:white;padding:10px 14px;border-radius:12px}
+html body .viewer:has(.mont-blatt) .viewer__caption {color:white}
+html body .viewer:has(.mont-blatt) .viewer__count {color:#f4f7fc}
+html body .viewer:has(.mont-blatt) .viewer__strip {padding:4px}
+html body .mont-gemeinsam {background:#fff;border-radius:14px}
+html body .plan--full[data-mont-laden] {background:#122138;border-radius:16px}
+html body .plan--full[data-mont-laden]>* {visibility:hidden}
+html body .plan--full[data-mont-laden]::after {content:attr(data-mont-laden);position:absolute;inset:0;display:grid;place-items:center;color:white;font:500 16px/1.4 system-ui,sans-serif}
+@media(hover:none),(pointer:coarse) {
+ html body .dot:not(:focus-visible) .dot__label {display:none!important}
+ html body .dot:hover i {transform:none}
+ html body .dot:hover {z-index:auto}
+}
+html body .mont-legende {position:absolute;z-index:1;display:flex;justify-content:center;flex-direction:column;gap:5px;background:white;color:#17233a;pointer-events:none;white-space:pre-line;font:500 clamp(12px, 1.14vw, 19px)/1.45 system-ui,sans-serif;padding:0 1%;overflow:auto}
+html body .mont-legende strong {font-size:1.1em}
+html body .mont-legende[hidden] {display:none}
+html body .viewer__strip img[src*="/plan-"] {object-position:90% center}
+html body .mont-leiste button[aria-label]:focus-visible {outline-offset:1px!important}
+html body .mont-hinweis {margin:0;padding:.7rem 0;color:#ffe0c8;font-size:14px;line-height:1.35}
+.mont-leiste,.mont-dialog {font:500 15px/1.3 system-ui,sans-serif;color:#fff}
+.mont-leiste {position:fixed;z-index:41;top:max(10px,env(safe-area-inset-top));right:max(28px,env(safe-area-inset-right));display:flex;gap:5px;align-items:center}
+.mont-leiste [hidden],.mont-leiste[hidden] {display:none!important}
+.mont-leiste button,.mont-dialog button {
+  display:flex;align-items:center;justify-content:center;padding:0 12px;min-height:44px;min-width:44px;white-space:nowrap;
+  background:#132136f7;color:#fff;border:1px solid #ffffff47;border-radius:12px;box-shadow:0 2px 6px #0002;
+  font:600 14px/1.25 system-ui,sans-serif;cursor:pointer;touch-action:manipulation;
+}
+.mont-leiste button[aria-label],.mont-dialog .mont-kopf button,.mont-werk button {font:500 22px/1 system-ui,sans-serif;padding:0 6px}
+.mont-leiste button:hover,.mont-dialog button:hover,.mont-dialog button[aria-current] {background:#354963;border-color:#ffb37a}
+.mont-dialog {margin:auto;border:1px solid #fff4;background:#101b2b;border-radius:18px;padding:0;width:min(640px,94vw);max-height:94svh;overflow:auto}
+.mont-dialog::backdrop {background:#050a13b0}
+.mont-kopf {background:#101b2b;position:sticky;top:0;z-index:1;display:flex;gap:8px;justify-content:space-between;align-items:center;padding:10px 14px}
+.mont-kopf h2 {font-size:19px;margin:0;color:white}
+.mont-inhalt {padding:4px 14px 14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(12.2rem,100%),1fr));gap:8px}
+.mont-inhalt>button {justify-content:space-between;gap:8px;scroll-margin-top:70px}
+.mont-inhalt>button span {font-size:13px;font-weight:500;color:#b7ebd2}
+.mont-inhalt>p {grid-column:1/-1;margin:.6rem 0;color:#eaf1ff}
+.mont-dialog.mont-zoom {width:96vw;max-width:96vw}
+.mont-zoom .mont-inhalt {display:block}
+.mont-werk {display:flex;gap:6px;justify-content:center;margin:0 0 6px}
+.mont-lupe {overflow:auto;max-height:calc(94svh - 142px);touch-action:pan-x pan-y pinch-zoom}
+.mont-lupe img {width:100%;height:auto;max-width:none;display:block}
+@media(max-width:1120px){
+ .mont-leiste {right:max(72px,calc(env(safe-area-inset-right) + 60px))}
+}
+@media(min-width:761px) and (max-width:1120px) and (min-height:560px) {
+ .mont-leiste {top:auto;bottom:12px;right:12px}
+}
+@media(max-width:760px) {
+ html body .mont-gemeinsam {inset:194px 12px 40px}
+ html body .floor-view .floor-view__head {top:114px;left:12px}
+ html body .floor-view .floor-view__head h1 {font-size:21px}
+ html body .floor-view .floor-view__head p {font-size:13px}
+ html body .amenity-cards {width:auto;left:12px!important;right:12px!important;top:144px!important;max-height:calc(100% - 160px)}
+ html body .amenities-title {top:74px!important;bottom:auto!important}
+ html body .amenities-title h1 {font-size:23px}
+ html body .room-caption {max-width:calc(100vw - 18px);text-align:center}
+ html body .room-caption strong {white-space:normal}
+ html body .drone__row {background:#122238;color:#fff}
+ html body .drone__row small {color:#e3eaf6}
+ html body .minimap {right:8px;top:120px}
+ .mont-leiste {top:65px;left:8px;right:8px;justify-content:center;pointer-events:none}
+ .mont-leiste button {pointer-events:auto;padding:0 9px}
+ html body .floor-tag__card {max-height:calc(100svh - 90px);overflow:auto}
+ html body .floor-tag__enter {display:block;min-height:44px}
+ /* Offenes Menü geht vor: «Etagen» und Vollbild liegen sonst darüber und fangen den Tipp ab. */
+ html body:has(.navbar__links.is-open) .mont-leiste {display:none}
+}
+@media(orientation:landscape) and (max-height:540px) {
+ html body .unit-view .elevation {display:none}
+ html body .unit-view {--rail-w:0px!important}
+ html body .stage--room .room-caption {left:12px;bottom:8px;z-index:25;max-width:calc(100% - 275px)}
+ html body .unit-view:has(.stage--room) .unit-panel {max-height:calc(100svh - 138px)}
+ html body .stage--room .minimap__title {background:#111e34;top:-29px;left:0;min-height:46px;min-width:46px;display:flex;align-items:center;padding:0 10px}
+ html body .stage--room .minimap {padding-top:17px}
+ html body .unit-panel .unit-panel__body {overscroll-behavior:contain}
+ html body .floor-view__legend {background:#142436;color:white;padding:6px 10px;border-radius:12px}
+ html body .mont-gemeinsam {inset:90px 10px 12px 36%}
+ html body:has(.floor-tag) .tower-home {visibility:hidden}
+ html body .floor-tag,html body .floor-tag .floor-tag__card,html body .floor-tag .floor-tag__enter {pointer-events:auto!important;opacity:1!important}
+ html body .floor-tag .floor-tag__enter {background:#f6f8ff;color:#14263c;border-radius:12px;font-weight:600}
+ html body .floor-tag {position:fixed!important;left:max(10px,env(safe-area-inset-left))!important;top:68px!important;bottom:auto!important;right:auto!important;transform:none!important;max-width:40vw;z-index:40}
+ html body .floor-tag__card {width:min(290px,40vw);max-height:calc(100svh - 78px);overflow:auto;padding:10px;display:flex;flex-direction:column;gap:7px}
+ html body .floor-tag__card img,html body .floor-tag__line,html body .floor-tag__card picture {display:none}
+ html body .floor-tag__enter {display:block!important;min-height:44px;touch-action:manipulation;flex-shrink:0}
+ html body .floor-tag__card>* {margin:0!important}
+ html body .amenity-cards {width:min(330px,46vw);top:66px!important;left:auto!important;right:10px!important;max-height:calc(100% - 76px)}
+ html body .amenities-title {left:14px!important;top:auto!important;bottom:24px!important;max-width:45vw}
+ html body .amenities-title h1 {font-size:20px}
+ html body .stage--room .minimap {right:66px;top:auto;bottom:8px;width:min(180px,28vw)}
+ html body .stage--room .room-arrow {z-index:24;top:56%}
+ html body .room-caption {bottom:8px;left:8px;transform:none;max-width:calc(100% - 250px);font-size:12px}
+ html body .room-caption strong {font-size:13px;white-space:normal}
+ html body .unit-panel {left:12px;top:68px;bottom:auto;max-height:calc(100svh - 78px);max-width:min(290px,36vw);border-radius:16px}
+ html body .unit-panel__head {padding:10px}
+ html body .unit-panel__title {font-size:19px}
+ html body .unit-panel__price,.unit-panel__eyebrow {font-size:13px}
+ .mont-leiste {top:12px;left:auto;right:74px}
+ html body .drone__head {top:68px}
+ html body .stage--viewer .viewer__note {top:65px;max-height:32%}
+}
+@media(max-width:760px) and (orientation:portrait) and (max-height:645px) {
+ html body .stage--room .minimap {right:50%;transform:translateX(50%);width:min(160px,50vw);top:116px;bottom:auto}
+ html body .stage--room .room-arrow {z-index:26;top:51%}
+ html body .stage--room .room-caption {font-size:12px;bottom:112px;left:12px;right:12px;width:fit-content}
+}
+@media(orientation:landscape) and (max-height:540px) and (max-width:760px) {
+ html body .unit-view:has(.stage--room) .unit-panel {max-width:calc(100% - 350px);left:60px;top:68px}
+ html body .stage--room .minimap {width:135px;right:64px}
+ html body .stage--room .room-caption {max-width:55vw}
+}
+html body .brand__home,html body .brand__back,html body .amenity-sheet__close {min-height:46px;min-width:46px}
+html body .brand:active,html body .brand__home:active {transform:none!important;scale:1!important}
+html body .minimap__title {min-height:46px;min-width:46px}
+@media(prefers-reduced-motion:reduce) {
+ html body #root *,html body #root *::after,html body #root *::before {animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+}
+@media(orientation:landscape) and (max-height:540px){html body .floor-view--drone .drone__stage{inset:8px 0;height:auto}html body .floor-view--drone .drone__frame{width:calc((100vh - 16px)*1.5);width:calc((100svh - 16px)*1.5);height:calc(100vh - 16px);height:calc(100svh - 16px);margin:0 auto}html body .floor-view--drone .pin{padding:0;justify-content:center}html body .floor-view--drone .pin span{display:none}html body .floor-view--drone .drone__head{display:block;max-width:22vw;top:68px;left:10px;padding:8px 10px}}</style><script>
+(() => {
+  const { l, pfad, id } = SWI;
+  const basis = pfad + '/' + id, sp = ['de','fr','it','en'].indexOf(l);
+  const t = (...texte) => texte[sp];
+  const eingang = SWI.einstieg || '';
+  const drei = id === 'drei-gaerten';
+  if (/^#mont\/(?:floors(?:\/(?:[1-3]-)?\d{1,2}(?:\/(?:T[1-3]-)?\d{3,4}(?:\/(?:gallery(?:\?i=[0-4])?|rooms\/(?:sala|cocina|recamara|bano)))?)?)?|amenities(?:\/[a-z-]+)?)$/.test(eingang)) {
+    history.replaceState(null, '', basis + eingang.slice(5).replace(/^\/amenities\/club$/, '/amenities/landmark-club') + (eingang.includes('?') ? '&' : '?') + 'lang=en&chat=0');
+  }
+  const w = {
+    stock: t('Etage','Étage','Piano','Floor'),
+    frei: t('frei','libres','liberi','available'),
+    angebot: t('Einrichtungen','Espaces communs','Spazi comuni','Amenities'),
+    wahl: t('Etagen','Étages','Piani','Floors'),
+    zu: t('Schliessen','Fermer','Chiudi','Close'),
+    raum: t('Räume','Pièces','Locali','Rooms'),
+    gross: t('Vollbild','Plein écran','Schermo intero','Full screen'),
+    klein: t('Vollbild beenden','Quitter le plein écran','Esci dallo schermo intero','Exit full screen'),
+    plan: t('Etagenplan','Plan d’étage','Pianta del piano','Floor plan'),
+    quelle: t('Originalgrundriss','Plan d’origine','Pianta originale','Original plan'),
+    beispiel: t('Beispielbild','Image indicative','Immagine di esempio','Sample image'),
+    muster: t('Musteransichten für alle Wohnungstypen','Vues indicatives communes à tous les types','Immagini comuni a tutte le tipologie','Sample views shared by all layouts'),
+    bild: t('Foto','photo','foto','photo'),
+    detail: t('Plan vergrössern','Agrandir le plan','Ingrandisci la pianta','Enlarge plan'),
+    laden: t('Ansicht wird geladen','Chargement de la vue','Caricamento della vista','Loading view')
+  };
+  const T = window.SWI_T ||= {};
+  T['Original plan'] = w.quelle;
+  T['Two bedrooms plus flex, # baths and a # m² terrace. # m² in total, with # parking spaces. Levels # to #.'] = t(
+    'Zwei Schlafzimmer plus Flexraum, # Bäder und # m² Terrasse. Insgesamt # m² und # Parkplätze. Etagen # bis #.',
+    'Deux chambres et une pièce modulable, # salles de bains, terrasse de # m². Total de # m² et # places de parking. Étages # à #.',
+    'Due camere e uno spazio flessibile, # bagni e terrazza di # m². Totale di # m² e # posti auto. Piani da # a #.',
+    'Two bedrooms plus flex, # baths and a # m² terrace. # m² in total, with # parking spaces. Levels # to #.');
+  T['Three bedrooms, # baths and a # m² terrace. # m² in total, with # parking spaces. Levels # to #.'] = t(
+    'Drei Schlafzimmer, # Bäder und # m² Terrasse. Insgesamt # m² und # Parkplätze. Etagen # bis #.',
+    'Trois chambres, # salles de bains et terrasse de # m². Total de # m² et # places de parking. Étages # à #.',
+    'Tre camere, # bagni e terrazza di # m². Totale di # m² e # posti auto. Piani da # a #.',
+    'Three bedrooms, # baths and a # m² terrace. # m² in total, with # parking spaces. Levels # to #.');
+  T['One bedroom plus flex, # baths and a # m² terrace. # m² in total, with # parking space. Levels # to #.'] = t(
+    'Ein Schlafzimmer plus Flexraum, # Bäder und # m² Terrasse. Insgesamt # m² und # Parkplatz. Etagen # bis #.',
+    'Une chambre et une pièce modulable, # salles de bains, terrasse de # m². Total de # m² et # place de parking. Étages # à #.',
+    'Una camera e uno spazio flessibile, # bagni e terrazza di # m². Totale di # m² e # posto auto. Piani da # a #.',
+    'One bedroom plus flex, # baths and a # m² terrace. # m² in total, with # parking space. Levels # to #.');
+  const istPlan = src => src.includes('plan-amenidades-');
+  const muster = src => /\/(?:gen-)?(sala|cocina|recamara|bano)\.jpg$/.test(src);
+  const legende = (src, name) => {
+    if (name.endsWith(' · ' + w.plan) || name.endsWith(' · ' + w.beispiel)) return name;
+    if (/\/plan-(?:ph|t\d|tipo)/.test(src)) return w.quelle;
+    return SWI.tx(name) + (istPlan(src) ? ' · ' + w.plan : muster(src) ? ' · ' + w.beispiel : '');
+  };
+  const medien = (bilder, anzahl) => {
+    const fotos = bilder.filter(x => !istPlan(x)).length;
+    return fotos === bilder.length ? anzahl(fotos) : (fotos ? fotos + ' ' + w.bild + ' + ' : '') + w.plan;
+  };
+  const kurz = (p, ms) => new Promise((ok, nein) => {
+    const u = setTimeout(() => nein(Error('Zeit für Vorschau überschritten')), ms);
+    Promise.resolve(p).then(ok, nein).finally(() => clearTimeout(u));
+  });
+  const bereit = async (video, src, holen, init) => {
+    const datei = await kurz(holen(src), 1700);
+    if (!video.isConnected) throw Error('Ansicht gewechselt');
+    try { await kurz(init(video, datei), 1250); }
+    catch (e) { video.pause(); video.removeAttribute('src'); video.load(); throw e; }
+  };
+  const spielen = async (video, ref) => {
+    try {
+      await kurz(video.play(), 1200);
+      await new Promise(ok => {
+        let alt = video.currentTime, zeit = performance.now();
+        const beendet = () => {
+          clearInterval(timer);
+          video.removeEventListener('ended', beendet);
+          video.removeEventListener('error', beendet);
+          video.pause(); ok();
+        };
+        const timer = setInterval(() => {
+          if (video.currentTime > alt + .03) { alt = video.currentTime; zeit = performance.now(); }
+          if (video.ended || !video.isConnected || performance.now() - zeit > 900) beendet();
+        }, 150);
+        ref.current = beendet;
+        video.addEventListener('ended', beendet);
+        video.addEventListener('error', beendet);
+      });
+    } finally { video.pause(); ref.current = null; }
+  };
+  let gebaeude, gehen, stockZiel, wege, zuletzt = '', leiste, etagen, raeume, voll, dialog, text, taste, bild, laden;
+  const $ = s => document.querySelector(s);
+  const neu = (tag, inhalt, klasse) => {
+    const e = document.createElement(tag);
+    if (inhalt) e.textContent = inhalt;
+    if (klasse) e.className = klasse;
+    return e;
+  };
+  const knopf = (titel, fn, klasse) => {
+    const e = neu('button', titel, klasse);
+    e.type = 'button'; e.onclick = fn; return e;
+  };
+  const offen = (name, ausloeser) => {
+    taste = ausloeser;
+    text.textContent = name;
+    bild.replaceChildren();
+    dialog.classList.remove('mont-zoom');
+    dialog.showModal();
+  };
+  const weg = () => location.pathname.slice(basis.length);
+  const markieren = pfad => '#mont' + pfad.replace(/^\/amenities\/landmark-club$/, '/amenities/club');
+  // Auch bei nativer Linköffnung steht nur die Indexdatei auf dem statischen Server.
+  const statisch = ziel => typeof ziel === 'string' && (ziel === basis || ziel.startsWith(basis + '/'))
+    ? pfad + '/?l=' + l + markieren(ziel.slice(basis.length)) : ziel;
+  const raumListe = () => {
+    const teile = weg().split('/');
+    const stock = gebaeude.floors.find(f => String(f.key) === teile[2]);
+    const einheit = stock?.units.find(u => u.id === teile[3]);
+    if (!einheit) return;
+    offen(w.raum + ' · ' + einheit.id, raeume);
+    for (const r of einheit.typeData.rooms) {
+      bild.append(knopf(SWI.tx(r.name), () => {
+        dialog.close(); gehen(wege.room(gebaeude.slug, stock.key, einheit.id, r.id));
+      }));
+    }
+    bild.append(neu('p', w.muster));
+  };
+  const etagenListe = () => {
+    offen(w.wahl, etagen);
+    if (drei) {
+      SWI.drei.liste(gebaeude, bild, knopf, neu, weg(), f => {
+        dialog.close(); gehen(stockZiel(gebaeude, f));
+      }, (f,u) => {
+        dialog.close(); gehen(wege.unit(gebaeude.slug, f.key, u.id));
+      });
+      return;
+    }
+    for (const f of gebaeude.floors) {
+      const frei = f.units.filter(u => u.status === 'available').length;
+      const z = f.units.length ? frei + ' / ' + f.units.length + ' ' + w.frei : w.angebot;
+      const e = knopf(w.stock + ' ' + f.number, () => {
+        dialog.close();
+        gehen(stockZiel(gebaeude, f));
+      });
+      e.append(neu('span', z));
+      if (weg().split('/')[2] === String(f.key)) e.setAttribute('aria-current','true');
+      bild.append(e);
+    }
+  };
+  const zoom = ziel => {
+    offen(w.detail, ziel);
+    dialog.classList.add('mont-zoom');
+    const kopie = neu('img');
+    kopie.alt = ziel.alt || w.plan;
+    kopie.src = ziel.currentSrc || ziel.src;
+    const rahmen = neu('div', '', 'mont-lupe');
+    rahmen.tabIndex = 0;
+    rahmen.append(kopie);
+    let faktor = 1;
+    const aendern = delta => {
+      faktor = Math.min(4, Math.max(1, faktor + delta));
+      kopie.style.width = faktor * 100 + '%';
+      rahmen.scrollLeft = (rahmen.scrollWidth - rahmen.clientWidth) / 2;
+    };
+    const werk = neu('div','','mont-werk');
+    werk.append(knopf('−', () => aendern(-.5)), knopf('+', () => aendern(.5)));
+    bild.append(werk, rahmen);
+  };
+  const anmelden = () => {
+    const i = new URLSearchParams(location.search).get('i');
+    const neu = weg() + (drei && weg().endsWith('/gallery') && /^[0-4]$/.test(i) ? '?i=' + i : '');
+    if (neu === zuletzt) return;
+    zuletzt = neu;
+    if (parent !== window) parent.postMessage({montWeg:markieren(neu)}, '*');
+    if (dialog?.open) dialog.close();
+  };
+  // Originalzeichnungen behalten, fremdsprachigen Blattrand durch die Angaben der gewählten Einheit ersetzen.
+  const blatt = img => {
+    if (drei) return;
+    if (!img.naturalWidth || !img.isConnected || !img.clientWidth) return;
+    const x = img.src.split('/').pop(), gemeinsam = istPlan(x);
+    const feld = img.parentElement;
+    let hinweis = feld.querySelector(':scope > .mont-legende');
+    if (!/^plan-/.test(x)) {
+      if (hinweis) hinweis.remove();
+      img.style.clipPath = ''; img.classList.remove('mont-blatt');
+      return;
+    }
+    const breite = Math.min(img.clientWidth, img.clientHeight * img.naturalWidth / img.naturalHeight);
+    const hoehe = breite * img.naturalHeight / img.naturalWidth;
+    if (!breite || !hoehe) return;
+    const links = (img.clientWidth - breite) / 2, oben = (img.clientHeight - hoehe) / 2;
+    const rand = /^plan-ph[23]/.test(x) ? .52 : /^plan-(?:t1-d[12]|ph1)/.test(x) ? .476 : .44;
+    img.classList.add('mont-blatt');
+    if (gemeinsam) {
+      // Die Titel der beiden Ebenen stehen über den Zeichnungen.
+      img.style.clipPath = x.endsWith('-7.jpg')
+        ? 'polygon(0 ' + (oben + hoehe * .16) + 'px,' + (links + breite*.705) + 'px ' + (oben + hoehe*.16) + 'px,' + (links + breite*.705) + 'px ' + (oben + hoehe*.24) + 'px,100% ' + (oben + hoehe*.24) + 'px,100% ' + (oben + hoehe*.944) + 'px,0 ' + (oben + hoehe*.944) + 'px)'
+        : 'inset(' + (oben + hoehe * .16) + 'px 0 ' + (oben + hoehe * .056) + 'px 0)';
+      if (hinweis) hinweis.remove();
+      return;
+    }
+    const punkt = (a,b) => (links + a * breite) + 'px ' + (oben + b * hoehe) + 'px';
+    const punkte = [[rand,0],[1,0],[1,.94],[rand,.94],[rand,.69],[.015,.69],[.015,.33],[.15,.33],[.15,.66],[rand,.66]];
+    img.style.clipPath = 'polygon(' + punkte.map(p => punkt(...p)).join(',') + ')';
+    if (!hinweis) { hinweis = neu('div','','mont-legende'); feld.append(hinweis); }
+    const teile = weg().split('/');
+    const u = gebaeude?.floors.find(f => String(f.key) === teile[2])?.units.find(u => u.id === teile[3]);
+    hinweis.hidden = !u || breite < 610 || hoehe < 300;
+    if (hinweis.hidden) return;
+    const d = u.typeData;
+    Object.assign(hinweis.style, {left:(img.offsetLeft + links + breite * .155)+'px',top:(img.offsetTop + oben + hoehe * .12)+'px',width:breite * .28+'px',height:hoehe * .76+'px'});
+    if (hinweis.dataset.id !== u.id) {
+      hinweis.dataset.id = u.id;
+      hinweis.replaceChildren(neu('strong',w.stock+' '+teile[2]+' · '+u.id),neu('span',SWI.tx(d.description)),neu('span',t('Innen','Intérieur','Interno','Indoor')+' '+d.area+' m²'));
+    }
+  };
+  const groesse = new ResizeObserver(e => {for (const {target} of e) blatt(target);});
+  const gesehen = new WeakSet();
+  const zeichnung = img => {
+    if (gesehen.has(img)) return;
+    gesehen.add(img); groesse.observe(img); img.addEventListener('load', () => blatt(img)); blatt(img);
+  };
+  const warten = img => {
+    const plan = img.closest('.plan--full');
+    if (!plan) return;
+    const aktualisieren = () => {
+      const aktiv = !img.complete || img.naturalWidth === 0;
+      if (aktiv) {
+        plan.setAttribute('aria-busy','true');
+        plan.dataset.montLaden = w.laden;
+      } else {
+        plan.removeAttribute('aria-busy');
+        delete plan.dataset.montLaden;
+      }
+    };
+    if (!gesehen.has(img)) {
+      gesehen.add(img);
+      img.addEventListener('load', aktualisieren);
+      img.addEventListener('error', () => {
+        plan.dataset.montLaden = t('Plan nicht geladen','Plan indisponible','Pianta non disponibile','Plan unavailable');
+      });
+    }
+    aktualisieren();
+  };
+  const sync = () => {
+    anmelden();
+    if (!leiste) return;
+    const plan = $('.unit-view .plan:not(.plan--mini) img');
+    const raum = !!$('.stage--room'), gross = !!$('.stage--viewer,.viewer'), zuhause = !!$('.tower-home');
+    const wohnt = !!$('.unit-panel'), gemein = !!$('.amenity-cards');
+    leiste.hidden = !zuhause && !wohnt && !$('.drone.is-done') && !$('.floor-view__head');
+    leiste.classList.toggle('mont-unten', raum);
+    etagen.hidden = gross || raum;
+    raeume.hidden = !wohnt || gross;
+    voll.hidden = gross;
+    laden.hidden = !plan || gross || raum;
+    leiste.hidden ||= gross || gemein || !!$('.floor-tag,.navbar__drawer,.mobile-menu,.menu-sheet');
+    const gruppe = $('.unit-panel__body');
+    if (gruppe && !gruppe.querySelector('.mont-hinweis')) gruppe.prepend(neu('p', w.muster, 'mont-hinweis'));
+    document.querySelectorAll('.viewer__image,.mont-gemeinsam img').forEach(zeichnung);
+    if (plan) warten(plan);
+    if (drei) SWI.drei.aktuell(zoom);
+  };
+  const start = () => {
+    if (leiste) return;
+    leiste = neu('div','','mont-leiste');
+    etagen = knopf(w.wahl, etagenListe);
+    raeume = knopf(w.raum, raumListe);
+    laden = knopf('⌕', () => { const plan = $('.unit-view .plan:not(.plan--mini) img'); if (plan) zoom(plan); });
+    laden.setAttribute('aria-label', w.detail); laden.title = w.detail;
+    voll = knopf('⛶', async () => {
+      try {
+        if (document.fullscreenElement) await document.exitFullscreen();
+        else if (document.fullscreenEnabled) await document.documentElement.requestFullscreen();
+        else throw Error('kein Vollbild');
+      } catch {
+        if (parent !== window) parent.postMessage({montBreit:!document.body.classList.contains('mont-breit')}, '*');
+        document.body.classList.toggle('mont-breit'); titel();
+      }
+    });
+    const titel = () => {
+      const v = document.fullscreenElement || document.body.classList.contains('mont-breit');
+      voll.setAttribute('aria-label', v ? w.klein : w.gross); voll.title = v ? w.klein : w.gross;
+    };
+    titel(); document.addEventListener('fullscreenchange', titel);
+    leiste.append(etagen,raeume,laden,voll);
+    dialog = neu('dialog','','mont-dialog');
+    text = neu('h2', w.wahl); text.id = 'mont-titel'; dialog.setAttribute('aria-labelledby',text.id);
+    const oben = neu('div','','mont-kopf'), zu = knopf('×', () => dialog.close()); zu.setAttribute('aria-label',w.zu);
+    oben.append(text,zu); bild = neu('div','','mont-inhalt'); dialog.append(oben,bild);
+    dialog.onclose = () => { if (taste?.isConnected) taste.focus({preventScroll:true}); };
+    document.body.prepend(leiste); document.body.append(dialog);
+    const init = new MutationObserver(sync);
+    init.observe($('#root'),{subtree:true,childList:true,attributes:true,attributeFilter:['class','src']});
+    addEventListener('popstate', () => requestAnimationFrame(sync));
+    addEventListener('keydown', e => {
+      if (dialog.open) {
+        e.stopImmediatePropagation();
+        if (e.key === 'Escape') { e.preventDefault(); dialog.close(); }
+        return;
+      }
+      if (e.key !== 'Escape' || document.fullscreenElement) return;
+      if (document.body.classList.contains('mont-breit')) { voll.click(); return; }
+      const schliessen = $('.amenity-sheet__close,.close-button--overlay') || $('.brand__back');
+      if (schliessen) { e.preventDefault(); e.stopImmediatePropagation(); schliessen.click(); }
+    }, true);
+    sync();
+  };
+  SWI.mont = { start, bereit, spielen, legende, medien, statisch, plan:w.plan, angebot:w.angebot, navigation(e,u,la,U) {
+    gebaeude = e; gehen = u; stockZiel = la; wege = U;
+  }, flug() {
+    if (drei) return SWI.drei.schnell();
+    const n = navigator.connection;
+    return !n?.saveData && !/2g|3g/.test(n?.effectiveType || '') && !(n?.downlink && n.downlink < 2);
+  }};
+})();
+</script></head>
   <body>
     <div id="root"></div>
   </body>

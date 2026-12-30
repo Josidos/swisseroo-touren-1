@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script src="../_s/s.js" data-id="rives-daveline" data-rel=""></script><meta charset="utf-8"><title>Rives d’Aveline · Swisseroo</title><meta name="robots" content="noindex"><link rel="icon" href="s-icon.svg">
+<head><link rel="preload" as="image" fetchpriority="high" href="vorschau/areal.webp"><script src="../_s/s.js" data-id="rives-daveline" data-rel=""></script><meta charset="utf-8"><title>Rives d’Aveline · Swisseroo</title><meta name="robots" content="noindex"><link rel="icon" href="s-icon.svg">
 
 
     <meta charset="utf-8">
@@ -61,8 +61,7 @@
     <meta name="theme-color" content="#ffffff">
 <style>
   .dev-logo, [data-dev-logo], .smarto_logo, .trp_logo, .w-footer__mark,
-  a[href*="smarto.agency"], a[href*="therenderpros"], a[href*="dorapuig"],
-  a[href*="dora.puig"], a[href*="wa.me/"], a[href*="api.whatsapp.com"],
+  a[href*="smarto.agency"], a[href*="therenderpros"], a[href*="wa.me/"], a[href*="api.whatsapp.com"],
   a[href*="ascentastudio.com"], a[href*="watsi.ai"], a[href^="mailto:"], a[href^="tel:"] {display:none!important}
   .w-footer__brand{text-transform:none!important}
   .marca{text-transform:uppercase}
@@ -73,83 +72,765 @@
   .ss-contact button{position:absolute;inset:6px 9px auto auto;cursor:pointer;border:0;background:transparent;color:inherit;font-size:21px}
   .ss-contact b{display:block;font:32px/1.6 Georgia,serif}
   @media(max-width:560px){header .partido{font-size:9px;letter-spacing:.02em;max-width:47vw}header .marca{font-size:11px;letter-spacing:.08em}}
-</style><script>(function onPage({title,company,person,key}) {
-  const fisher=key==='3d';
-  const pairs=[
-    [/\b(?:The )?Mansions? on Fisher Island\b|The Mansions\b|(?:on )?Fisher Island\b/gi,title],
-    [/Dora\s*Puig|David[- ]Emmanuel Cohen|Valeria\b/gi,person],
-    [/The Render Pros|Vexos|Smarto(?:range)?(?:\.agency)?|(?:Omnya Lab|Ascenta Studio)|Watsi(?:\.ai)?|Lynam Up Media|Portuondo Perotti|ASR Construction/gi,company],
-    [/Founder\s*\/\s*Principal Broker|CEO & Developer/gi,company],
-    [/(?:info@dorapuig\.com|www\.mansionsonfisher\.com|\+?1?\s*\(?305\)?\s*613[-. ]2118)/gi,''],
-    [/The Landmark (?:Reserve|Tijuana)|The Solenne|The Park Toreo(?: Residencial)?|360 Hip[oó]dromo/gi,title],
-    [/\b(?:powered by|website by|developed by|designed by)\s*$/i,'']
+</style><script>(function onPage({ title, company, person, key }) {
+  const fisher = key === "3d";
+  const pairs = [
+    [/\b(?:The )?Mansions? on Rives d’Aveline\b|The Mansions\b|(?:on )?Rives d’Aveline\b/gi, title],
+    [/Valeria\b/gi, person],
+    [/The Render Pros|Vexos|Smarto(?:range)?(?:\.agency)?|(?:Omnya Lab|Ascenta Studio)|Watsi(?:\.ai)?|Lynam Up Media|Portuondo Perotti|ASR Construction/gi, company],
+    [/Founder\s*\/\s*Principal Broker|CEO & Developer/gi, company],
+    [/(?:www\.mansionsonfisher\.com|\+?1?\s*\(?305\)?\s*613[-. ]2118)/gi, ""],
+    [/The Landmark (?:Reserve|Tijuana)|The Solenne|The Park Toreo(?: Residencial)?|360 Hip[oó]dromo/gi, title],
+    [/\b(?:powered by|website by|developed by|designed by)\s*$/i, ""]
   ];
-  const clean = str => pairs.reduce((s,[exp,to])=>s.replace(exp,()=>to),str);
-  const update = node => {
-    if(node.nodeType===3){
-      if(!node.parentElement || /^(?:STYLE|SCRIPT|NOSCRIPT|CODE|TEXTAREA)$/.test(node.parentElement.tagName))return;
-      if(node.parentElement.tagName==='TITLE'){
-        const desired=title+' · '+company;
-        if(node.data!==desired)node.data=desired;
-      }else if(node.data.length<=4600){
-        const next=clean(node.data);
-        if(next!==node.data)node.data=next;
+  const clean = (str) => pairs.reduce((s, [exp, to]) => s.replace(exp, () => to), str);
+  const update = (node) => {
+    if (node.nodeType === 3) {
+      if (!node.parentElement || /^(?:STYLE|SCRIPT|NOSCRIPT|CODE|TEXTAREA)$/.test(node.parentElement.tagName)) return;
+      if (node.parentElement.tagName === "TITLE") {
+        const desired = title + " · " + company;
+        if (node.data !== desired) node.data = desired;
+      } else if (node.data.length <= 4600) {
+        const next = clean(node.data);
+        if (next !== node.data) node.data = next;
       }
       return;
     }
-    if(node.nodeType!==1)return;
-    for (const prop of ['title','alt','aria-label','placeholder']){
-      const val=node.getAttribute(prop);
-      if(val && val!==clean(val))node.setAttribute(prop,clean(val));
+    if (node.nodeType !== 1) return;
+    for (const prop of ["title", "alt", "aria-label", "placeholder"]) {
+      const val = node.getAttribute(prop);
+      if (val && val !== clean(val)) node.setAttribute(prop, clean(val));
     }
-    if(node.matches('a[href]')){
-      const raw=node.getAttribute('href');
-      if(/^(?:tel:|mailto:)|(?:smarto\.agency|therenderpros\.com|dorapuig|dora\.puig|ascentastudio\.com|watsi\.ai|wa\.me\/|api\.whatsapp\.com)/i.test(raw)){
-        node.style.setProperty('display','none','important');
-        node.removeAttribute('href');
+    if (node.matches("a[href]")) {
+      const raw = node.getAttribute("href");
+      if (/^(?:tel:|mailto:)|(?:smarto\.agency|therenderpros\.com|ascentastudio\.com|watsi\.ai|wa\.me\/|api\.whatsapp\.com)/i.test(raw)) {
+        node.style.setProperty("display", "none", "important");
+        node.removeAttribute("href");
       }
     }
-    if(fisher && node.matches('form'))node.style.setProperty('display','none','important');
+    if (fisher && node.matches("form")) node.style.setProperty("display", "none", "important");
   };
-  const visit = node => {
+  const visit = (node) => {
     update(node);
-    if(node.nodeType!==1 || /^(?:STYLE|SCRIPT|SVG|CANVAS)$/i.test(node.tagName))return;
-    const tree=document.createTreeWalker(node,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT);
-    while(tree.nextNode())update(tree.currentNode);
+    if (node.nodeType !== 1 || /^(?:STYLE|SCRIPT|SVG|CANVAS)$/i.test(node.tagName)) return;
+    const tree = document.createTreeWalker(node, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+    while (tree.nextNode()) update(tree.currentNode);
   };
-  const watch=new MutationObserver(rows=>{
-    for(const rec of rows){
-      if(rec.type==='childList'){for(const n of rec.addedNodes)visit(n)}
-      else update(rec.target);
+  const watch = new MutationObserver((rows) => {
+    for (const rec of rows) {
+      if (rec.type === "childList") {
+        for (const n of rec.addedNodes) visit(n);
+      } else update(rec.target);
     }
   });
-  watch.observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['href','alt','title','aria-label','placeholder']});
-  const show=()=>{
-    let d=document.querySelector('dialog.ss-contact');
-    if(!d){
-      d=document.createElement('dialog');
-      d.className='ss-contact';
-      const t=document.createElement('b');t.textContent=company;
-      const close=document.createElement('button');close.textContent='×';close.setAttribute('aria-label','Close');
-      close.onclick=()=>d.close();
-      d.addEventListener('click',ev=>{if(ev.target===d)d.close()});
-      d.append(close,t,document.createTextNode(person));document.body.append(d);
+  watch.observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["href", "alt", "title", "aria-label", "placeholder"] });
+  const show = () => {
+    let d = document.querySelector("dialog.ss-contact");
+    if (!d) {
+      d = document.createElement("dialog");
+      d.className = "ss-contact";
+      const t = document.createElement("b");
+      t.textContent = company;
+      const close = document.createElement("button");
+      close.textContent = "×";
+      close.setAttribute("aria-label", "Close");
+      close.onclick = () => d.close();
+      d.addEventListener("click", (ev) => {
+        if (ev.target === d) d.close();
+      });
+      d.append(close, t, document.createTextNode(person));
+      document.body.append(d);
     }
-    if(!d.open)d.showModal();
+    if (!d.open) d.showModal();
   };
-  document.addEventListener('click',event=>{
-    if(!(event.target instanceof Element))return;
-    const b=event.target.closest('button,a,[role="button"],[data-open-menu],li');
-    const s=(b?.textContent||'').trim();
-    const contact=fisher && /^(?:about us|contact|inquire now|brochure|video|home)$/i.test((event.target.textContent||'').trim());
-    if(contact||b?.classList.contains('register')||/whatsapp|(?:^|\s)wa\.me\//i.test(s+' '+(b?.getAttribute('aria-label')||''))){
-      event.preventDefault();event.stopImmediatePropagation();
-      if(contact && event.target.textContent.trim().toLowerCase()==='home'){location.assign('/');return}
+  document.addEventListener("click", (event) => {
+    if (!(event.target instanceof Element)) return;
+    const b = event.target.closest('button,a,[role="button"],[data-open-menu],li');
+    const s = ((b == null ? void 0 : b.textContent) || "").trim();
+    const contact = fisher && /^(?:about us|contact|inquire now|brochure|video|home)$/i.test((event.target.textContent || "").trim());
+    if (contact || (b == null ? void 0 : b.classList.contains("register")) || /whatsapp|(?:^|\s)wa\.me\//i.test(s + " " + ((b == null ? void 0 : b.getAttribute("aria-label")) || ""))) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      if (contact && event.target.textContent.trim().toLowerCase() === "home") {
+        location.assign("/");
+        return;
+      }
       show();
     }
-  },true);
-})({"title":"Rives d’Aveline","company":"Swisseroo","person":"Joss Schürmann","key":"3d"})</script></head>
-<body class="flat-page" id="flat-page">
+  }, true);
+})({ "title": "Rives d’Aveline", "company": "Swisseroo", "person": "", "key": "3d" });
+</script><style>/* Mindestgrössen für die Villen, unabhängig vom globalen Seitenrahmen. */
+html body .s3d-flat-dashboard__status-label.ra-frei { color:#fff !important; background:#005c51 !important; }
+html body .s3d-flat-dashboard__status-label.ra-belegt { color:#fff !important; background:#643548 !important; }
+html body .horizontal-mob-curtain { display:none !important; }
+html body :is(#resetFilter,[data-switch-filter-view-type],.aboutUs-layout-close,.form--popup__contacts,.aboutUs-manager__link,.s3d-card__right-bottom-button) { min-width:44px !important; min-height:44px !important; }
+#rives-start { position:fixed; inset:0; z-index:100000; pointer-events:none; background:#292632 url("vorschau/areal.webp") center/cover no-repeat; }
+#rives-start span { position:absolute; bottom: max(28px, env(safe-area-inset-bottom)); left:24px; font:19px/1.4 Georgia,serif; background:#17141f; padding:9px 16px; border-radius:6px; color:white; }
+#rives-start span::after { display:inline-block; content:"…"; }
+/* Gleicher Bildausschnitt bis zum ersten geladenen Drehbild. Nur am Startpunkt. */
+html body .js-s3d__wrapper__canvas:has(.flyby__1__outside__85.s3d__svg__active) {
+  background: url("vorschau/areal.webp") center/cover no-repeat;
+}
+html body .s3d2-header__logo { color: #fff !important; background:none !important; display:flex; align-items:center; justify-content:center; text-decoration:none !important; width:100px; margin:0; }
+html body .s3d2-header__logo > * { display:none !important; }
+html body .s3d2-header__logo::after { content:"Rives d’Aveline"; font:13px/1.1 Georgia,serif; white-space:nowrap; }
+html body .s3d2-header__logo:only-child { max-width:100%; }
+/* Beim Scrollen hinter der Leiste dürfen Zimmernamen und Pläne nicht durchscheinen. */
+html:not([data-ra-blick]) body :is(.s3d2-header, .ButtonIconLeft--dark, .IconButton--dark, .ButtonIconRight--dark) {
+  background-color:#29363c !important; color:#fff !important;
+}
+html body :is(.vr-popup__close,.panorama-navigation button,.flat-levels-slider__nav,.faq-button,.corner-group #fullscreen,.s3d-smarto-tours__accelerometer-toggle) { min-width:44px !important; min-height:44px !important; }
+html body .corner-group { right:62px !important; }
+html body .vr-popup.ra-gross { padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+html body .vr-popup.ra-gross .vr-popup__content { border-radius:0; }
+html body .s3d-villa__virtual-tour-iframe-wrap iframe.ra-gross {
+  position:fixed; inset:0; margin:0; padding:0; border:0; z-index:1001;
+  max-width:none; max-height:none; width:100%; height:100%;
+}
+html body .vr-popup.ra-gross .vr-popup__close { right:calc(8px + env(safe-area-inset-right)); top:calc(12px + env(safe-area-inset-top)); }
+html body :is(.corner-group #fullscreen,.s3d-smarto-tours__nav-button)[aria-pressed=true] { box-shadow:inset 0 0 0 3px #00655c; }
+html body svg[data-faq-close] { width:44px !important; height:44px !important; }
+html body .faq-popup-content { max-height:100dvh; overflow:auto; background:#fafbfe; }
+html body .faq-popup-content__text { color:#364350; font-size:14px; }
+html body .faq-popup-content__title { padding-inline:32px; }
+html body .faq-popup :focus-visible { outline:3px solid #14589c !important; outline-offset:-4px; }
+@media (pointer:coarse) {
+  html body .faq-popup-content__part > svg { display:none; }
+  html body .faq-popup-content__part { overflow-wrap:anywhere; }
+}
+@media (pointer:coarse) and (max-width:480px) {
+  html body .faq-popup-content__part { width:100%; margin-bottom:12px; }
+  html body .faq-popup-content__subtitle { font-size:15px; }
+}
+html body .panorama-navigation { max-width:calc(100% - 182px); }
+html body .panorama-navigation button { flex-shrink:0; }
+/* Am Computer jeden Raum in Namensbreite zeigen, bei Platzmangel auf eine zweite Zeile. */
+@media (min-width:1025px) {
+  html body .panorama-navigation { flex-wrap:wrap; }
+  html body .panorama-navigation button { width:auto; }
+}
+html body div.pnlm-tooltip:not(.pnlm-info) span {
+  width:max-content !important; box-sizing:border-box; white-space:normal !important;
+  translate:var(--ra-x,0) 0; min-height:44px; font-size:12px !important; max-width:calc(100vw - 20px);
+  transition:background-color .2s !important;
+}
+html body .flat-levels-slider__nav { display:flex; align-items:center; justify-content:center; }
+html body .flat-levels-slider { min-width:205px; }
+html body .s3d-villa__contact__content {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:center;
+  gap:20px; margin-inline:auto; max-width:1150px; padding-block:24px;
+  border-block:1px solid #c4cdca;
+}
+html body .s3d-villa__contact__content__column { width:100%; }
+html body .s3d-villa__contact__intro { align-items:center; text-align:center; gap:12px; }
+html body .s3d-villa__contact__intro__title { padding:0; font-size:clamp(19px,2vw,26px); }
+html body .s3d-villa__contact__intro__img { margin:0; max-width:242px; }
+html body .s3d-villa__contact__manager { margin-top:0; }
+html body .s3d-villa__contact__manager__img-wrap { width:56px; margin:0 0 10px; order:-1; }
+html body .s3d-villa__contact__manager__title { color:#394a47; font-size:14px; }
+@media (max-width:768px) {
+  html body .s3d-villa__contact__content { grid-template-columns:minmax(0,1fr); }
+  html body .s3d-villa__contact__manager__name { font-size:18px; }
+}
+html body .s3d-villa__contact__content__column:has(> .ra-anfrage) { display:flex; justify-content:center; }
+html body button.ra-anfrage {
+  display:inline-flex; align-items:center; justify-content:center; max-width:100%;
+  min-height:48px; padding:12px 22px; border:0; border-radius:12px; background:#173731;
+  color:white; font:500 16px/1.3 system-ui,sans-serif; cursor:pointer;
+}
+html body button.ra-anfrage:is(:hover,:focus-visible) { background:#005c51; }
+html body button.ra-anfrage:focus-visible { outline:3px solid #134e91; outline-offset:4px; }
+@media (max-height:460px) and (max-width:480px) {
+  html body .flat-plan { --flat-plan-scale:.28; }
+  html body .flat-levels-slider { left:auto; right:4px; bottom:58px; }
+}
+@media (max-height:340px) and (min-width:481px) {
+  html body .flat-plan { --flat-plan-scale:.32; }
+  html body .flat-levels-slider { top:74px; bottom:auto; }
+}
+@media (max-height:400px) and (min-width:769px) {
+  html body .s3d-villa__virtual-tour-wrap { padding-top:64px; gap:84px; }
+  html body .s3d-villa__floor__title { font-size:36px; letter-spacing:-.6px; }
+}
+@media(max-width:768px){
+  html body .s3d-villa__floor__title { flex:1 1 auto; min-width:0; font-size:clamp(22px,6.9vw,40px); line-height:1.15; overflow-wrap:anywhere; }
+  html body .s3d-smarto-tours__navbar { bottom:64px; max-height:min(44svh,calc(100svh - 116px)); }
+}
+@media(max-width:1024px) {
+  html body .panorama-navigation { min-height:52px; max-width:calc(100% - 174px); }
+  html body .panorama-navigation::after { top:18px; }
+  html body .panorama-navigation.active { max-height:65svh; overflow:auto; }
+}
+@media(max-width:379px) {
+  html body .s3d2-header__logo { max-width:66px; }
+  html body .s3d2-header__logo::after { white-space:normal; text-align:center; font-size:13px; }
+  html body button.ButtonIconLeft.ButtonIconLeft--dark { padding-inline:5px !important; white-space:nowrap; }
+  html body button.ButtonIconLeft.ButtonIconLeft--dark span { font-size:12px !important; white-space:nowrap; }
+  html body button.ButtonIconLeft.ButtonIconLeft--dark svg { display:none !important; }
+}
+html body :is(button.ButtonIconLeft, button.ButtonIconRight, button.ButtonWithoutIcon, button.IconButton, .s3d2-header__back-button, .s3d2-header__nav-button, .s3d2-header__logo, .s3d-filter .Link, .s3d-ctr__theme label, .menu-nav-link, .menu-dropdown-toggle, .menu-nav-link .js-s3d-nav__btn, .s3d-villa__contact-location-intro-item__social-item, .f-button, .swal2-close, .s3d-smarto-tours__nav-button, .s3d-smarto-tours button) {
+  box-sizing: border-box;
+  min-height: 44px !important;
+  min-width: 44px !important;
+}
+html body :is(.menu-nav-link .js-s3d-nav__btn,.s3d-filter .Link, .js-s3d-ctr__theme label, .menu-dropdown-toggle) {
+  display: flex;
+  align-items: center;
+}
+html body .s3d-villa__contact-location-intro-item__social-item { justify-content: center; }
+html body :focus-visible { outline: 3px solid #ffb37a !important; outline-offset: -3px !important; box-shadow: inset 0 0 0 5px #17141f !important; }
+html body .s3d-villa__floor-explication-screen-table__title { overflow-wrap: break-word; }
+html body .s3d-card__middle { cursor: pointer; min-height: 44px; }
+html body :is(.MenuMobileButton,.menu-header-close,.menu-header-close-elem-wrapper,.Range__input) { min-width:44px !important; min-height:44px !important; box-sizing:border-box; }
+html body .menu-header-close-elem-wrapper { display:flex; align-items:center; justify-content:center; }
+html body :is([role=button],button,a,input) { scroll-margin-block:82px 64px; }
+html body .swal2-popup { max-width: calc(100vw - 28px); }
+html body .swal2-container .swal2-title { overflow-wrap: anywhere; }
+#ra-teilen { margin:auto; padding:24px; width:min(440px,94vw); max-height:94svh; border:0; border-radius:14px; background:white; color:#17141f; font:16px/1.4 system-ui,sans-serif; }
+#ra-teilen::backdrop { background:#17141f99; }
+#ra-teilen h2 { font-size:21px; margin:0 0 12px; }
+#ra-teilen input { width:100%; border:1px solid #5d5868; font:inherit; padding:9px; margin:4px 0 12px; min-height:44px; }
+#ra-teilen button { margin:4px 8px 0 0; padding:10px 12px; font:inherit; color:white; background:#17141f; border-radius:8px; min-height:44px; }
+.ra-gesamt,.ra-flaeche { display:block; width:100%; text-align:left; color:#312c3a; font:15px/1.45 system-ui,sans-serif; }
+.ra-gesamt { font-weight:600; margin-bottom:8px; }
+.ra-flaeche { margin:10px 0; }
+html[data-ra-nah] body :is(.js-s3d-ctr__theme,[data-mobile-theme-switcher]) { display:none !important; }
+#ra-ansicht { pointer-events:none; position:fixed; z-index:3; top:86px; left:50%; transform:translateX(-50%); width:max-content; max-width:94vw; padding:7px 12px; border-radius:6px; background:#17141fee; color:#fff; font:14px/1.32 system-ui,sans-serif; text-align:center; }
+html body .s3d-flat-dashboard__gallery-button:has(.ra-fotos) { flex-wrap:wrap; justify-content:center; height:auto !important; padding-block:8px; max-width:calc(100vw - 32px); row-gap:2px; }
+.ra-fotos { display:block; width:100%; font:12px/1.35 system-ui,sans-serif; white-space:normal; text-align:center; }
+html body .s3d-villa__virtual-tour-iframe-wrap:has([data-ra-src]) {
+  scroll-margin-block:78px 0;
+  min-height:0 !important;
+  max-height:calc(100svh - 84px) !important;
+  background:#24212d url("vorschau/areal.webp") center/cover no-repeat;
+}
+html body .s3d-villa__virtual-tour-iframe-wrap:has([data-ra-src*="villa-07"]) { background-image:url("vorschau/villa-7-0.webp"); }
+html body iframe[data-ra-src]:not(.ra-gross):not(:fullscreen) { max-height:calc(100svh - 84px) !important; }
+html body iframe[data-ra-src]:not([data-ra-aktiv]) { visibility:hidden; }
+@media (max-width:380px) and (min-height:430px) {
+  html body .s3d-villa__virtual-tour-iframe-wrap:has([data-ra-src]) { scroll-margin-block:144px 0; }
+}
+/* Drehen und Verschieben bleiben getrennte Eingaben. */
+html[data-ra-blick] .s3d-mobile .SpinNav {
+  display:flex !important; align-items:center; justify-content:space-between;
+  position:absolute !important; bottom:max(6px,env(safe-area-inset-bottom)) !important;
+  width:198px !important; height:44px !important; left:50% !important; transform:translateX(-50%) !important;
+  pointer-events:none !important; padding:0 !important; background:transparent !important;
+}
+html[data-ra-blick] .s3d-mobile .SpinNav__arrow {
+  pointer-events:auto; width:44px; height:44px; min-width:44px; min-height:44px;
+  background:#fff; color:#17141f; border-radius:50%; box-shadow:0 1px 6px #17141f4d;
+}
+html[data-ra-blick] .s3d-mobile .SpinNav > :not(button) { display:none; }
+html[data-ra-blick] .s3d-mobile .SpinNav.inLoad .fs-preloader-amount {
+  display:block; position:absolute; bottom:49px; left:50%; transform:translateX(-50%);
+  background:#17141fe6; color:#fff; padding:4px 9px; border-radius:6px;
+}
+html body .s3d-mobile .js-s3d-filter.ra-offen {
+  display:block !important; visibility:visible !important; opacity:1 !important;
+  position:fixed !important; top:auto !important; bottom:62px !important;
+  left:50% !important; right:auto !important; transform:translateX(-50%) !important;
+  width:min(380px,calc(100vw - 24px)) !important; max-height:calc(100svh - 76px) !important;
+  overflow-y:auto; z-index:12; pointer-events:auto; background:#fff;
+  box-shadow:0 4px 24px #17141f38; border-radius:12px;
+}
+/* Schmales Fenster ohne Handy-Kennung: Der Viewer behält sonst die Filterspalte
+   des Computers und schiebt die Karten aus dem Bild. Karten einspaltig zeigen,
+   der Filter öffnet sich über die vorhandene Taste. */
+@media (max-width:680px) {
+  html.desktop body .s3d-pl {
+    grid-template-columns:minmax(0,1fr); grid-template-rows:auto 1fr; grid-template-areas:"amount" "content";
+    column-gap:0; padding:calc(var(--s3d-header) + 8px) 0 0;
+  }
+  html.desktop body .s3d-pl__container { grid-area:content; min-height:0; }
+  /* Die letzte Karte muss sich über die Filtertaste schieben lassen. */
+  html.desktop body .s3d-pl__container .s3d-pl__list { padding-bottom:140px; }
+  html.desktop body .s3d-pl__filter-container { display:contents; }
+  html.desktop body .s3d-pl .js-s3d-filter:not(.ra-offen) { display:none !important; }
+  html.desktop body .s3d-mobile .js-s3d-filter.ra-offen { bottom:130px !important; max-height:calc(100svh - 144px) !important; }
+}
+/* Gleiche Lage, breiteres Fenster (Handy quer): Die leere rechte Spalte liess die Karten überlaufen. */
+@media (min-width:681px) and (max-width:1024px) {
+  html.desktop body .s3d-pl { grid-template-columns:min(300px,40vw) minmax(0,1fr); grid-template-areas:"filter content" "filter content"; }
+}
+html body #ra-filter { padding-inline:12px; font-size:14px; }
+html body #ra-filter[aria-expanded=true] { background:#17141f; color:white; }
+html body .s3d-mobile .js-s3d-filter.ra-offen .js-s3d-filter__close {
+  display:flex; align-items:center; justify-content:center; min-width:44px; min-height:44px;
+}
+html body [data-mobile-navigation-menu-close] { display:flex; align-items:center; justify-content:center; min-width:44px; min-height:44px; }
+@media (max-width: 480px) {
+  html body .s3d-flat-dashboard__gallery-button { font-size: 13px; }
+  html body .s3d2-header { padding-left: max(8px, env(safe-area-inset-left)); padding-right: max(8px, env(safe-area-inset-right)); }
+}
+@media (max-width: 960px) {
+  html body .menu-header-close { min-width:44px; min-height:44px; }
+  html body .menu-nav .menu-nav-link { padding-top:0; padding-bottom:0; }
+  html body .menu-nav-link > div:first-child,
+  html body .menu-nav-link .js-s3d-nav__btn,
+  html body .menu-nav-link .menu-dropdown-toggle { display:flex; align-items:center; min-height:44px; min-width:44px; }
+}
+/* Auch bei Mauszeiger im schmalen Tourfenster die kompakte Navigation verwenden. */
+@media (max-width: 620px), (max-width: 760px) and (max-height: 520px) {
+  html body .header { padding-left:8px; padding-right:8px; }
+  html body .header .s3d2-header { padding:2px; }
+  html body .header .s3d2-header__logo { max-width:66px; min-height:44px; }
+  html body .header .s3d2-header__logo::after { white-space:normal; text-align:center; }
+  html body .header .s3d2-header__hide-block-opener,
+  html body .header .s3d2-header__nav-button,
+  html body .header [data-history-back-button] span,
+  html body .header .ButtonIconRight span,
+  html body .header .ButtonIconLeft svg { display:none; }
+  html body .header .ButtonIconRight,
+  html body .header .IconButton,
+  html body .header .ButtonIconLeft { min-width:44px !important; min-height:44px !important; }
+  html body .header .ButtonIconRight svg { margin:0; }
+  html body .header .ButtonIconRight,
+  html body .header .IconButton,
+  html body .header .s3d2-header__back-button { width:44px; height:44px; padding:4px; margin:0; justify-content:center; }
+  html body .header .ButtonIconLeft { padding:0 5px; min-height:44px; min-width:44px; }
+  html body .header .ButtonIconLeft span { font-size:12px; white-space:normal !important; line-height:1.15; }
+}
+@media (max-width: 359px) {
+  html body .header [data-history-back-button] { display:none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body *,html body *::before,html body *::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+}
+/* Auch die Taste, die das englische Auswahlfenster erneut öffnen würde, bleibt weg. */
+html body [data-s3d-touch-mode-popup-open] { display:none !important; }
+/* Broschüre wird nicht mitgeliefert, die Datenblätter stehen bei jeder Villa. */
+.menu-nav-link[data-href$="brochure.pdf"]{display:none!important}
+/* Aus denselben Motiven wie die Galeriefotos, 96 Pixel breit. */
+.s3d-flat-dashboard__gallery-item:has(img[src$="villa-4-1.webp"]){background:center/cover url("data:image/webp;base64,UklGRmIDAABXRUJQVlA4IFYDAACwEgCdASpgADYAPt1epU2opSMiLBceYRAbiWMAxfyLKY7fys8ftOgFkXrtYLGU7GyBhwcwsKLU6gndj7Y06Q4GHT2kzpnFEoFPplRo1p0mZJsx0xEuQHBoRCASLULiPL/Di5JZwtW03l8q51eXruONuJ8OZALXHRzrlP11hfFgISfjjqo48aJbe/92wDVh+lcOxuMJobKQW86TvJdAsAD+5xTC5RdveZZN0OHrzlCqDH9zqSt4HOTO3WinWnVxY6ZdlkludNGfstSu1yOluUi5n7kn1x+eR7sORmsxouZsvi1n8q93BlFIH8Mf99VfdAxKebaN6N/arvXPByAK9PjcfkrSHiihf0X62AmjUtWq0zPCgqsbI6xT7r7o88hwqAzJc+4V/V3CRBTtH2lz/i4un/sgozJDwe9FxfchhmZBN/qhxXx4Vs7oSkl0pPWioKP+5mrdLFGmvR4sQIuiGxIdXCpcP+eBGhXa54PiHZTDGGhVhJVg51bboCUQg84KS/f80Xfh8NBZnOt1TOBOXMtMc+xxWOpAfs96RjsGlQR6ukzSBp1JgemugR8LpYwAYBpUN6lZxn7/MYUPqWmgh4o0lMEyYTVbiBGUDcFf1i6j3x+74L2Yg3NOLBgW/mbDrEgKnPKexlg98W0JmQF+zMPP2D7pmdc73xRB4QmZ1/P6hn0SVQJvBjEo3Eo/XlsqE1HEHlUHCq0p4iGcB/y9/nS/TL7s5UL2mbtrswdtsFelnlXfX2AlfDgjrWSD2/Uf9KeIdSM+pUOLTCdWGZJjRcpTQjYN+OVblA3FwWLlsrXZk6OAwgvCvYlLYpO2lVJLzwXSXUodcMPQBdHEWaCqdK5fEAHlixdB1k+1wk/osrpposyFSCM19aJyzXYOqvs+C12P4tojZgIEhYuK6Zq4tKSDzH77LKUMooLeZMmRg9acqWFYax0i1DFeuShxd9GE7fbMIl+9V2h1nuzS/QMMXrxxvF2TsYaJ2qDusmusJaNJ5aLDQyxcv57Ko6nCCBiS7H0tWQBths3qj+1nISlNgiBzYT3AosKF1KbPhaesEy0LfIH4uBzAcuB1IbmYiS8kHiVpGQiARL8qXCKF8SEKV2x36IPTafKCLMuXF+bDKIQZhMQ6GAAAAA==")}
+.s3d-flat-dashboard__gallery-item:has(img[src$="villa-4-2.webp"]){background:center/cover url("data:image/webp;base64,UklGRkADAABXRUJQVlA4IDQDAACQEwCdASpgADYAPt1qqlCopiOqprma8VAbiWUAxVb3dj221Oz93VB1Y54afv6tFKcGuzn3BUwqd8+/KssE47smW20wm0iz0RTUjbQoHlh0pY1O7lx5r8rGsfQ5slriDTzljAXoElRC07hRw29i+F9ATynIFtt0Fusca/kn+fXXjDfkogA+BJdUuc1+AGr9CuUdduEm441z9iZZFVpXZSAHdBnU16AA/vTtWumbxFMge+oHH/lIO38O5SaYW9OviUUUYGq5tSfDe59rfpJ//GOwRtmzq1O2z1XDCHfxk7fTcHj56FoW3+XutbaivGRUu/mpRGxcWpD+Qs0lxEMV4HKbf8rBawtG5a/7Y7ob4tKI/fpZh/cD5p6rvnsseQT1QXy/5c1A79kPnOfQvcyFEyBWNorUwXGG0+G1QiYfm1HzbMfRZr5qKcrLA31tlVPBo7XqTQ1F8S6gegFPAW8LSbDLcHtykNoZeGrJv7BN/TQe69KkBU0UoMDm2bBEzlvO7r/ljguyFLcEQsipUpBlYy6/Ln1l2NgbosuiJsOwxBExD+HlMZeQbQ6I8A9IjmTCj12AGDZpFnQ/qFdzYuKjgyhpUqEIDWbywrNt57J6gLWdwqFAyDe3xQAwSmZNEcvG/9etK367NYOoUG1LxdV7no622sK5ExcprbSqJuWIAITAIHhOOKLF86uu3UdI0w3qqU1wN3lzpppgRKimF3IZgPRnYIYSAo+Knv2pzZEZutZseHpSKR6stJ3VNOtoYtWlPU4hehAoYMzOzyy9rXE0ZpO/GqOssgVJqylhiLprb34tfbvEzWLTfvdUgrfAkOYNanxs5xUZDob1Wh9j9GvVlF5FqoQBqHpiTWRsAAMEBS3xLD5USQrabYy1rIxrd0FHx6Cedzq3TyXWGv8+QA3NHitLspXq9pAeuPTZMTkEoLGg60q9akvxb+3ysOh+D7lhSMRPxuuJDWP99EHp+58idKc4caRYR64qaEXQBclcKh3342QdK/8GSlp8SH3YH3iAZsGVSywBoEa01qzqbnw0hHZIxWbKsffcghaIaAC7EBS+E43PPOfPFVMHIqpAVuTX0L7AAAAA")}
+.s3d-flat-dashboard__gallery-item:has(img[src$="villa-4-3.webp"]){background:center/cover url("data:image/webp;base64,UklGRtgCAABXRUJQVlA4IMwCAACQEACdASpgADYAPt1ur1KopqQipBVZiRAbiWUAxJ81oJSX0H/PyskiLZF2ke3+8PFGq2DxI+7cPc3ZyneyeMCTeUSNjNB7RTt0UbyEs8ZjQkbI3sbIdYS1fMYUxm9BUaOffLYECBp8tpDkjWZe+/RnAZyiYBNOXeqQiwdCCb3sHNmjDRyXf54T6LvM4AAA/Q9Dhm+688r+aAT3bM2ASpCbqztU4B7JarO8orA9O8njEGILFBlqJHFkUBb3hDqxmENV8KP4KbBJ+pyiicutZoA6PAty3KttI2hFODX3XnVaIt5rXXZvbJlHl86Q7jLn4lgqXnJvR5Ewnq4Fxxxt0jU15eUUWlWrSE7p8BM2a4rM2wpP0KXJEha2UIRreu7TFEvzJoMk7xL5fjR2h7tnqfmhIZfzESa5DtfLk+P3e6RzkFYnnPsQMkyMZeeBULXueDddVXVqnI9RsQqpzDzIoXtAF1kFDoKiCHdG37m3v115rHBuz8opvQWB5Cg+CYiXcTCbgcC1/EVBA+ebipFUCjOmQchjNHxvfHbR8Xujcb5WxG9bUU46WDu2My7wBSphBK8c1nKdbgQu2ArIOgUDVsSRjDbdxOwNcyA6Y6DMPo2EfuKudWcd/lmHc1BI0q0sCV6OyZNlsyG3t93NoeYzvKVKiCJtI4TULuGkQbz5WkS/qauyo8LjFMqyZzcuTKLHclYvr6GxrzPTWugSoBZtW8vdh/V5H6/ZmXl2zN4KqgIMyl1Kynd1zHQQcl+8zR3vvZONLV0DXpoyFA/UBvn3O4FjP8D5lAB/Fdg5VNjre+DmUhQL2O8XGRz4ow0t3BL3wbOmt+nHxaqlzDAli+07sUCs8iypHNlZd5xUog0pgwWehPKTl0xPori9N4JNXO7nGfOl9OeUIOrcZSdDCDhcbznEnDBVGSirZQsu5dknEODeleFDLDgrXwIaGgAAAA==")}
+.s3d-flat-dashboard__gallery-item:has(img[src$="villa-4-4.webp"]){background:center/cover url("data:image/webp;base64,UklGRjADAABXRUJQVlA4ICQDAABwEwCdASpgADYAPt1kpE+opaMiLBcaqRAbiWUAw7HFMdjdL7oqQy2LxB10GZZGuhzK96B61q0QXuWmxADkwgqGS6cORamCYDUJ40/Yl+EE0N4jWMEpPSedBvVG7BN7XIRED431bxtxjfdxoALqgy73X5ow5kWJFaWMTUjg8DBqOGxay1JEKeYjYPmdlMQYFUeysEV+ThvCrWHLHHytVV6nDQauAAD+i6CniCMlF+PQbsImniwe/MVFFqk6J8Yy19cSgIudRGN1p0QfoVSjwl0oRFOLFvnQ/5G9jl1gc2QNCG0je5qQ7qsWsarFj7dygsXbCZWxKwQxei6ztxVGrSN/tSbMWLKKKqEbMwONCAuUF4un8SsG4GycSDWAZ7uZnlRebFDlznayT9EaePjktEHrPrAbNRVdmRyBNTBrE6Y/4CyKjfUnjsTXl6DPfDXrqdkQWjE1LO5+t6hIDqmgAyqlkoi82Rx54Vxa0WwMIYL5ilYurVCH5/mf75vK92KPFTRcMJuHeaI0CYunQXb1Tqd3M09nJw0aq4YU8GHhcMPoKSeUliA6jFbOIyPtNEALkvFahR6ZMLbEJbcV1xQt7CijtGTq+v48nLw67caf+GmOYl3YHVZV664c8M1CT4+N+QlO1UtLVWuF1PXPtXPIAG6zffiG3FZai5hModlG5hhMHV/e9/hLN5bVyUarRysKBKJjK+bIzSokiE/c0ft5AJgciSpNCAgTu7Ne52vo3Q7SLQLKIS4O57mFAglhi+KXu9PU7AtXx+mLNZ8XHsgXdNYhoxfylGQtCzfn+YXQIcD5y+sWHk/B8nBIrGyBDACYMSGJ7/DcdEu9K3bd53gL6P4/6oCQj9OZBEOPzu6v6xCe2TkQSa7MEks6AQmVMeaOIlJgr9QqvQGfwO5wcWXQVygKxKWMihrSqsEzHZPRzRqPdfS+PZhozuuWI+l6az9r/UDllKwBGG156g4Fjp/afJkpnTGInheBtKo2Frz1k/QzvMcApUvDb/Pnje+44zIoZ+xuIHi2kHbpu6X8+ClPruVUxZMO4ybyCUTDN1NutkVM5zG+OAA=")}
+.s3d-flat-dashboard__gallery-item:has(img[src$="villa-7-1.webp"]){background:center/cover url("data:image/webp;base64,UklGRj4EAABXRUJQVlA4IDIEAACQFACdASpgADYAPtVUokyoJKMiM/mccQAaiUAYuBA1LhricR1Q+CctlhVpSmmCsTM4g8a6FBhBS38/In4vXSGZIEfKyjjIt3vmtjDVdmGxStNWw8vt9fbpWp3Iv6y5tApqmIp6KdjRbuCZNgU/saGM83Dol57lT5DXe80obbI5W6FSJSM4a0ipVJn6LQ3jwVC51oHAfvsKX3GHCuHGO/8ao3hjJXMiBCrp6P5VYAD+xAIzxnr8TYlq3laflUXyNvFHDM1mA+FfTnSOaBi6DKBtb6vNxizPCBIQTUxZTfer+O8VySvqmcBKodIOKHjtGsiapmmWauWtxLjMhsowdyya0JFhB7M1estopz8seLes01FL4wPL+8TU6XxM1/xa4AU50R8XeTjLU5DvX9Ji3LfV3EK7W1W4zd+hfDIWDBu6ZYUbUXm0j+geMEJn0J6PIstbXkDEa41vGqGepyEe65XkBG41+L/uW+4KPwbcat7YaOTAe6MtCHHosJArQw+3JcLFsS7krke4LiBUx2VI4rRC9ZfJ17HWJeZR7LcsCQDSVgcmEUvuTB7yjXjz3sPE22TzFw7ms5GqLCjZGoZ9QUrYILbg6MCXssevpxXAzOvJgBMnmbMXywQCSYrllXKdwbSLYEPlF14TDC4mPd4suUuTvzwzCFViGl4v55mPABy3xW4V3zqcGkhP5AgrsPeEO67bJO4mWOe8Xr4qfIciKxsUgHpPXFtUgjxvqT1sXvErG651VEKVnbQyi62TRt+DeeQOylG/6dVv2SNhRVZsdm+5esvG45B9CcjJCxvVxpkFSOy0R7sxw7g4zASpZ5W+mGwQbDzhJFrWNxKnhj8myyX+IJPouF6Yzf2BSBdcGBd0hl8V2I51cVUUmd3cVzAEVwdv4bsFFzHhI76JX/JxmviFlo9TOj/fDahlonwj0bgQkZRyk38Uc5h4bO7DpNj4XvnabyIEkysxhkO6aHIriCcfdheAiVoJoATOuFrTTcSNnzghmsaPpNwkeMMmQX8IjoWQCTYnflNTcS+z6pD6yL8jaAmaW9hIIRQZ8LKNqe/DFpmFgh2DIz+nG4DQjoWnizL9JKaDDka/YJ5Q6AcL5cbwC1U5cmDcTmpW1hXO7u8XsaDp4es8oc22ic1taUk3O4VwZuy0WfP/lToewY4AH0XOhFkMB6UoGwsDDSrelrv8f1VXeaSgQVlhHOJO5bwTkImR/jgQN9xVzIDcmPM+Q6eqVp0IjrNo9lmEQa2NNT8tw/Td+k8pemBmuvZXCdklmuPKk3b8kaTkygjVKlJZp+dG8zLsFw+hROa1YvWGg+3T/ngyMmitqAhYEeJgAHOdlnwB9sz3bBcdvuLGoGD8zAmH/cOvbuHIIMT7XHObEBLNarlFksTxSdBeYyI60OgVFRO6Vynn7qUAGFBt/XAAr2gAAAA=")}
+.s3d-flat-dashboard__gallery-item:has(img[src$="villa-7-2.webp"]){background:center/cover url("data:image/webp;base64,UklGRpIEAABXRUJQVlA4IIYEAABwFQCdASpgADYAPt1eqE0opSQiMBgKARAbiWMAwvBZV/qmizVPMGEnaRspbhZd2nFaVUHzS2gqnj/+EZULxG3rtnOBJyURVqRXze/lkHBqR8Xcf5xNSZwbNMhG8Pzb+De/FSmgg9VhX9MnPazEPR6sBATJvXSEOvqcExXjhar8J6Q5q2hTJyQHRHzZErekukXcnakkoBwSqXykC+aFJEdyAUskaNrWIvPiXsBB29+Ik/ZIqYAA/lARxuCx5BdkvSycktu6eNTps/m1cHLVVFOfAVcyXUUdfm3I2GiT+9Lqb8KwAWQrjDON6XBpDZ341lJwBarvnv9L3p2r1SOo2V0+zVLIP8h9CuesVpVL4ElDl6pe73JQE+jga5QePetNlXO76KTilCEPmiLjHByqXDyd7ei5S3glu8EIAgWRNlrS9SJhe9EGPnIDVoF4rP67O4u6SxGEx+Rg3wOelujFBfsmu7mNifscDQvHRkdh6JJzTZwHzHJT8hih5x0MZeS/z61YJKfW4NsQydroeIcGQ1Jv3EcBoZ+R//LMfZbRea2mrn443c4vE+MLrKnSHGTRq3vJv1+GCKK8KCDavIUy0YUwHwohu6Kazudo6yYdHMNuhjnz/q2eakJtxuiq3tw821NeKNgZyHs0CHgCCB9wbfK8tqSxuywLXtuZeThkkvWlaeqhiXNLVA5DZuzqntDly8Fwqkgtl472U5b3o3IF6V/Nd3zbgHbcy+WyZ0nYaJQyWtGVoIyS6hlxeNhmYCZTOBKWv7kq2li9u5N7i4yrpmvMZZNfNAO9AuV7onXOYwnZqotovEiWGDUB2fJgL7im9OcSMSyOo/YW4cSSnDI+HVa6gcnw726svipu8ZnIS7d6AI2AaCSmkuzaDWaPkVGDSz62K0yT3Cpng8dsGnioWKdDngn+3UY31dkRD562RFOGyEL6JVA+F0kFItuR8rTw9wBFNK9qFZZyTJEN7lEDnN8/jAwTbVaajDPBGdR5kBi/cv3efkixMo2mxT62Jpey42iDWNg7YTqU31VaVkwnYAZEXpWJvA6OIzFij4msZuxq/H4zIs7bfUV9rGkksjVD2VYlpZJrwwO7WtrhJhoaxcK/P6kDm1TWAUVza9FBoTd/BBmvju3wxGUW9F02sqE1wq2pMPmTcx2Pfsi8AtCcil0AXnLSww2uC+sxG5aAwtHHRGOKMCICHm1Th3pQG8xm8brD/lC1500v4TB8mC2dgzRU2kSHILB+Vxch7pz8fq7FptQIl53uVONJyb+G6c7qsSvMEdXmCCquVGK3WyylS1YDYA6kBKnhP4A5EhC2+LimS0xYh6v+yyPLPHDg0J8J9gF4HZte5HN9lI0AEXqjmxT8pFi7lS+6nziViRW9p+KdUR0KvkGrgt4FcxBIehWseCYZC8IHwKGonFDcdURvGc+aRN0RETL+qVB7HlFvEhrd5VfMfiAeatimjuzALw+nJgpdeqRDSjUgvcYNS/NrjXLxZkJkGLfiTFzHEFSHMDAGj5+kcuXrcv2IGp+J65KgWMPRIfNwAAA=")}
+.s3d-flat-dashboard__gallery-item:has(img[src$="villa-7-3.webp"]){background:center/cover url("data:image/webp;base64,UklGRoADAABXRUJQVlA4IHQDAACQEgCdASpgADYAPt1gpE0opaMiMBQMqRAbiWNoKldgn0y4+/GfF16dCsZBI85Ed0apShghW0Mi2lKxsGCbOuLZTPsI6VxgJovF+4QXf6nzmm8XfhHxt6XYKuC3RTcdRwWq+G+sAjn5TKhcUci+Cn75nayQB9DD2mkD/h2u/ZO2vR1dmJCTuZ4hjJGn3IhNzZKB13gMHZTU7b+oFdIAAP7wqoRfOdLr3wXofd8X2TiXL7Ybz1Q3fpE9ktkW7YftSkDY4HYfMBCpAb+0b82PIXfA+czQpavfvAZODoCqR0dEQbKDDrgXZt/tMBZbaNULfUvM+JeMhaBBgT9fK4DhIJVrz1w9TM8mEsolr/H9DJQnR9wYk4Y+a6V8EfdIbpcwLIYhjX9LmHhhxaN360P9ZQsa7iGTUB14Foqukoiyxff7dUn3TlAfFczbbHKqWEKDl6dbjLGgycxLPiLReLimfOOhqdzKdNw4tpqIWXmzCt916ugjm3z8qKFqOFypAcHXOtrSqKPcmcMTw9vYiPQUm1c9+1SPAHOROisa9CjYQvThwM03FyZZCWVUys0QsUhTWXi0scMCKbkXgJQL0eKTIjVxDImpY4KoM8KZRyyZEPjcQjGckTpmOGIkC7apfT6M6/QDEZnBug/Cv5Mm1hOTqArVZFlGBkfgI9qpjsNkTxb3A4f419yYjWO7bF0rnJ00FJMEksHbkQK0lHp6+xta6Ao/jQEJVlbLiXnwh2tmTlIF6+KkmGKzhZBRNs3LjRyzsln9dH2hs7lx/ps+umIA201TDE5aZWEEUsrMFlu4yv7wByLVVZaqfSJig0lPEKcmMdg/iMp7sBKC40exb8g1h/x7gJfQsnMl/GWCEXFZfR9GKpyx+glcXb/jNOgixuKt9O5aOZeF6WmkYFLO1nHRjO+P7bwPCvtMCdNHZah/Mmm2PLoS1/FYnm3KMV9HtY8zOaEBiIoRP4xMn6WPzdl08FJuMoqZO1W/GxoFNrjWQKFf5t5k4DF6psu0vAFHb/uRptn/uX/blvQGl2/D4OEHfRnXFdx+Kn1Gw0kn/1td0QvTQRenjI9rr8O4eBrZSu3vU2GqsU5QTPx+jsKfgfPelw6UvcCXUFp2MsOODOEAYMWRkjMHGWXJ8hHIbnZ2VaYNXPHDL032eQiVKr/sDaP8BFhvNeAAAA==")}
+.s3d-flat-dashboard__gallery-item:has(img[src$="villa-7-4.webp"]){background:center/cover url("data:image/webp;base64,UklGRk4FAABXRUJQVlA4IEIFAABQGACdASpgADYAPt1aok0opKMiMBlcqRAbiWwAvYuYEM+yea9bG8fIZhsflHF//Sf/1Xaf3x+Z8MO0nqL7+fhony+a8IdL60af78K/m5bqejEw4aSWGOZ3AIhYynOHEUvIgTZhWP76RALrXFHQ+RkHraPi4TJ4BvndVObg8X3jHsWFHZws801luQOjpG011MN3A85yhB+4pyI1yFUEJvuyRay4ZD4byRiIWolC4MllBr1y+ox+tJJ1j3fPcW3WaZRRvV2Sogjhq5WNAAD+uH8wDj3w43TaMMXdfZ/pILAO3WXt/tBBO13Cgv/rVPtAPIc7FhCKb/7X4oSIrXP/ynLfQWtdJwM2mzvaCL1LZptC5MRkGuTGoLSn/oEFMJ0o71HBWYXxTfFgLs9UB9c+pKPR8xFF1BRUOtHc0Y0i4bEQTcxwv83Z3Ia64fw68jEa+UzVFF/FJsm85gj+3x0diozvf5w60auzbRVlrqeIeu2vlf57fboVh4r/oXFUMpYtvGmQ5L+xD5b9cZHSdL0usnUoT61diCd2l/m5lguCNT+46PHjdyZv+Dpb3tyf1KLD6AGE5BVhllsA/e8xaCdx/D0Imwh1kKPqsKG/pS9d6gsDoXFtLDSWO5CeNAcpU0p7upEo96xccrWZq69+Ju+ydoHGZ6KQEaZnPTRC39bTjkHFUsGYLv72gfUKn+i+PSt+uFZ8QucD2YhiL77P6GBgtNK5hs/GH1oA7mc5w5u14oIIxFh6opnTRDOPcBmzAkG/Lk4I8WLgwRa/2CQFcL20wa8Ko7DLaq8e7GTv8q8sMEnpwv+q3sw2bokEi7F2qhJ9uqacDC1/Ch4fjnCpq8St9qW7ULZwe1rAgpH+sH0TAMqIky36oW8zhiRz2JlupEJ5P6F7mGIAWtI6i7M8kFe2EQeTNJLLwKCJJwmKX1VmG77LRrAoqcVxYAsr29ZJHB1FUs0aE/DWq07O46Ul0rJ6zpmUlREUphCuxqE0lspx/6T3YGelMMReQfEoLM0U1rLl1YNFUq0IjhdQke8ChSsxadK/lC+tmIpNTW26B6b5umG4Ztqsv9a7q604fUX91+RRfQpVGX/vU8HpJZjVKwRoeN9usIWTvvGorB2W1BsWM05y2q6hr60jrzBCptq1MRoRCLyNoeBWmUsmF6KYN7j5LTzPGaIB6X2KCEp94aYZgrUjOOksifYeKgdbDAEuxJvruPS2fOaTAYxTkhjc2x4fdOhasfmcL6l5GpzvlhTt1wCOXVvb58ZkLEs20myQCBr0MzRryxRKfbouQEGsrqp8VG4Sq4x5AT3mqXr7EhbwFO1P94iae8BesWTbHkO/4FkZC+LtTTRseOF9zVW2GcMCohyXtOTXbX+GzmxpsBx9m8tMPoxVT2oz4daW/bjzY7kyTI+ab+SH0OnahUlAjprJbBU+KGk4wp44KTHijRpBaOswAWMObkKhxoMWb1ZzGi+q5Eb6yozY8+8+N5RERGrQItH2Ab8QJoDqE/LUFF75m/h7iuJjZdRZO0/emWy95TyC2AuPN/lF5B/7dxYBbeNTkpJjf9KfsklJrTPGifwwSnMT6BhAGMbky9+3h7vn0Or+JitxFlHA2ZuQI2NTq58/3iMKfnNobGV5Ip9KU5bTqMGQGwBYt8N42FebMk4MKzo4dkm3hebRiHCAHJwGYf+y6wUM36hKuSv+v+DrYffEaPARa5e8u/9ac1BzQ23wcpgkuhaWTx6sEy2Dk0AUfSEU3kiBJwMH6Z97S1s0x8oOqZrNRzpw+sReygpN33vsj0fLc9AAAA==")}
+.s3d-flat-dashboard__gallery-item:has(img[src$="villa-9-1.webp"]){background:center/cover url("data:image/webp;base64,UklGRk4DAABXRUJQVlA4IEIDAACwEgCdASpgAEgAPt1gqlGopKOrJ5SbeWAbiWcA0Q71p/gKXSagsxIenUI/MWuJvjuaSv+4FcDXEhbGH9YL4l0QwN8Fms71QkVgxYZeG7dcZD1rpsjAonspz7Ewx6tl4wmdmPTV59IcsDertqms/Ht20VbM1v5oeQis4A1tJK6dJh3mYATOQp1LMm0H6tYfUMG8kaOpSl5tOzM4mRVEAAD9H8Dfkz3/DSlfGF6rV/hkY2h9NwoA/mZJJfFXyF83fAmf/ADEVmAQSRmbw7kVoh0qDB7/Vgt7rnPkOvwJscA+FFsUxQcg7A2eWmLp7gZbI/cXUP+NB40N+N0fTZc/3/F52apfHnSmMGdVdWVnhKPeFKItmYlEyKz+DCDtXHkOCH3nVu2tw0j1L9j4o7TrdNyVbItY5tVw592rV5f8PqgewnqopPcR4JlTHLoNSAR9VCTRJIgB52bwpM3EOfWNXFv8vyNdFqJYmDurZCd4i1RU934Uz2pWoor5g7+P5m+XV9jUlFEGPNACYauovxrjf7khaCeC2hPxuFEl/95r2TjFbuLJoYaJiCYiWULTXh03VJ6aXdA+0lR8p9MJquVqTjyVJVRqSae8GsS8L3ObcIVHMnrLe6qb3twO1s4xmw7ksqmMs/DIE6xJ7GJqNFlwnggpUzL3KrfMow789kKdtmJL3xmPckXPHb8RX2IfSBgx4dtLqal8A3G1SLnRtLewPBWeN5GTbvFg0Zs55D9+/DVHSe08zlJ6qbdCUnOkrUe/XAUM/fR9veBLvBUZc8ohPibVkiA76Wwf2oITJxpxli139CaX+ZaI5QAC+tdMtW9V0RzEU6BgoQjnvSOvvCeU1AVw8VNsEAITO5zlUH2cA2/3Rb03hrsqpK/06fQSw6kIH/FVtLFogLuKHalPxK3weKcTteG+MvVBRYQyBRMKXsN4j9ssDj3u9DA/7/Lehpr5K9wjY+RXZEfsMYYYvKcUR4Cm/anGe4hr4whbstwoEvMw7LNMgSQXz0xEcnFZZDh5aPIZPZ18dcJa01AOxaPF0/Lew39LKk0I/+2NGGy8bgAdKYBfjLCGt9acL4r2MKKRQMdj5gIFXtdsQtGt8T1H8GagAAA=")}
+.s3d-flat-dashboard__gallery-item:has(img[src$="villa-9-2.webp"]){background:center/cover url("data:image/webp;base64,UklGRkAEAABXRUJQVlA4IDQEAADQFwCdASpgAEgAPt1gqVCopSOiqbcZ6RAbiWUAyn+36zF0S3AzPWHtV6qrrEP6txzAn996ERSerZ3li3vzhVRcHWTeVRahP1y0EtsCTOwwzeaCuc/LHjb+UkoSRlrpfH32RxYEsWRQfsf8TUvGGBxg8wtuZRtULp3WvANqYjTkGcyv1w1CL9D35hQpmPspSHwl6CitcTSJ+qS9CzVwasMW+UkSmiy2F/sSyVPM5iX4Jsldf+OBm25a3E0Z7NQ5Ose6rRhST95AAP6/3BaU7QXQga9OM7zcfsgHnVLQhA05YaOIx4AO+FrvWFIjhj/IbMu0GX5EVhL5cIYKzQjTFhc0tMtUogmPBUatEArQR7K/J4JT42PIk2mmcT1pcp5jcfnOZgN8s4v8sbEmRnNY7aL6z0ScUc6QdpPMx9uZ8MiUnEsAkQnkQONSXyGu7IFb+8LyGXDPU+MtSN2UmIa3RSQkoKGz8nqFjdwhojwH1FOVWd6W3wJeTSTww/65lvALnbeqvuriwhvyinERXSU295i0HIJ/iKswMnbrwLedV6KFwugzAl5y8XtyAUsk2zckNZXb5fB4cpn3NUbzzIkRWF1R7NhICNOA/XYSYLnpyPV95Q1jc03jCGWdVkJaobVudtoLZlMLAS79paajrj5JHPik2mQEtsWIlx1ML5ynnLMDwFKHWiJdy0pNDCjhVY5+wkmXyKuv9GInng3nlbf4lJnez/g3ECf164p6syV4BnAS8IUYLz4tanbylofCxW/+1dYoJY1746/drprxg1FvSCgxkyYXP4++9oQzyERBOIxhVjegCy+9PYOtOnPUJS/weqQo4EUw1aGI+3gMr7DvGKa2C0uaUO3qgxm55Z6rBuaIfFuQToNv7Y2EiOf4kX2gDZPGv7ceFCH7TUnbQwpoY0Iy+If2sWEqJmnXzsQ1k7HETsr8OLnStnFLUFBBL5lTAWNsQHBJn1vVs9+8iQPOQkA7SZDhWTA3Q4T6ePrgdCHWn0p2shm0UcJrYncZqaE7QWFVpY9FAATTZJsXr5AIAbfcpt2RIkPlP4Aw/AgeYLWEeWGt+3kbmfhbAvNYq4BeAiQjzImL0uqqJX6R+0BwKk/TfoWBwpo4X9b1Y17s2SVvkGeFFAL8avmH7p5walPo7SBp0xhEopYaAevmEZZPI6liGTNH6qtsvM0Kaz5INAS19sUKoVrFxT49Z+Nqa+0eubIFhfcdUKrupTD5lw9IC3DDUOUBg7sMftY4j31LPijhlycBFF2uPuBDr2ogTfdbon2eO6wwCZyiSVzszV89Nju6uK96tz0xHAbuSIL9a4PLGBYi+DoummzsBkOLvH1ApiYs61Cuqe6kOCYK77JaE7OpszMltydvzkvAmh0XLYfN55oaY08iiF6zVyuihzbtbeJxj+uyaMjR4HoQicD0LkhpRAUAAA==")}
+.s3d-flat-dashboard__gallery-item:has(img[src$="villa-9-3.webp"]){background:center/cover url("data:image/webp;base64,UklGRugCAABXRUJQVlA4INwCAACQEQCdASpgAEgAPt1ep04opSOiK9Rt4RAbiWVrlV1KoRt2LURcqnZtKvcC1qvdkNqfGFl/Z1ZCdxzjfJNgjRlMAZQZcJ30SA0snARNWIkgrh4FWmTYuE2dnwpj/SnuRclp14kSa7saMXL1cjcGThIkP2uIXRScK6Zvvigv+jq7Dld/6nr3J5YQL/PLwImer3c724sJsAD9H3YIC7nrBauhqcE+bmXvCzVMgRxHsWXPoqWDJMnnnpmvb9Lrhzj1rBhXDQvmKhnSPnxCXX54MhVvDTZLGIYbellFcZ+xUnzBPZos/mJB6JcEubcpzzMmpvhus3OKa5to3JRhPuOU/pwT4Cx5z9cwGO/Uoiw8XK8M7gjWsZxPW4WXoRlQTsLO/wLDM4a4antBaTRTyoog3E7RTQftG7+YuQrFPfAeoPoyBo+facPPVHdRByqtfQsEVNSWxPRMZL8jmQsZhTcSSbJHFjLYGDR69KwAb8smGQGie+XDbnFM4totzRgZw5pHwiOC/ZasidztolfY/ggWLwNinQxMNUvZlYWEP6C4GFQeRgoTM4Hc9AjM+nSDObTGjYeXeJsGkGWW37/smoLiCCRQ5JK8awPQlEkRjbD4r7ZKPPSYMoB2Ehz60flSiWVke6/0k3xoLuR56yAURB44rpYqzJPv/4uxUh+9/lVbmZMcIRBgjn/lUix09iXBsxFZ+2PRuyyvbwl6VwDCyCug57p/Fy8eI5GLNlrdaZ1nMIsev9bMbfR2vWYbs1G6momlwIGHKoP5UMDGFplVS1dSHjHuV9iEbqvLPtzUGuNqQ+7TgV1XsJfXbChtQVSDVx2NKJ8K9RdTpsiZPHrUNIE8VR03IC5FfkFRXqUFbO/B3SvkdserFTn6JKE9uB1h5V2YHd1n0h3kb33bSmqNfBfxpEAkyeyK2xa6K1+lz0hovm67BXz9mGADd4wr3G0bDLk1+fbfaMnbcLF4MiEAAAA=")}
+.s3d-flat-dashboard__gallery-item:has(img[src$="villa-9-4.webp"]){background:center/cover url("data:image/webp;base64,UklGRqoCAABXRUJQVlA4IJ4CAAAQEQCdASpgAEgAPt1mqlGopSOio1VdCRAbiWcA0FpTJcx5GErlI5anotPaqSCynMzn0q1YyvOr/WIl1Yxe2DMYU871qkf/2jhzXh1xaU3D5A3OmD7Ai4Cgel96jtlB6bxZAYVXzN0BEs4fuP8DPuI3ssNvXJiLW7CYfjfi0cLDhK2k+l5lM4H5M/SvvQY/+xgAAP2zo8Iv2pmjXl5zl9/PYKBooZGFK0FRMW2M7Cf05YFAgw8368MZ8cgYkj/eQIwuCpzfq1oK0wBPPrc/to8am/+03uruEnoFj/ryqPwNJigCS/ozyMSbJDWVftYQ6jtN4dB8QZEPjHnAklqOa+IwrOk2jiAPRcw7BG3R6liyvn0oBVH8eMXkOMA74a0rwzMej+i0NLGKBcW3Eokc6vPU0Y14ooFvudnZU94ri6MxLr/jd6Aju0EnpFhl88SdscAkKZfL6fpONaya1gzBk/D76dr8MturFxPeCRCU/RahlnC+DnYZzYotWrE8wLYN0skO3rUpkIJwxuWjC61iyde6XhVX2Ws2XLTnuHWI7kNuw+Csa8KsW8nB8UOhlsfgkkzq9iAzrXiZ4r1TfIHmseT7bs+uWoLbFnuYBWmSjLjn16ilzV7VpaEoEBa69hv6Q82EApFfpRqG+4Elmg+mIvv7lNwhs4oSdnnAsIbPXFbR/h4FwTtavHvu5pnshOty0Ajb0K7aF12gT95lhU/fDaL6I68PAEwXJBjGTeScQtPfwqmVcuG9VMP5bttVyZrrB1gAoQeQKsSJE7/imYRGE2QSjwN5qFJiIjgSi1tBbaE3QqjTHvS00BLOuP+zuAviSK9HRkiMcT9zIbGUqAsc+Q9eh+VygsuFxSIJ13Tr1rfroWoYrTAzgzrAAJbrMgAA")}
+</style><script>(() => {
+  var _a;
+  const s = window.SWI;
+  const l = s.l, prefix = l === "de" ? "/" : "/" + l + "/";
+  const t = {
+    de: ["von", "Nach oben", "Links drehen", "Rechts drehen", "Menü", "Teilen", "Grundriss", "Tag und Abend", "Foto", "Villen", "Zurück", "Schliessen", "Vollbild", "Dach"],
+    fr: ["sur", "Haut de page", "Tourner à gauche", "Tourner à droite", "Menu", "Partager", "Plan", "Jour et soir", "Photo", "Villas", "Retour", "Fermer", "Plein écran", "Toit"],
+    it: ["su", "Torna su", "Ruota a sinistra", "Ruota a destra", "Menu", "Condividi", "Planimetria", "Giorno e sera", "Foto", "Ville", "Indietro", "Chiudi", "Schermo intero", "Tetto"],
+    en: ["of", "Back to top", "Rotate left", "Rotate right", "Menu", "Share", "Floor plan", "Day and evening", "Photo", "Villas", "Back", "Close", "Full screen", "Roof"]
+  }[l];
+  s.anteil = t[0];
+  s.neueAuswahl = { de: "Filter geändert", fr: "Filtres modifiés", it: "Filtri modificati", en: "Filters updated" }[l];
+  s.drehung = (blick, schritt, ziel, fertig, ms) => {
+    const anfang = blick.activeElem, min = blick.numberSlide.min;
+    const laenge = blick.numberSlide.max - min + 1;
+    const richtung = schritt === blick.changeNext ? 1 : -1;
+    const anzahl = ((ziel - anfang) * richtung + laenge) % laenge;
+    const dauer = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : anzahl * ms;
+    const start = performance.now();
+    let bild = 0, schritte = 0;
+    const weiter = (jetzt) => {
+      const faellig = dauer ? Math.min(anzahl, Math.floor(Math.max(0, jetzt - start) / ms)) : anzahl;
+      if (faellig > schritte) {
+        blick.activeElem = min + (anfang - min + (faellig - 1) * richtung + laenge) % laenge;
+        schritt();
+        schritte = faellig;
+      }
+      if (schritte === anzahl) fertig();
+      else bild = requestAnimationFrame(weiter);
+    };
+    bild = requestAnimationFrame(weiter);
+    return { stop: () => cancelAnimationFrame(bild) };
+  };
+  const details = {
+    de: ["Tag", "Abend", "Link zur Ansicht", "Gesamte Villa", "Gemeinsame Beispielansicht der Villen 5 und 7", "Die Aufteilung der Gesamtfläche ist in diesem Beispiel unvollständig.", "Die Wohnfläche entspricht der Gesamtfläche. Wie die Aussenfläche angerechnet wird, ist nicht angegeben.", "Zwei Schlafzimmer liegen auf der ersten Etage, vier auf der zweiten. Die Pläne zeigen sechs Bäder und zwei separate Gäste-WCs. Auf der obersten Etage befinden sich Fitnessraum, Spa und Terrasse.", "Beispielbilder für die Villen 4 und 5", "Link auswählen"],
+    fr: ["Jour", "Soir", "Lien vers la vue", "Villa entière", "Vue illustrative commune aux villas 5 et 7", "Dans cet exemple, la répartition de la surface totale est incomplète.", "La surface habitable correspond à la surface totale. Le mode de calcul de la surface extérieure n’est pas précisé.", "Deux chambres se trouvent au premier étage et quatre au deuxième. Les plans indiquent six salles de bains et deux WC invités séparés. Le dernier étage comprend une salle de sport, un spa et une terrasse.", "Images illustrant les villas 4 et 5", "Sélectionner le lien"],
+    it: ["Giorno", "Sera", "Link alla vista", "Intera villa", "Vista di esempio comune alle ville 5 e 7", "In questo esempio la ripartizione della superficie totale è incompleta.", "La superficie abitabile coincide con quella totale. Non è specificato come si calcola la superficie esterna.", "Due camere si trovano al primo piano e quattro al secondo. Le planimetrie indicano sei bagni e due servizi separati per gli ospiti. All’ultimo piano ci sono la palestra, la spa e la terrazza.", "Immagini di esempio delle ville 4 e 5", "Seleziona il link"],
+    en: ["Day", "Evening", "Link to this view", "Entire villa", "Shared example view for villas 5 and 7", "This example does not include a full breakdown of the total area.", "Living area and total area are the same. The figures do not specify how the outdoor area is counted.", "The first floor has two bedrooms and the second floor has four. The plans show six bathrooms and two separate guest toilets. The top floor has a gym, a spa and a terrace.", "Example images for villas 4 and 5", "Select link"]
+  }[l];
+  s.villaFuenf = details[7];
+  const villen = [3, 4, 5, 7, 9];
+  function auswahl() {
+    const q = new URLSearchParams(location.search), typ = q.get("type"), nr = Number(q.get("id")) - 1076;
+    if (typ === "flyby" && q.get("side") === "inside") {
+      const punkt = Number(q.get("controlPoint"));
+      return "aussen-" + (q.get("flyby") === "2" ? 7 : 5) + "-" + ([1, 30, 60, 90].includes(punkt) ? punkt : 1);
+    }
+    return typ === "flat" && villen.includes(nr) ? "villa-" + nr : typ === "plannings" ? "liste" : typ === "flyby" ? "blick-" + q.get("controlPoint") : "";
+  }
+  s.bildName = (index) => {
+    const ziel = auswahl();
+    return (ziel.startsWith("villa-") ? "Villa " + ziel.slice(-1) + " · " : "") + t[8] + " " + (Number(index) + 1);
+  };
+  function merke() {
+    const ziel = auswahl();
+    document.documentElement.toggleAttribute("data-ra-nah", ziel.startsWith("aussen-"));
+    document.documentElement.toggleAttribute("data-ra-blick", /^(blick|aussen)-/.test(ziel));
+    if (ziel !== "liste") filterSchliessen();
+    if (parent === window) return;
+    if (ziel) parent.postMessage({ rivesZiel: ziel }, "*");
+  }
+  const adresse = (ziel) => "https://swisseroo.ch" + prefix + "demo/rives-daveline/" + (ziel && ziel !== "blick-85" ? "#" + ziel : "");
+  s.rivesTeilen = async () => {
+    const ziel = auswahl(), url = adresse(ziel);
+    const text = "Rives d’Aveline" + (ziel.startsWith("villa-") ? " · Villa " + ziel.slice(-1) : "");
+    if (typeof navigator.share === "function") {
+      try {
+        await navigator.share({ url, title: text, text });
+        return;
+      } catch (e) {
+        if (e.name === "AbortError") return;
+      }
+    }
+    if (document.getElementById("ra-teilen")) return;
+    const dialog = document.createElement("dialog");
+    dialog.id = "ra-teilen";
+    dialog.setAttribute("aria-labelledby", "ra-titel");
+    dialog.innerHTML = '<h2 id="ra-titel"></h2><label><span></span><input readonly></label><button type="button"></button><button type="button"></button>';
+    dialog.querySelector("h2").textContent = text;
+    dialog.querySelector("span").textContent = details[2];
+    const feld = dialog.querySelector("input"), [wahl, zu] = dialog.querySelectorAll("button");
+    feld.value = url;
+    wahl.textContent = details[9];
+    wahl.onclick = () => {
+      feld.focus();
+      feld.select();
+    };
+    zu.textContent = t[11];
+    zu.onclick = () => dialog.close();
+    dialog.addEventListener("close", () => dialog.remove(), { once: true });
+    document.body.append(dialog);
+    dialog.showModal();
+    feld.select();
+  };
+  for (const event of ["load", "pushstate", "replacestate", "popstate"]) addEventListener(event, merke);
+  s.villen = t[9];
+  window.SWI_T.Found = { de: "Gefunden", fr: "Résultats", it: "Risultati", en: "Found" }[l];
+  s.verfuegbar = { de: "Im Beispiel ist diese Villa verfügbar.", fr: "Cette villa est disponible dans la démonstration.", it: "Questa villa è disponibile nella demo.", en: "This villa is available in the demo." }[l];
+  window.SWI_T.sold = window.SWI_T.Sold = { de: "Verkauft", fr: "Vendue", it: "Venduta", en: "Sold" }[l];
+  window.SWI_T["Clean up"] = { de: "Zurücksetzen", fr: "Réinitialiser", it: "Reimposta", en: "Reset" }[l];
+  s.keinTreffer = {
+    de: "Keine Villa passt zu dieser Auswahl. Ändern Sie die Fläche oder setzen Sie den Filter zurück.",
+    fr: "Aucune villa ne correspond à cette sélection. Modifiez la surface ou réinitialisez le filtre.",
+    it: "Nessuna villa corrisponde alla selezione. Modifichi la superficie o reimposti il filtro.",
+    en: "No villas match your selection. Change the floor area or reset the filter."
+  }[l];
+  window.SWI_T.UP = t[1];
+  window.SWI_T["Social Den"] = { de: "Gesellschaftszimmer", fr: "Salon", it: "Salotto", en: "Lounge" }[l];
+  window.SWI_T["Mansion #"] = "Villa #";
+  window.SWI_T["Family Room\\Study"] = l === "en" ? "Family room / study" : ((_a = window.SWI_T["Family Room\\Study"]) == null ? void 0 : _a.replace("\\", " / ")) || "Family room / study";
+  s.rundgang = (pfad) => {
+    const url = new URL(pfad, location.href);
+    if (/\/villa-0[57]\/$/.test(url.pathname)) url.searchParams.set("l", l);
+    return url.href;
+  };
+  addEventListener("click", (e) => {
+    var _a2, _b;
+    const start = (_b = (_a2 = e.target).closest) == null ? void 0 : _b.call(_a2, '[data-mobile-room-tour="open"]');
+    const bereich = start == null ? void 0 : start.closest(".s3d-villa__virtual-tour-iframe-wrap");
+    const bild = bereich == null ? void 0 : bereich.querySelector("iframe[data-ra-src]");
+    if (!bild) return;
+    if (!bild.dataset.raAktiv) {
+      bild.loading = "eager";
+      bild.dataset.raAktiv = "1";
+      bild.contentWindow.location.replace(bild.dataset.raSrc);
+    }
+    requestAnimationFrame(() => bereich.scrollIntoView({ block: "center", behavior: "instant" }));
+  }, true);
+  s.datenblatt = (id) => {
+    const n = Number(id) - 1076;
+    return villen.includes(n) ? "datenblatt/Villa-0" + n + "-" + l + ".pdf" : "";
+  };
+  const regeln = [
+    [".js-s3d__button-left", 2],
+    [".js-s3d__button-right", 3],
+    ["button.ButtonIconRight", 4],
+    ["[data-s3d-share]", 5],
+    [".js-s3d-ctr__theme label", 7],
+    ["button[data-s3d2-header-plannings]", 9],
+    [".s3d2-header__back-button:not([data-type])", 10],
+    [".swal2-close,.f-button[data-fancybox-close]", 11],
+    [".f-button[data-fullscreen-action]", 12]
+  ];
+  const klickbar = "div.js-s3d-nav__btn,.menu-dropdown-toggle,li.js-s3d-flat__3d-tour,.js-s3d-pl__list .s3d-card__middle,.js-s3d-ctr__theme label,.menu-header-close,.menu-nav > ul > .menu-nav-link:last-child,div.js-s3d-filter__close,div.js-s3d-pln__filter";
+  const grenzen = {
+    de: ["Mindestfläche in m²", "Höchstfläche in m²", "Filter"],
+    fr: ["Surface minimale en m²", "Surface maximale en m²", "Filtres"],
+    it: ["Superficie minima in m²", "Superficie massima in m²", "Filtri"],
+    en: ["Minimum area in m²", "Maximum area in m²", "Filters"]
+  }[l];
+  const filterSicht = new IntersectionObserver((eintraege) => {
+    for (const eintrag of eintraege) eintrag.target.inert = eintrag.intersectionRatio === 0;
+  }, { threshold: [0, 0.01] });
+  function filterSchliessen() {
+    var _a2, _b, _c;
+    (_a2 = document.querySelector(".js-s3d-filter.ra-offen")) == null ? void 0 : _a2.classList.remove("ra-offen");
+    (_b = document.getElementById("ra-filter")) == null ? void 0 : _b.setAttribute("aria-expanded", "false");
+    (_c = document.querySelector(".js-s3d-pln__filter")) == null ? void 0 : _c.setAttribute("aria-expanded", "false");
+  }
+  function filterKnopf() {
+    const karten = document.querySelector('.s3d-mobile .MobileFlybyController .MenuMobileButton[data-type="plannings"]');
+    const feld = document.querySelector(".js-s3d-filter");
+    const da = document.getElementById("ra-filter");
+    if (!karten || !feld || auswahl() !== "liste") {
+      if (da) {
+        filterSchliessen();
+        da.remove();
+      }
+      return;
+    }
+    if (da) return;
+    const taste = document.createElement("button");
+    taste.type = "button";
+    taste.id = "ra-filter";
+    taste.className = "MenuMobileButton MenuMobileButton--primary";
+    taste.setAttribute("aria-expanded", "false");
+    taste.textContent = grenzen[2];
+    karten.after(taste);
+    taste.onclick = () => {
+      var _a2;
+      const offen = feld.classList.toggle("ra-offen");
+      taste.setAttribute("aria-expanded", String(offen));
+      feld.inert = !offen;
+      if (offen) (_a2 = feld.querySelector(".Range__input")) == null ? void 0 : _a2.focus({ preventScroll: true });
+    };
+  }
+  const viewerTaste = ".js-s3d-pln__filter";
+  const schmal = () => matchMedia("(max-width:680px)").matches && document.documentElement.classList.contains("desktop");
+  addEventListener("pointerdown", (e) => {
+    var _a2, _b;
+    if (!((_b = (_a2 = e.target).closest) == null ? void 0 : _b.call(_a2, ".js-s3d-filter,#ra-filter," + viewerTaste))) filterSchliessen();
+  }, true);
+  addEventListener("click", (e) => {
+    var _a2, _b;
+    const taste = (_b = (_a2 = e.target).closest) == null ? void 0 : _b.call(_a2, viewerTaste), feld = document.querySelector(".js-s3d-filter");
+    if (!taste || !feld || !schmal()) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const offen = feld.classList.toggle("ra-offen");
+    taste.setAttribute("aria-expanded", String(offen));
+    feld.inert = !offen;
+  }, true);
+  addEventListener("click", (e) => {
+    var _a2, _b, _c;
+    if (!((_b = (_a2 = e.target).closest) == null ? void 0 : _b.call(_a2, ".js-s3d-filter.ra-offen .js-s3d-filter__close"))) return;
+    e.preventDefault();
+    e.stopPropagation();
+    filterSchliessen();
+    (_c = document.getElementById("ra-filter")) == null ? void 0 : _c.focus({ preventScroll: true });
+  }, true);
+  const markiere = (el, text) => {
+    if (text && !el.getAttribute("aria-label")) el.setAttribute("aria-label", text);
+  };
+  let gross = false;
+  function groesse() {
+    const jetzt = !!document.querySelector(".vr-popup.ra-gross iframe,iframe.ra-gross");
+    if (gross === jetzt) return;
+    gross = jetzt;
+    if (parent !== window) parent.postMessage({ rivesGross: gross }, "*");
+  }
+  document.addEventListener("rivesgroesse", groesse);
+  function pflege() {
+    var _a2, _b, _c, _d, _e, _f;
+    if (gross) groesse();
+    const ziel = auswahl(), nah = ziel.startsWith("aussen-");
+    const nr = ziel.startsWith("villa-") ? Number(ziel.slice(-1)) : null;
+    const text = (el, wert) => {
+      if (el.textContent !== wert) el.textContent = wert;
+    };
+    const kontakt = nr && document.querySelector(".s3d-villa__contact__content");
+    if (kontakt) {
+      const titel = kontakt.querySelector(".s3d-villa__contact__intro__title");
+      if (titel) text(titel, { de: "Fragen zu Villa ", fr: "Questions sur la villa ", it: "Domande su Villa ", en: "Questions about Villa " }[l] + nr + (l === "fr" ? " ?" : "?"));
+      for (const a of kontakt.querySelectorAll('a[href="tel:"],a[href="mailto:"]')) {
+        if (!a.textContent.trim()) a.remove();
+      }
+      const feld = (_a2 = kontakt.querySelector(".s3d-villa__contact__form")) == null ? void 0 : _a2.parentElement;
+      if (feld && !kontakt.querySelector(".ra-anfrage")) {
+        const knopf = document.createElement("button");
+        knopf.type = "button";
+        knopf.className = "ra-anfrage";
+        knopf.dataset.en = "Inquire now";
+        knopf.textContent = { de: "Jetzt anfragen", fr: "Demander des informations", it: "Richiedi informazioni", en: "Enquire now" }[l];
+        feld.append(knopf);
+      }
+    }
+    document.documentElement.toggleAttribute("data-ra-nah", nah);
+    document.documentElement.toggleAttribute("data-ra-blick", /^(blick|aussen)-/.test(ziel));
+    filterKnopf();
+    let hinweis = document.getElementById("ra-ansicht");
+    if (nah) {
+      if (!hinweis) {
+        hinweis = document.createElement("div");
+        hinweis.id = "ra-ansicht";
+        document.body.append(hinweis);
+      }
+      text(hinweis, "Villa " + ziel.split("-")[1] + " · " + details[4]);
+    } else hinweis == null ? void 0 : hinweis.remove();
+    for (const el of document.querySelectorAll("[data-mobile-theme-switcher]")) {
+      const abend = el.dataset.mobileThemeSwitcher === "dark";
+      markiere(el, details[+abend]);
+      el.setAttribute("aria-pressed", String(el.classList.contains("active")));
+    }
+    const info = document.querySelector(".s3d-villa__floor-explication-screen-info");
+    if (nr && info) {
+      if (!info.querySelector(".ra-gesamt")) {
+        const b = document.createElement("strong");
+        b.className = "ra-gesamt";
+        b.textContent = details[3];
+        info.prepend(b);
+      }
+      const alt = info.querySelector(".ra-flaeche");
+      if (nr === 4) alt == null ? void 0 : alt.remove();
+      else {
+        const el = alt || document.createElement("p");
+        el.className = "ra-flaeche";
+        text(el, details[[5, 7].includes(nr) ? 6 : 5]);
+        if (!alt) info.append(el);
+      }
+    }
+    const galerie = document.querySelector(".s3d-flat-dashboard__gallery-button");
+    if (galerie && [4, 5].includes(nr) && !galerie.querySelector(".ra-fotos")) {
+      const el = document.createElement("small");
+      el.className = "ra-fotos";
+      el.textContent = details[8];
+      galerie.append(el);
+    }
+    if (nr) for (const bild of document.querySelectorAll(".fancybox__slide[index] img")) {
+      const alt = s.bildName(bild.closest("[index]").getAttribute("index"));
+      if (bild.alt !== alt) bild.alt = alt;
+    }
+    const start = document.getElementById("rives-start");
+    if (start && !start.dataset.bereit && document.querySelector(".s3d__svg__active,body[data-type=flat] .s3d-flat-dashboard,body[data-type=plannings] .js-s3d-card")) {
+      let freigeben2 = function() {
+        if (!start.isConnected) return;
+        const blende = document.querySelector(".js-fs-preloader");
+        const areal = auswahl() === "blick-85";
+        const verdeckt = areal && !document.elementsFromPoint(innerWidth / 2, innerHeight / 2).some((el) => el.closest(".js-s3d__wrapper__canvas"));
+        if (((blende == null ? void 0 : blende.offsetHeight) || verdeckt) && performance.now() < ende) requestAnimationFrame(freigeben2);
+        else start.remove();
+      };
+      var freigeben = freigeben2;
+      start.dataset.bereit = "1";
+      const ende = performance.now() + 2500;
+      requestAnimationFrame(freigeben2);
+    }
+    for (const [css, i] of regeln) for (const el of document.querySelectorAll(css)) markiere(el, t[i]);
+    for (const el of document.querySelectorAll(".js-s3d-filter")) filterSicht.observe(el);
+    for (const el of document.querySelectorAll(".menu-header-close,.js-s3d-filter__close")) markiere(el, t[11]);
+    for (const el of document.querySelectorAll(".Range")) {
+      el.querySelectorAll(".Range__input").forEach((feld, i) => markiere(feld, grenzen[i]));
+      for (const linie of el.querySelectorAll(".irs-line")) linie.tabIndex = -1;
+    }
+    for (const el of document.querySelectorAll('.MenuMobileButton[data-type="plannings"]')) markiere(el, t[9]);
+    for (const el of document.querySelectorAll("[data-mobile-navigation-menu-close]")) {
+      el.setAttribute("role", "button");
+      el.tabIndex = 0;
+      markiere(el, t[11]);
+    }
+    for (const el of document.querySelectorAll('video[class*="js-s3d__video-flyby"]')) el.tabIndex = -1;
+    for (const el of document.querySelectorAll("button.s3d2-header__nav-button")) el.tabIndex = el.classList.contains("active") ? -1 : 0;
+    for (const el of document.querySelectorAll(klickbar)) {
+      el.setAttribute("role", "button");
+      el.tabIndex = 0;
+    }
+    for (const a of document.querySelectorAll('li.js-s3d-flat__3d-tour[data-href*="villa-0"]')) {
+      const url = s.rundgang(a.dataset.href);
+      if (url !== a.dataset.href) a.dataset.href = url;
+    }
+    for (const i of document.querySelectorAll('iframe[src*="villa-0"],iframe[data-ra-src]')) {
+      const nr2 = (_b = /villa-0([57])/.exec(i.dataset.raSrc || i.src)) == null ? void 0 : _b[1];
+      if (nr2) {
+        i.title = "Rives d’Aveline · Villa " + nr2;
+        i.allowFullscreen = true;
+      }
+    }
+    const villa = (_c = document.querySelector(".s3d2-header__nav-button[data-type=flat].active")) == null ? void 0 : _c.textContent.trim();
+    for (const img of document.querySelectorAll("[data-flat-explication-image]")) {
+      const etage = ((_d = document.querySelector("[data-flat-explication-title]")) == null ? void 0 : _d.innerText) || "";
+      img.alt = [villa, t[6], etage].filter(Boolean).join(" · ");
+    }
+    for (const [i, img] of document.querySelectorAll(".s3d-flat-dashboard img,.s3d-card img").entries()) {
+      const quelle = ((_f = (_e = img.closest(".s3d-card")) == null ? void 0 : _e.querySelector(".s3d-card__middle")) == null ? void 0 : _f.textContent.trim()) || villa;
+      if (quelle && !img.dataset.raFoto && !img.hasAttribute("data-flat-explication-image")) {
+        img.dataset.raFoto = "1";
+        img.alt = quelle + " · " + t[8] + (img.closest(".s3d-card") ? "" : " " + (i + 1));
+      }
+    }
+    for (const a of document.querySelectorAll('a.s3d-villa__contact-location-intro-item__social-item[href^="https://"]')) {
+      if (!/^https:\/\/(?:www\.)?(facebook|twitter)\.com\//.test(a.href)) continue;
+      const u = new URL(a.href);
+      const key = u.hostname.endsWith("facebook.com") ? "u" : "url";
+      const nr2 = Number(new URLSearchParams(location.search).get("id")) - 1076;
+      u.searchParams.set(key, adresse(villen.includes(nr2) ? "villa-" + nr2 : ""));
+      if (a.href !== u.href) a.href = u.href;
+      a.rel = "noopener noreferrer";
+      markiere(a, t[5] + " · " + u.hostname);
+    }
+    for (const a of document.querySelectorAll(".s3d2-header__logo")) {
+      a.href = "https://swisseroo.ch" + prefix;
+      a.target = "_top";
+      markiere(a, "Swisseroo");
+    }
+  }
+  addEventListener("keydown", (e) => {
+    var _a2, _b, _c, _d, _e, _f, _g;
+    if (e.key === "Escape" && document.querySelector(".js-s3d-filter.ra-offen")) {
+      e.preventDefault();
+      e.stopPropagation();
+      filterSchliessen();
+      (_a2 = document.getElementById("ra-filter")) == null ? void 0 : _a2.focus({ preventScroll: true });
+      return;
+    }
+    if ([" ", "Enter"].includes(e.key) && ((_c = (_b = e.target).matches) == null ? void 0 : _c.call(_b, "[data-mobile-navigation-menu-close]"))) {
+      e.preventDefault();
+      e.target.click();
+      return;
+    }
+    const menue = document.querySelector(".menu-wrap.active");
+    if (menue && !document.querySelector("dialog[open],.vr-popup iframe,.swal2-container,.fancybox__container")) {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        e.stopPropagation();
+        (_d = menue.querySelector(".menu-header-close")) == null ? void 0 : _d.click();
+        (_e = document.querySelector("button.ButtonIconRight")) == null ? void 0 : _e.focus({ preventScroll: true });
+        return;
+      }
+      if (e.key === "Tab") {
+        const tasten = [...menue.querySelectorAll("[role=button],button,a[href]")].filter((el) => el.tabIndex >= 0 && el.offsetWidth && el.offsetHeight && getComputedStyle(el).visibility === "visible");
+        const i = tasten.indexOf(e.target);
+        if (tasten.length && (i === -1 || (e.shiftKey ? !i : i === tasten.length - 1))) {
+          e.preventDefault();
+          (e.shiftKey ? tasten.at(-1) : tasten[0]).focus();
+          return;
+        }
+      }
+    }
+    if (e.repeat || ![" ", "Enter"].includes(e.key) || !((_g = (_f = e.target).matches) == null ? void 0 : _g.call(_f, klickbar))) return;
+    e.preventDefault();
+    e.target.click();
+  }, true);
+  let laeuft = false;
+  addEventListener("load", () => setTimeout(() => {
+    var _a2;
+    return (_a2 = document.getElementById("rives-start")) == null ? void 0 : _a2.remove();
+  }, 2500));
+  new MutationObserver(() => {
+    if (laeuft) return;
+    laeuft = true;
+    requestAnimationFrame(() => {
+      laeuft = false;
+      pflege();
+    });
+  }).observe(document.body || document.documentElement, { childList: true, subtree: true });
+})();
+</script></head>
+<body class="flat-page" id="flat-page"><div id="rives-start" role="status"><span>Rives d’Aveline</span></div>
 <div class="header-lang-wrap">
     <ul class="lang header-lang">
                         <li class="header-lang__item header-lang__item--active" data-animate-links style="pointer-events: none">

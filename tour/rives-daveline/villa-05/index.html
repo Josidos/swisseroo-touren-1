@@ -74,8 +74,7 @@ body{--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: 
 <meta name="msapplication-TileImage" content="../visits/wp-content/uploads/2024/07/cropped-favicon-32x32-1.png" />
 <style>
   .dev-logo, [data-dev-logo], .smarto_logo, .trp_logo, .w-footer__mark,
-  a[href*="smarto.agency"], a[href*="therenderpros"], a[href*="dorapuig"],
-  a[href*="dora.puig"], a[href*="wa.me/"], a[href*="api.whatsapp.com"],
+  a[href*="smarto.agency"], a[href*="therenderpros"], a[href*="wa.me/"], a[href*="api.whatsapp.com"],
   a[href*="ascentastudio.com"], a[href*="watsi.ai"], a[href^="mailto:"], a[href^="tel:"] {display:none!important}
   .w-footer__brand{text-transform:none!important}
   .marca{text-transform:uppercase}
@@ -86,82 +85,469 @@ body{--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: 
   .ss-contact button{position:absolute;inset:6px 9px auto auto;cursor:pointer;border:0;background:transparent;color:inherit;font-size:21px}
   .ss-contact b{display:block;font:32px/1.6 Georgia,serif}
   @media(max-width:560px){header .partido{font-size:9px;letter-spacing:.02em;max-width:47vw}header .marca{font-size:11px;letter-spacing:.08em}}
-</style><script>(function onPage({title,company,person,key}) {
-  const fisher=key==='3d';
-  const pairs=[
-    [/\b(?:The )?Mansions? on Fisher Island\b|The Mansions\b|(?:on )?Fisher Island\b/gi,title],
-    [/Dora\s*Puig|David[- ]Emmanuel Cohen|Valeria\b/gi,person],
-    [/The Render Pros|Vexos|Smarto(?:range)?(?:\.agency)?|(?:Omnya Lab|Ascenta Studio)|Watsi(?:\.ai)?|Lynam Up Media|Portuondo Perotti|ASR Construction/gi,company],
-    [/Founder\s*\/\s*Principal Broker|CEO & Developer/gi,company],
-    [/(?:info@dorapuig\.com|www\.mansionsonfisher\.com|\+?1?\s*\(?305\)?\s*613[-. ]2118)/gi,''],
-    [/The Landmark (?:Reserve|Tijuana)|The Solenne|The Park Toreo(?: Residencial)?|360 Hip[oó]dromo/gi,title],
-    [/\b(?:powered by|website by|developed by|designed by)\s*$/i,'']
+</style><script>(function onPage({ title, company, person, key }) {
+  const fisher = key === "3d";
+  const pairs = [
+    [/\b(?:The )?Mansions? on Rives d’Aveline\b|The Mansions\b|(?:on )?Rives d’Aveline\b/gi, title],
+    [/Valeria\b/gi, person],
+    [/The Render Pros|Vexos|Smarto(?:range)?(?:\.agency)?|(?:Omnya Lab|Ascenta Studio)|Watsi(?:\.ai)?|Lynam Up Media|Portuondo Perotti|ASR Construction/gi, company],
+    [/Founder\s*\/\s*Principal Broker|CEO & Developer/gi, company],
+    [/(?:www\.mansionsonfisher\.com|\+?1?\s*\(?305\)?\s*613[-. ]2118)/gi, ""],
+    [/The Landmark (?:Reserve|Tijuana)|The Solenne|The Park Toreo(?: Residencial)?|360 Hip[oó]dromo/gi, title],
+    [/\b(?:powered by|website by|developed by|designed by)\s*$/i, ""]
   ];
-  const clean = str => pairs.reduce((s,[exp,to])=>s.replace(exp,()=>to),str);
-  const update = node => {
-    if(node.nodeType===3){
-      if(!node.parentElement || /^(?:STYLE|SCRIPT|NOSCRIPT|CODE|TEXTAREA)$/.test(node.parentElement.tagName))return;
-      if(node.parentElement.tagName==='TITLE'){
-        const desired=title+' · '+company;
-        if(node.data!==desired)node.data=desired;
-      }else if(node.data.length<=4600){
-        const next=clean(node.data);
-        if(next!==node.data)node.data=next;
+  const clean = (str) => pairs.reduce((s, [exp, to]) => s.replace(exp, () => to), str);
+  const update = (node) => {
+    if (node.nodeType === 3) {
+      if (!node.parentElement || /^(?:STYLE|SCRIPT|NOSCRIPT|CODE|TEXTAREA)$/.test(node.parentElement.tagName)) return;
+      if (node.parentElement.tagName === "TITLE") {
+        const desired = title + " · " + company;
+        if (node.data !== desired) node.data = desired;
+      } else if (node.data.length <= 4600) {
+        const next = clean(node.data);
+        if (next !== node.data) node.data = next;
       }
       return;
     }
-    if(node.nodeType!==1)return;
-    for (const prop of ['title','alt','aria-label','placeholder']){
-      const val=node.getAttribute(prop);
-      if(val && val!==clean(val))node.setAttribute(prop,clean(val));
+    if (node.nodeType !== 1) return;
+    for (const prop of ["title", "alt", "aria-label", "placeholder"]) {
+      const val = node.getAttribute(prop);
+      if (val && val !== clean(val)) node.setAttribute(prop, clean(val));
     }
-    if(node.matches('a[href]')){
-      const raw=node.getAttribute('href');
-      if(/^(?:tel:|mailto:)|(?:smarto\.agency|therenderpros\.com|dorapuig|dora\.puig|ascentastudio\.com|watsi\.ai|wa\.me\/|api\.whatsapp\.com)/i.test(raw)){
-        node.style.setProperty('display','none','important');
-        node.removeAttribute('href');
+    if (node.matches("a[href]")) {
+      const raw = node.getAttribute("href");
+      if (/^(?:tel:|mailto:)|(?:smarto\.agency|therenderpros\.com|ascentastudio\.com|watsi\.ai|wa\.me\/|api\.whatsapp\.com)/i.test(raw)) {
+        node.style.setProperty("display", "none", "important");
+        node.removeAttribute("href");
       }
     }
-    if(fisher && node.matches('form'))node.style.setProperty('display','none','important');
+    if (fisher && node.matches("form")) node.style.setProperty("display", "none", "important");
   };
-  const visit = node => {
+  const visit = (node) => {
     update(node);
-    if(node.nodeType!==1 || /^(?:STYLE|SCRIPT|SVG|CANVAS)$/i.test(node.tagName))return;
-    const tree=document.createTreeWalker(node,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT);
-    while(tree.nextNode())update(tree.currentNode);
+    if (node.nodeType !== 1 || /^(?:STYLE|SCRIPT|SVG|CANVAS)$/i.test(node.tagName)) return;
+    const tree = document.createTreeWalker(node, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+    while (tree.nextNode()) update(tree.currentNode);
   };
-  const watch=new MutationObserver(rows=>{
-    for(const rec of rows){
-      if(rec.type==='childList'){for(const n of rec.addedNodes)visit(n)}
-      else update(rec.target);
+  const watch = new MutationObserver((rows) => {
+    for (const rec of rows) {
+      if (rec.type === "childList") {
+        for (const n of rec.addedNodes) visit(n);
+      } else update(rec.target);
     }
   });
-  watch.observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['href','alt','title','aria-label','placeholder']});
-  const show=()=>{
-    let d=document.querySelector('dialog.ss-contact');
-    if(!d){
-      d=document.createElement('dialog');
-      d.className='ss-contact';
-      const t=document.createElement('b');t.textContent=company;
-      const close=document.createElement('button');close.textContent='×';close.setAttribute('aria-label','Close');
-      close.onclick=()=>d.close();
-      d.addEventListener('click',ev=>{if(ev.target===d)d.close()});
-      d.append(close,t,document.createTextNode(person));document.body.append(d);
+  watch.observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["href", "alt", "title", "aria-label", "placeholder"] });
+  const show = () => {
+    let d = document.querySelector("dialog.ss-contact");
+    if (!d) {
+      d = document.createElement("dialog");
+      d.className = "ss-contact";
+      const t = document.createElement("b");
+      t.textContent = company;
+      const close = document.createElement("button");
+      close.textContent = "×";
+      close.setAttribute("aria-label", "Close");
+      close.onclick = () => d.close();
+      d.addEventListener("click", (ev) => {
+        if (ev.target === d) d.close();
+      });
+      d.append(close, t, document.createTextNode(person));
+      document.body.append(d);
     }
-    if(!d.open)d.showModal();
+    if (!d.open) d.showModal();
   };
-  document.addEventListener('click',event=>{
-    if(!(event.target instanceof Element))return;
-    const b=event.target.closest('button,a,[role="button"],[data-open-menu],li');
-    const s=(b?.textContent||'').trim();
-    const contact=fisher && /^(?:about us|contact|inquire now|brochure|video|home)$/i.test((event.target.textContent||'').trim());
-    if(contact||b?.classList.contains('register')||/whatsapp|(?:^|\s)wa\.me\//i.test(s+' '+(b?.getAttribute('aria-label')||''))){
-      event.preventDefault();event.stopImmediatePropagation();
-      if(contact && event.target.textContent.trim().toLowerCase()==='home'){location.assign('/');return}
+  document.addEventListener("click", (event) => {
+    if (!(event.target instanceof Element)) return;
+    const b = event.target.closest('button,a,[role="button"],[data-open-menu],li');
+    const s = ((b == null ? void 0 : b.textContent) || "").trim();
+    const contact = fisher && /^(?:about us|contact|inquire now|brochure|video|home)$/i.test((event.target.textContent || "").trim());
+    if (contact || (b == null ? void 0 : b.classList.contains("register")) || /whatsapp|(?:^|\s)wa\.me\//i.test(s + " " + ((b == null ? void 0 : b.getAttribute("aria-label")) || ""))) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      if (contact && event.target.textContent.trim().toLowerCase() === "home") {
+        location.assign("/");
+        return;
+      }
       show();
     }
-  },true);
-})({"title":"Rives d’Aveline","company":"Swisseroo","person":"Joss Schürmann","key":"3d"})</script></head>
+  }, true);
+})({ "title": "Rives d’Aveline", "company": "Swisseroo", "person": "", "key": "3d" });
+</script><style>/* Mindestgrössen für die Villen, unabhängig vom globalen Seitenrahmen. */
+html body .s3d-flat-dashboard__status-label.ra-frei { color:#fff !important; background:#005c51 !important; }
+html body .s3d-flat-dashboard__status-label.ra-belegt { color:#fff !important; background:#643548 !important; }
+html body .horizontal-mob-curtain { display:none !important; }
+html body :is(#resetFilter,[data-switch-filter-view-type],.aboutUs-layout-close,.form--popup__contacts,.aboutUs-manager__link,.s3d-card__right-bottom-button) { min-width:44px !important; min-height:44px !important; }
+#rives-start { position:fixed; inset:0; z-index:100000; pointer-events:none; background:#292632 url("vorschau/areal.webp") center/cover no-repeat; }
+#rives-start span { position:absolute; bottom: max(28px, env(safe-area-inset-bottom)); left:24px; font:19px/1.4 Georgia,serif; background:#17141f; padding:9px 16px; border-radius:6px; color:white; }
+#rives-start span::after { display:inline-block; content:"…"; }
+/* Gleicher Bildausschnitt bis zum ersten geladenen Drehbild. Nur am Startpunkt. */
+html body .js-s3d__wrapper__canvas:has(.flyby__1__outside__85.s3d__svg__active) {
+  background: url("vorschau/areal.webp") center/cover no-repeat;
+}
+html body .s3d2-header__logo { color: #fff !important; background:none !important; display:flex; align-items:center; justify-content:center; text-decoration:none !important; width:100px; margin:0; }
+html body .s3d2-header__logo > * { display:none !important; }
+html body .s3d2-header__logo::after { content:"Rives d’Aveline"; font:13px/1.1 Georgia,serif; white-space:nowrap; }
+html body .s3d2-header__logo:only-child { max-width:100%; }
+/* Beim Scrollen hinter der Leiste dürfen Zimmernamen und Pläne nicht durchscheinen. */
+html:not([data-ra-blick]) body :is(.s3d2-header, .ButtonIconLeft--dark, .IconButton--dark, .ButtonIconRight--dark) {
+  background-color:#29363c !important; color:#fff !important;
+}
+html body :is(.vr-popup__close,.panorama-navigation button,.flat-levels-slider__nav,.faq-button,.corner-group #fullscreen,.s3d-smarto-tours__accelerometer-toggle) { min-width:44px !important; min-height:44px !important; }
+html body .corner-group { right:62px !important; }
+html body .vr-popup.ra-gross { padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+html body .vr-popup.ra-gross .vr-popup__content { border-radius:0; }
+html body .s3d-villa__virtual-tour-iframe-wrap iframe.ra-gross {
+  position:fixed; inset:0; margin:0; padding:0; border:0; z-index:1001;
+  max-width:none; max-height:none; width:100%; height:100%;
+}
+html body .vr-popup.ra-gross .vr-popup__close { right:calc(8px + env(safe-area-inset-right)); top:calc(12px + env(safe-area-inset-top)); }
+html body :is(.corner-group #fullscreen,.s3d-smarto-tours__nav-button)[aria-pressed=true] { box-shadow:inset 0 0 0 3px #00655c; }
+html body svg[data-faq-close] { width:44px !important; height:44px !important; }
+html body .faq-popup-content { max-height:100dvh; overflow:auto; background:#fafbfe; }
+html body .faq-popup-content__text { color:#364350; font-size:14px; }
+html body .faq-popup-content__title { padding-inline:32px; }
+html body .faq-popup :focus-visible { outline:3px solid #14589c !important; outline-offset:-4px; }
+@media (pointer:coarse) {
+  html body .faq-popup-content__part > svg { display:none; }
+  html body .faq-popup-content__part { overflow-wrap:anywhere; }
+}
+@media (pointer:coarse) and (max-width:480px) {
+  html body .faq-popup-content__part { width:100%; margin-bottom:12px; }
+  html body .faq-popup-content__subtitle { font-size:15px; }
+}
+html body .panorama-navigation { max-width:calc(100% - 182px); }
+html body .panorama-navigation button { flex-shrink:0; }
+/* Am Computer jeden Raum in Namensbreite zeigen, bei Platzmangel auf eine zweite Zeile. */
+@media (min-width:1025px) {
+  html body .panorama-navigation { flex-wrap:wrap; }
+  html body .panorama-navigation button { width:auto; }
+}
+html body div.pnlm-tooltip:not(.pnlm-info) span {
+  width:max-content !important; box-sizing:border-box; white-space:normal !important;
+  translate:var(--ra-x,0) 0; min-height:44px; font-size:12px !important; max-width:calc(100vw - 20px);
+  transition:background-color .2s !important;
+}
+html body .flat-levels-slider__nav { display:flex; align-items:center; justify-content:center; }
+html body .flat-levels-slider { min-width:205px; }
+html body .s3d-villa__contact__content {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:center;
+  gap:20px; margin-inline:auto; max-width:1150px; padding-block:24px;
+  border-block:1px solid #c4cdca;
+}
+html body .s3d-villa__contact__content__column { width:100%; }
+html body .s3d-villa__contact__intro { align-items:center; text-align:center; gap:12px; }
+html body .s3d-villa__contact__intro__title { padding:0; font-size:clamp(19px,2vw,26px); }
+html body .s3d-villa__contact__intro__img { margin:0; max-width:242px; }
+html body .s3d-villa__contact__manager { margin-top:0; }
+html body .s3d-villa__contact__manager__img-wrap { width:56px; margin:0 0 10px; order:-1; }
+html body .s3d-villa__contact__manager__title { color:#394a47; font-size:14px; }
+@media (max-width:768px) {
+  html body .s3d-villa__contact__content { grid-template-columns:minmax(0,1fr); }
+  html body .s3d-villa__contact__manager__name { font-size:18px; }
+}
+html body .s3d-villa__contact__content__column:has(> .ra-anfrage) { display:flex; justify-content:center; }
+html body button.ra-anfrage {
+  display:inline-flex; align-items:center; justify-content:center; max-width:100%;
+  min-height:48px; padding:12px 22px; border:0; border-radius:12px; background:#173731;
+  color:white; font:500 16px/1.3 system-ui,sans-serif; cursor:pointer;
+}
+html body button.ra-anfrage:is(:hover,:focus-visible) { background:#005c51; }
+html body button.ra-anfrage:focus-visible { outline:3px solid #134e91; outline-offset:4px; }
+@media (max-height:460px) and (max-width:480px) {
+  html body .flat-plan { --flat-plan-scale:.28; }
+  html body .flat-levels-slider { left:auto; right:4px; bottom:58px; }
+}
+@media (max-height:340px) and (min-width:481px) {
+  html body .flat-plan { --flat-plan-scale:.32; }
+  html body .flat-levels-slider { top:74px; bottom:auto; }
+}
+@media (max-height:400px) and (min-width:769px) {
+  html body .s3d-villa__virtual-tour-wrap { padding-top:64px; gap:84px; }
+  html body .s3d-villa__floor__title { font-size:36px; letter-spacing:-.6px; }
+}
+@media(max-width:768px){
+  html body .s3d-villa__floor__title { flex:1 1 auto; min-width:0; font-size:clamp(22px,6.9vw,40px); line-height:1.15; overflow-wrap:anywhere; }
+  html body .s3d-smarto-tours__navbar { bottom:64px; max-height:min(44svh,calc(100svh - 116px)); }
+}
+@media(max-width:1024px) {
+  html body .panorama-navigation { min-height:52px; max-width:calc(100% - 174px); }
+  html body .panorama-navigation::after { top:18px; }
+  html body .panorama-navigation.active { max-height:65svh; overflow:auto; }
+}
+@media(max-width:379px) {
+  html body .s3d2-header__logo { max-width:66px; }
+  html body .s3d2-header__logo::after { white-space:normal; text-align:center; font-size:13px; }
+  html body button.ButtonIconLeft.ButtonIconLeft--dark { padding-inline:5px !important; white-space:nowrap; }
+  html body button.ButtonIconLeft.ButtonIconLeft--dark span { font-size:12px !important; white-space:nowrap; }
+  html body button.ButtonIconLeft.ButtonIconLeft--dark svg { display:none !important; }
+}
+html body :is(button.ButtonIconLeft, button.ButtonIconRight, button.ButtonWithoutIcon, button.IconButton, .s3d2-header__back-button, .s3d2-header__nav-button, .s3d2-header__logo, .s3d-filter .Link, .s3d-ctr__theme label, .menu-nav-link, .menu-dropdown-toggle, .menu-nav-link .js-s3d-nav__btn, .s3d-villa__contact-location-intro-item__social-item, .f-button, .swal2-close, .s3d-smarto-tours__nav-button, .s3d-smarto-tours button) {
+  box-sizing: border-box;
+  min-height: 44px !important;
+  min-width: 44px !important;
+}
+html body :is(.menu-nav-link .js-s3d-nav__btn,.s3d-filter .Link, .js-s3d-ctr__theme label, .menu-dropdown-toggle) {
+  display: flex;
+  align-items: center;
+}
+html body .s3d-villa__contact-location-intro-item__social-item { justify-content: center; }
+html body :focus-visible { outline: 3px solid #ffb37a !important; outline-offset: -3px !important; box-shadow: inset 0 0 0 5px #17141f !important; }
+html body .s3d-villa__floor-explication-screen-table__title { overflow-wrap: break-word; }
+html body .s3d-card__middle { cursor: pointer; min-height: 44px; }
+html body :is(.MenuMobileButton,.menu-header-close,.menu-header-close-elem-wrapper,.Range__input) { min-width:44px !important; min-height:44px !important; box-sizing:border-box; }
+html body .menu-header-close-elem-wrapper { display:flex; align-items:center; justify-content:center; }
+html body :is([role=button],button,a,input) { scroll-margin-block:82px 64px; }
+html body .swal2-popup { max-width: calc(100vw - 28px); }
+html body .swal2-container .swal2-title { overflow-wrap: anywhere; }
+#ra-teilen { margin:auto; padding:24px; width:min(440px,94vw); max-height:94svh; border:0; border-radius:14px; background:white; color:#17141f; font:16px/1.4 system-ui,sans-serif; }
+#ra-teilen::backdrop { background:#17141f99; }
+#ra-teilen h2 { font-size:21px; margin:0 0 12px; }
+#ra-teilen input { width:100%; border:1px solid #5d5868; font:inherit; padding:9px; margin:4px 0 12px; min-height:44px; }
+#ra-teilen button { margin:4px 8px 0 0; padding:10px 12px; font:inherit; color:white; background:#17141f; border-radius:8px; min-height:44px; }
+.ra-gesamt,.ra-flaeche { display:block; width:100%; text-align:left; color:#312c3a; font:15px/1.45 system-ui,sans-serif; }
+.ra-gesamt { font-weight:600; margin-bottom:8px; }
+.ra-flaeche { margin:10px 0; }
+html[data-ra-nah] body :is(.js-s3d-ctr__theme,[data-mobile-theme-switcher]) { display:none !important; }
+#ra-ansicht { pointer-events:none; position:fixed; z-index:3; top:86px; left:50%; transform:translateX(-50%); width:max-content; max-width:94vw; padding:7px 12px; border-radius:6px; background:#17141fee; color:#fff; font:14px/1.32 system-ui,sans-serif; text-align:center; }
+html body .s3d-flat-dashboard__gallery-button:has(.ra-fotos) { flex-wrap:wrap; justify-content:center; height:auto !important; padding-block:8px; max-width:calc(100vw - 32px); row-gap:2px; }
+.ra-fotos { display:block; width:100%; font:12px/1.35 system-ui,sans-serif; white-space:normal; text-align:center; }
+html body .s3d-villa__virtual-tour-iframe-wrap:has([data-ra-src]) {
+  scroll-margin-block:78px 0;
+  min-height:0 !important;
+  max-height:calc(100svh - 84px) !important;
+  background:#24212d url("vorschau/areal.webp") center/cover no-repeat;
+}
+html body .s3d-villa__virtual-tour-iframe-wrap:has([data-ra-src*="villa-07"]) { background-image:url("vorschau/villa-7-0.webp"); }
+html body iframe[data-ra-src]:not(.ra-gross):not(:fullscreen) { max-height:calc(100svh - 84px) !important; }
+html body iframe[data-ra-src]:not([data-ra-aktiv]) { visibility:hidden; }
+@media (max-width:380px) and (min-height:430px) {
+  html body .s3d-villa__virtual-tour-iframe-wrap:has([data-ra-src]) { scroll-margin-block:144px 0; }
+}
+/* Drehen und Verschieben bleiben getrennte Eingaben. */
+html[data-ra-blick] .s3d-mobile .SpinNav {
+  display:flex !important; align-items:center; justify-content:space-between;
+  position:absolute !important; bottom:max(6px,env(safe-area-inset-bottom)) !important;
+  width:198px !important; height:44px !important; left:50% !important; transform:translateX(-50%) !important;
+  pointer-events:none !important; padding:0 !important; background:transparent !important;
+}
+html[data-ra-blick] .s3d-mobile .SpinNav__arrow {
+  pointer-events:auto; width:44px; height:44px; min-width:44px; min-height:44px;
+  background:#fff; color:#17141f; border-radius:50%; box-shadow:0 1px 6px #17141f4d;
+}
+html[data-ra-blick] .s3d-mobile .SpinNav > :not(button) { display:none; }
+html[data-ra-blick] .s3d-mobile .SpinNav.inLoad .fs-preloader-amount {
+  display:block; position:absolute; bottom:49px; left:50%; transform:translateX(-50%);
+  background:#17141fe6; color:#fff; padding:4px 9px; border-radius:6px;
+}
+html body .s3d-mobile .js-s3d-filter.ra-offen {
+  display:block !important; visibility:visible !important; opacity:1 !important;
+  position:fixed !important; top:auto !important; bottom:62px !important;
+  left:50% !important; right:auto !important; transform:translateX(-50%) !important;
+  width:min(380px,calc(100vw - 24px)) !important; max-height:calc(100svh - 76px) !important;
+  overflow-y:auto; z-index:12; pointer-events:auto; background:#fff;
+  box-shadow:0 4px 24px #17141f38; border-radius:12px;
+}
+/* Schmales Fenster ohne Handy-Kennung: Der Viewer behält sonst die Filterspalte
+   des Computers und schiebt die Karten aus dem Bild. Karten einspaltig zeigen,
+   der Filter öffnet sich über die vorhandene Taste. */
+@media (max-width:680px) {
+  html.desktop body .s3d-pl {
+    grid-template-columns:minmax(0,1fr); grid-template-rows:auto 1fr; grid-template-areas:"amount" "content";
+    column-gap:0; padding:calc(var(--s3d-header) + 8px) 0 0;
+  }
+  html.desktop body .s3d-pl__container { grid-area:content; min-height:0; }
+  /* Die letzte Karte muss sich über die Filtertaste schieben lassen. */
+  html.desktop body .s3d-pl__container .s3d-pl__list { padding-bottom:140px; }
+  html.desktop body .s3d-pl__filter-container { display:contents; }
+  html.desktop body .s3d-pl .js-s3d-filter:not(.ra-offen) { display:none !important; }
+  html.desktop body .s3d-mobile .js-s3d-filter.ra-offen { bottom:130px !important; max-height:calc(100svh - 144px) !important; }
+}
+/* Gleiche Lage, breiteres Fenster (Handy quer): Die leere rechte Spalte liess die Karten überlaufen. */
+@media (min-width:681px) and (max-width:1024px) {
+  html.desktop body .s3d-pl { grid-template-columns:min(300px,40vw) minmax(0,1fr); grid-template-areas:"filter content" "filter content"; }
+}
+html body #ra-filter { padding-inline:12px; font-size:14px; }
+html body #ra-filter[aria-expanded=true] { background:#17141f; color:white; }
+html body .s3d-mobile .js-s3d-filter.ra-offen .js-s3d-filter__close {
+  display:flex; align-items:center; justify-content:center; min-width:44px; min-height:44px;
+}
+html body [data-mobile-navigation-menu-close] { display:flex; align-items:center; justify-content:center; min-width:44px; min-height:44px; }
+@media (max-width: 480px) {
+  html body .s3d-flat-dashboard__gallery-button { font-size: 13px; }
+  html body .s3d2-header { padding-left: max(8px, env(safe-area-inset-left)); padding-right: max(8px, env(safe-area-inset-right)); }
+}
+@media (max-width: 960px) {
+  html body .menu-header-close { min-width:44px; min-height:44px; }
+  html body .menu-nav .menu-nav-link { padding-top:0; padding-bottom:0; }
+  html body .menu-nav-link > div:first-child,
+  html body .menu-nav-link .js-s3d-nav__btn,
+  html body .menu-nav-link .menu-dropdown-toggle { display:flex; align-items:center; min-height:44px; min-width:44px; }
+}
+/* Auch bei Mauszeiger im schmalen Tourfenster die kompakte Navigation verwenden. */
+@media (max-width: 620px), (max-width: 760px) and (max-height: 520px) {
+  html body .header { padding-left:8px; padding-right:8px; }
+  html body .header .s3d2-header { padding:2px; }
+  html body .header .s3d2-header__logo { max-width:66px; min-height:44px; }
+  html body .header .s3d2-header__logo::after { white-space:normal; text-align:center; }
+  html body .header .s3d2-header__hide-block-opener,
+  html body .header .s3d2-header__nav-button,
+  html body .header [data-history-back-button] span,
+  html body .header .ButtonIconRight span,
+  html body .header .ButtonIconLeft svg { display:none; }
+  html body .header .ButtonIconRight,
+  html body .header .IconButton,
+  html body .header .ButtonIconLeft { min-width:44px !important; min-height:44px !important; }
+  html body .header .ButtonIconRight svg { margin:0; }
+  html body .header .ButtonIconRight,
+  html body .header .IconButton,
+  html body .header .s3d2-header__back-button { width:44px; height:44px; padding:4px; margin:0; justify-content:center; }
+  html body .header .ButtonIconLeft { padding:0 5px; min-height:44px; min-width:44px; }
+  html body .header .ButtonIconLeft span { font-size:12px; white-space:normal !important; line-height:1.15; }
+}
+@media (max-width: 359px) {
+  html body .header [data-history-back-button] { display:none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body *,html body *::before,html body *::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+}
+/* Auch die Taste, die das englische Auswahlfenster erneut öffnen würde, bleibt weg. */
+html body [data-s3d-touch-mode-popup-open] { display:none !important; }
+/* Broschüre wird nicht mitgeliefert, die Datenblätter stehen bei jeder Villa. */
+.menu-nav-link[data-href$="brochure.pdf"]{display:none!important}
+</style><script>(() => {
+  const l = window.SWI.l;
+  const t = {
+    de: ["Rundblick", "Vollbild", "Hilfe", "Vorherige Ebene", "Nächste Ebene", "Schliessen", "Familienzimmer / Arbeitszimmer"],
+    fr: ["Panorama", "Plein écran", "Aide", "Niveau précédent", "Niveau suivant", "Fermer", "Séjour familial / bureau"],
+    it: ["Panorama", "Schermo intero", "Guida", "Livello precedente", "Livello successivo", "Chiudi", "Soggiorno / studio"],
+    en: ["Panorama", "Full screen", "Help", "Previous level", "Next level", "Close", "Family room / study"]
+  }[l];
+  const wahl = ".s3d-smarto-tours__nav-button,.corner-group #fullscreen,.faq-button,.flat-levels-slider__nav,[data-mobile-fullscreen-mode-close],svg[data-faq-close]";
+  const voll = "#fullscreen,.s3d-smarto-tours__nav-button--fullscreen";
+  function fenster(taste, gross) {
+    const popup = frameElement.closest(".vr-popup");
+    if (popup) popup.classList.toggle("ra-gross", gross);
+    else {
+      if (frameElement.showPopover) {
+        if (gross) {
+          frameElement.popover = "manual";
+          frameElement.showPopover();
+        } else {
+          frameElement.hidePopover();
+          frameElement.removeAttribute("popover");
+        }
+      }
+      frameElement.classList.toggle("ra-gross", gross);
+    }
+    frameElement.dispatchEvent(new Event("rivesgroesse", { bubbles: true }));
+    taste.setAttribute("aria-pressed", String(gross));
+    taste.focus({ preventScroll: true });
+  }
+  addEventListener("click", (e) => {
+    var _a, _b;
+    const taste = (_b = (_a = e.target).closest) == null ? void 0 : _b.call(_a, voll);
+    if (!taste || !(frameElement == null ? void 0 : frameElement.closest(".vr-popup,.s3d-villa__virtual-tour-iframe-wrap"))) return;
+    if (!taste.matches("a") && document.fullscreenEnabled && document.body.requestFullscreen) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    fenster(taste, !frameElement.closest(".ra-gross"));
+  }, true);
+  let offenBis = 0, tick = 0;
+  function ausrichten() {
+    for (const el of document.querySelectorAll("div.pnlm-tooltip:not(.pnlm-info) span")) {
+      const a = el.getBoundingClientRect(), alt = parseFloat(el.style.getPropertyValue("--ra-x")) || 0;
+      if (!a.width || a.left - alt > innerWidth || a.right - alt < 0) continue;
+      const dx = Math.round(Math.max(8 - a.left + alt, Math.min(0, innerWidth - 8 - a.right + alt)));
+      if (dx !== alt) el.style.setProperty("--ra-x", dx + "px");
+    }
+    tick = performance.now() < offenBis ? requestAnimationFrame(ausrichten) : 0;
+  }
+  function bewege() {
+    offenBis = performance.now() + 1500;
+    if (!tick) tick = requestAnimationFrame(ausrichten);
+  }
+  function aktivieren() {
+    let i = 0;
+    for (const el of document.querySelectorAll(wahl)) {
+      el.setAttribute("role", "button");
+      el.tabIndex = 0;
+      const name = el.title || (el.matches(".faq-button") ? t[2] : el.matches(".flat-levels-slider__nav") ? t[3 + i++ % 2] : el.matches("[data-faq-close],[data-mobile-fullscreen-mode-close]") ? t[5] : t[1]);
+      el.setAttribute("aria-label", name);
+    }
+    for (const taste of document.querySelectorAll(".s3d-smarto-tours__navbar button")) {
+      if (taste.innerText.includes("\\")) taste.textContent = t[6];
+    }
+    for (const el of document.querySelectorAll("canvas")) {
+      el.setAttribute("role", "img");
+      const aktiv = document.querySelector(".panorama-navigation button.active,.s3d-smarto-tours__navbar button.active");
+      el.setAttribute("aria-label", t[0] + (aktiv ? " · " + aktiv.innerText.trim() : ""));
+    }
+  }
+  addEventListener("keydown", (e) => {
+    var _a, _b, _c, _d, _e;
+    const hilfe = document.querySelector(".faq-popup");
+    if ((hilfe == null ? void 0 : hilfe.offsetWidth) && e.key === "Escape") {
+      e.preventDefault();
+      (_a = hilfe.querySelector("button[data-faq-close]")) == null ? void 0 : _a.click();
+    } else if ((hilfe == null ? void 0 : hilfe.offsetWidth) && e.key === "Tab") {
+      e.preventDefault();
+      const [x, ok] = hilfe.querySelectorAll("[data-faq-close]");
+      (_b = document.activeElement === x ? ok : x) == null ? void 0 : _b.focus();
+    } else if (e.key === "Escape" && (frameElement == null ? void 0 : frameElement.closest(".ra-gross"))) {
+      fenster(document.querySelector(voll), false);
+    } else if (e.key === "Escape" && !document.fullscreenElement && parent !== window && (frameElement == null ? void 0 : frameElement.closest(".vr-popup"))) {
+      (_c = frameElement.closest(".vr-popup").querySelector(".vr-popup__close")) == null ? void 0 : _c.click();
+    } else if (!e.repeat && [" ", "Enter"].includes(e.key) && ((_e = (_d = e.target).matches) == null ? void 0 : _e.call(_d, wahl))) {
+      e.preventDefault();
+      e.target.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, view: window }));
+    }
+  });
+  addEventListener("DOMContentLoaded", () => {
+    aktivieren();
+    const hilfe = document.querySelector(".faq-popup");
+    if (hilfe) {
+      hilfe.setAttribute("role", "dialog");
+      hilfe.setAttribute("aria-label", t[2]);
+      addEventListener("click", (e) => {
+        var _a, _b, _c, _d, _e, _f;
+        if ((_b = (_a = e.target).closest) == null ? void 0 : _b.call(_a, ".faq-button")) (_c = hilfe.querySelector("svg[data-faq-close]")) == null ? void 0 : _c.focus();
+        if (e.target === hilfe || ((_e = (_d = e.target).closest) == null ? void 0 : _e.call(_d, "[data-faq-close]"))) (_f = document.querySelector(".faq-button")) == null ? void 0 : _f.focus();
+      });
+      if (matchMedia("(pointer: coarse)").matches) {
+        const tipps = {
+          de: ["Umsehen", "Mit einem Finger über das Bild streichen.", "Ebene wählen", "Unten auf einen Pfeil tippen.", "Raum wählen", "Oben auf den Raumnamen tippen."],
+          fr: ["Observer", "Glissez un doigt sur l’image.", "Étage", "Touchez une flèche en bas.", "Pièce", "Touchez le nom de la pièce en haut."],
+          it: ["Esplora", "Scorri con un dito sulla foto.", "Piano", "Tocca una freccia in basso.", "Stanza", "Tocca il nome della stanza in alto."],
+          en: ["Look around", "Drag across the image with one finger.", "Floor", "Tap an arrow at the bottom.", "Room", "Tap the room name at the top."]
+        }[l];
+        hilfe.querySelectorAll(".faq-popup-content__subtitle,.faq-popup-content__text").forEach((el, i) => {
+          if (tipps[i]) el.textContent = tipps[i];
+        });
+      }
+    }
+    if (document.querySelector("#panorama")) {
+      for (const event of ["resize", "pointerup", "pointerdown", "touchend", "wheel", "load"]) addEventListener(event, bewege, { passive: true });
+      new MutationObserver(bewege).observe(document.getElementById("panorama"), { childList: true, subtree: true });
+      bewege();
+    }
+    const raeume = document.querySelector(".panorama-navigation");
+    if (raeume) new MutationObserver(() => {
+      if (!raeume.classList.contains("active")) raeume.scrollTop = 0;
+    }).observe(raeume, { attributes: true, attributeFilter: ["class"] });
+    let offen = false;
+    new MutationObserver(() => {
+      if (!offen) {
+        offen = true;
+        requestAnimationFrame(() => {
+          offen = false;
+          aktivieren();
+        });
+      }
+    }).observe(document.body, { childList: true, subtree: true });
+    addEventListener("click", () => setTimeout(aktivieren, 260));
+  });
+})();
+</script></head>
 <body>
 
 <div class="page__inner" data-scroll-container>
