@@ -271,6 +271,13 @@ html body .minimap__title {min-height:46px;min-width:46px}
  html body:has(.floor-tag) :is(.tower-home,.orbit-dock){visibility:hidden}
  html body .floor-tag__card{background:#101b2dfa;color:#fff}
 }
+/* Handy hoch: Statuskreise sichtbar 26 px, Tippfläche bleibt 44 px, damit der Grundriss lesbar ist. */
+@media(max-width:760px) and (orientation:portrait){
+ html body .drone .pin{background:radial-gradient(circle,#101b2deb 13px,transparent 14px)!important;border-color:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+ /* Der Wohnungsplan hat einen dunklen Grund, die Fläche darum herum nimmt ihn auf. */
+ html body .unit-view:has(.stage--plan):not(.floor-view--drone){background:#131626}
+ html body .stage--plan .plan-frame{border-radius:0;box-shadow:none}
+}
 /* Für drei Türme die Etagengrafik rechts neben dem Plan anordnen. */
 html body .floor-view--drone .drone__frame{width:min(100cqw,150cqh);aspect-ratio:3/2}
 html body .floor-view--drone .drone__stage{inset:112px calc(28vw + 12px) 8px var(--edge);height:auto}
