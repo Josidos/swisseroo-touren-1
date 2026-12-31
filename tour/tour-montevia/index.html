@@ -248,6 +248,29 @@ html body .minimap__title {min-height:46px;min-width:46px}
 @media(prefers-reduced-motion:reduce) {
  html body #root *,html body #root *::after,html body #root *::before {animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
 }
+/* Handy hoch: Knöpfe in die Kopfzeile, Name und Zahlen flach unten, Bild läuft oben und unten weich aus. */
+@media(max-width:760px) and (orientation:portrait) and (min-height:521px){
+ body:has(.tower-home,.drone,.floor-view) .mont-leiste{top:max(10px,env(safe-area-inset-top));left:auto;right:max(66px,calc(env(safe-area-inset-right) + 58px))}
+ html body:has(.tower-home,.drone,.floor-view) .navbar .brand{max-width:calc(100vw - 206px)}
+ html body:has(.tower-home,.drone,.floor-view) .brand__logo{max-width:100%}
+ html body .tower-home{left:10px;right:10px;bottom:10px;max-width:none}
+ html body .tower-home__card{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;margin-bottom:6px;padding:8px 12px}
+ html body .tower-home__card h1{font-size:21px}
+ html body .tower-home__tagline{order:3;flex-basis:100%;margin:0;font-size:12px}
+ html body .tower-home__stats{margin:0;gap:6px;flex-wrap:nowrap}
+ html body .tower-home__stats .stat{height:30px;padding:0 8px;font-size:12.5px;gap:4px}
+ html body .tower-home__stats .stat svg{display:none}
+ html body .tower-home__row{margin-top:0}
+ html body :is(.tower__plane,.drone__hero>img:not(.tower__backdrop)){--weich:linear-gradient(transparent,#000 14%,#000 86%,transparent);-webkit-mask-image:var(--weich);mask-image:var(--weich)}
+ html body .tower__backdrop{visibility:hidden}
+ html body :is(.tower__lift,.drone__hero){background:linear-gradient(#1d2843 30%,#141b22 78%)}
+ html body:has(.tower__backdrop[src*="drei-gaerten"]) :is(.tower__lift,.drone__hero){background:linear-gradient(#5f4867,#a3778f 27%,#3b2632 74%)}
+}
+/* Handy hoch: Die Etagenkarte liegt allein und deckend unten, nichts scheint durch. */
+@media(max-width:760px) and (orientation:portrait){
+ html body:has(.floor-tag) :is(.tower-home,.orbit-dock){visibility:hidden}
+ html body .floor-tag__card{background:#101b2dfa;color:#fff}
+}
 @media(orientation:landscape) and (max-height:540px){html body .floor-view--drone .drone__stage{inset:8px 0;height:auto}html body .floor-view--drone .drone__frame{width:calc((100vh - 16px)*1.5);width:calc((100svh - 16px)*1.5);height:calc(100vh - 16px);height:calc(100svh - 16px);margin:0 auto}html body .floor-view--drone .pin{padding:0;justify-content:center}html body .floor-view--drone .pin span{display:none}html body .floor-view--drone .drone__head{display:block;max-width:22vw;top:68px;left:10px;padding:8px 10px}}</style><script>
 (() => {
   const { l, pfad, id } = SWI;
@@ -556,6 +579,8 @@ html body .minimap__title {min-height:46px;min-width:46px}
   SWI.mont = { start, bereit, spielen, legende, medien, statisch, plan:w.plan, angebot:w.angebot, navigation(e,u,la,U) {
     gebaeude = e; gehen = u; stockZiel = la; wege = U;
   }, flug() {
+    // Handy hoch: Flugfilm und Startbild sind verschieden gross, der Turm stand kurz doppelt da. Dort direkt überblenden.
+    if (innerWidth <= 760 && innerWidth < innerHeight) return false;
     if (drei) return SWI.drei.schnell();
     const n = navigator.connection;
     return !n?.saveData && !/2g|3g/.test(n?.effectiveType || '') && !(n?.downlink && n.downlink < 2);
