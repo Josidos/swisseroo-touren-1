@@ -123,14 +123,14 @@ body .tower-home__card,body .orbit-dock,body .drone__head,body .walk__info .unit
 body .tower-home__legend-lit{max-width:37ch;font-size:13px;line-height:1.35;opacity:1;color:#f1f4fa}
 body .drone__head{pointer-events:none}
 body .drone .pin{background:#101b2de8;color:white}
-body .walk__corner .walk__info{position:fixed;inset:72px auto auto max(12px,var(--edge));width:min(370px,calc(100vw - 24px));max-height:calc(100dvh - 148px);overflow:auto;overscroll-behavior:contain;animation:none;box-shadow:0 6px 32px #0006}
-body .walk__info .unit-panel{max-height:none;width:100%}
+body .walk__corner .walk__info{position:fixed;background:#101b2d;border-radius:20px;inset:72px auto auto max(12px,var(--edge));width:min(370px,calc(100vw - 24px));max-height:calc(100dvh - 148px);overflow:auto;overscroll-behavior:contain;animation:none;box-shadow:0 6px 32px #0006}
+body .walk__info .unit-panel{max-height:none;width:100%;background:#101b2d}
 body .walk__info .unit-panel__head{position:sticky;top:0;z-index:3;background:#101b2d}
 body .walk__info .unit-panel__body{overflow:visible}
 body .walk__map{width:min(280px,38vw,calc((100dvh - 148px) * var(--plan-ratio)))}
 body .walk__stop{width:44px;height:44px;margin:-22px 0 0 -22px}
 body .walk__stop i{pointer-events:auto;z-index:3}
-body .walk__stop::before{content:"";position:absolute;width:14px;height:14px;z-index:2}
+body .walk__stop::before{content:"";position:absolute;width:24px;height:24px;border-radius:50%;z-index:2}
 body .unit-panel{background:#101b2df5;color:white}
 body :is(.hoch-tools,.hoch-dialog) button{font-family:Arial,sans-serif}
 body .tower-home__stats{flex-wrap:wrap}
@@ -154,6 +154,10 @@ body .walk__tool{background:#101b2df2;color:white}
  body .navbar .brand{max-width:min(42vw,calc(100vw - 205px));padding:0 2px}
  body .brand__home{padding:0 3px}
  body .brand__logo{width:95px;max-width:95px;height:30px;object-fit:cover}
+ body .brand__back + .brand__home .brand__logo{width:min(95px,42vw - 56px,100vw - 261px);height:auto;aspect-ratio:95/30}
+ body .hoch-tools.hoch-panorama{right:max(var(--edge),env(safe-area-inset-right))}
+ body:has(.walk) .navbar .brand{max-width:min(150px,100vw - 176px)}
+ body:has(.walk) .brand__back + .brand__home .brand__logo{width:min(94px,100vw - 232px)}
  body .tower-home__card{max-width:30vw}
  body .navbar__links.is-open{max-height:calc(100dvh - 75px);overflow:auto}
 }
@@ -271,6 +275,7 @@ body .hoch-plan-knopf,body .hoch-plan-zu{display:none}
     history.replaceState(null, '', basis + ort + '?lang=en&chat=0' + (stop ? '&' + stop : ''));
   }
   const T = window.SWI_T ||= {};
+  if (id === 'sonnenried') T['City & ocean'] = t('Stadt und Meer','Ville et océan','Città e oceano','City & ocean');
   T['A two-bedroom corner home with floor-to-ceiling glass to the bay and the west, a # m balcony, an open kitchen with an island and a primary suite with a spa bath and walk-in closet.'] = t(
     'Eckwohnung mit zwei Schlafzimmern, raumhohen Fenstern zur Bucht und nach Westen, # m langem Balkon und offener Küche mit Kochinsel. Das Hauptschlafzimmer hat ein eigenes Bad und eine Ankleide.',
     'Appartement d’angle avec deux chambres, baies vitrées sur la baie et à l’ouest, balcon de # m et cuisine ouverte avec îlot. La suite principale dispose d’une salle de bains et d’un dressing.',
