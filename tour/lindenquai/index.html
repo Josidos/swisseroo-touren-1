@@ -346,12 +346,17 @@ html body .unit-panel .status--sold{color:#fbcbd0}
 @media(max-width:360px){
  html body .linde-muster,html body .linde-plan{font-size:12px;padding:0 7px}
 }
+/* Platz neben der Planleiste auch mit italienischen Beschriftungen. */
+@media(min-width:1001px){
+ html body .walk__corner .walk__info{left:calc(var(--edge) + 360px)}
+}
 </style><script>(() => {
   const l = SWI.l, t = (...werte) => werte[['de','fr','it','en'].indexOf(l)];
   const T = window.SWI_T ||= {};
   T['Torre #'] = t('Turm #','Tour #','Torre #','Tower #');
   T['# m² model · Torre #'] = t('Modell # m² · Turm #','Modèle # m² · Tour #','Modello # m² · Torre #','Model # m² · Tower #');
   T['# m² Penthouse · Torre #'] = t('Penthouse # m² · Turm #','Penthouse # m² · Tour #','Attico # m² · Torre #','Penthouse # m² · Tower #');
+  T['Double balcony'] = t('Doppelbalkon','Double balcon','Doppio balcone','Double balcony');
   T['Playroom'] = t('Kinderspielzimmer','Salle de jeux des enfants','Ludoteca','Children’s playroom');
   T['Game room'] = t('Freizeitraum','Salle de loisirs','Sala giochi','Games room');
   const plan = t('Originalplan','Plan original','Pianta originale','Original plan');
