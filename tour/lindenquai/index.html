@@ -350,6 +350,22 @@ html body .unit-panel .status--sold{color:#fbcbd0}
 @media(min-width:1001px){
  html body .walk__corner .walk__info{left:calc(var(--edge) + 360px)}
 }
+
+/* Die Aufnahme mit beiden Türmen ist 1200 × 1000. Die breite Aufnahme
+   zeigt nur einen Ausschnitt. Foto und Etagen behalten dieselbe Projektion.
+   Im kurzen Querformat bleibt die linke Spalte für die Hausdaten frei. */
+@media(min-width:820px) and (min-aspect-ratio:43/20) and (min-height:285px) and (max-height:510px){
+ html body .tower{background:#111925}
+ html body .tower__backdrop{opacity:.22}
+ html body .tower-home{
+  left:12px;right:auto;max-width:none;
+  width:min(27vw,calc(50vw - 60vh - 24px));
+  width:min(27vw,calc(50vw - 60dvh - 24px))
+ }
+ html body .tower-home__card{width:100%;max-width:none;box-sizing:border-box}
+ html body .tower-home__stats{flex-direction:column;align-items:flex-start}
+ html body .tower-home__stats .stat{max-width:100%;white-space:normal}
+}
 </style><script>(() => {
   const l = SWI.l, t = (...werte) => werte[['de','fr','it','en'].indexOf(l)];
   const T = window.SWI_T ||= {};
